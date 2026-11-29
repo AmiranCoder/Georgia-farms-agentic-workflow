@@ -452,9 +452,11 @@ def render_html(features):
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const GEOJSON = {geojson_str};
+const SUPABASE_REST_URL = 'https://zvbmuxqwparwublxblxj.supabase.co/rest/v1/spots?status=eq.verified&select=*';
+const SUPABASE_ANON_KEY = 'sb_publishable_CEzWer1GroKJLBBVSzpcYQ_k8wrjCDl';
 const DISTRICT_GROUPS = {district_groups_json};
 
+let GEOJSON = {geojson_str};
 let currentLang = 'ka';
 let currentCategory = 'all';
 let currentDistrict = 'all';
@@ -835,16 +837,87 @@ function buildPopupHtml(p, lang, lat, lon) {{
 
 const getPopupMaxWidth = () => (window.innerWidth <= 768 ? 260 : 300);
 let markers = [];
-GEOJSON.features.forEach(f => {{
-  const p = f.properties;
-  const [lon, lat] = f.geometry.coordinates;
-  const marker = L.marker([lat, lon], {{ icon: makeIcon(p.color, p.emoji) }})
-    .bindPopup(buildPopupHtml(p, currentLang, lat, lon), {{ maxWidth: getPopupMaxWidth() }});
-  marker.featureProps = p;
-  marker.coords = [lat, lon];
-  marker.addTo(map);
-  markers.push(marker);
-}});
+
+function initMarkersFromGeojson() {{
+  markers.forEach(m => map.removeLayer(m));
+  markers = [];
+  GEOJSON.features.forEach(f => {{
+    const p = f.properties;
+    const [lon, lat] = f.geometry.coordinates;
+    const marker = L.marker([lat, lon], {{ icon: makeIcon(p.color, p.emoji) }})
+      .bindPopup(buildPopupHtml(p, currentLang, lat, lon), {{ maxWidth: getPopupMaxWidth() }});
+    marker.featureProps = p;
+    marker.coords = [lat, lon];
+    marker.addTo(map);
+    markers.push(marker);
+  }});
+}}
+
+initMarkersFromGeojson();
+
+// ── Live Supabase Real-time Sync ──────────────────────────────────────────
+async function syncFromSupabase() {{
+  try {{
+    const resp = await fetch(SUPABASE_REST_URL, {{
+      headers: {{
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${{SUPABASE_ANON_KEY}}`
+      }}
+    }});
+    if (!resp.ok) return;
+    const dbSpots = await resp.json();
+    if (dbSpots && Array.isArray(dbSpots) && dbSpots.length > 0) {{
+      const CAT_COLORS = {{
+        fresh_milk: {{ color: '#0284c7', emoji: '🥛', label_en: 'Fresh & Bio Milk', label_ka: 'ცოცხალი & ბიო რძე' }},
+        matsoni_cream: {{ color: '#059669', emoji: '🥣', label_en: 'Matsoni, Cream & Curd', label_ka: 'მაწონი, არაჟანი & ხაჭო' }},
+        cheese_artisan: {{ color: '#d97706', emoji: '🧀', label_en: 'Artisanal Cheese', label_ka: 'ხელნაკეთი ყველი' }},
+        delivery_coop: {{ color: '#7c3aed', emoji: '🚚', label_en: 'Dairy Delivery', label_ka: 'რძის მიტანა' }}
+      }};
+
+      GEOJSON = {{
+        type: 'FeatureCollection',
+        features: dbSpots.map(s => {{
+          const meta = CAT_COLORS[s.category] || CAT_COLORS.fresh_milk;
+          return {{
+            type: 'Feature',
+            geometry: {{
+              type: 'Point',
+              coordinates: [parseFloat(s.lon), parseFloat(s.lat)]
+            }},
+            properties: {{
+              id: s.slug,
+              name_en: s.name_en,
+              name_ka: s.name_ka,
+              category: s.category,
+              color: meta.color,
+              emoji: meta.emoji,
+              cat_label_en: meta.label_en,
+              cat_label_ka: meta.label_ka,
+              district: s.district,
+              sub_district: s.sub_district || s.district,
+              district_group: (s.sub_district || s.district),
+              address: s.address_en || s.address_ka,
+              address_ka: s.address_ka,
+              phone: s.phone,
+              google_maps_url: s.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${{parseFloat(s.lat).toFixed(5)}},${{parseFloat(s.lon).toFixed(5)}}`,
+              website: s.website_or_social,
+              description: s.description_en || s.description_ka,
+              description_ka: s.description_ka,
+              products: s.products_en || [],
+              products_ka: s.products_ka || [],
+              source: s.verification_source || 'Supabase Database'
+            }}
+          }};
+        }})
+      }};
+      initMarkersFromGeojson();
+      render();
+      console.log(`✅ Live Database Synced: ${{dbSpots.length}} spots loaded from Supabase.`);
+    }}
+  }} catch (e) {{
+    console.warn("Could not sync live from Supabase, using bundled cache:", e);
+  }}
+}}
 
 function updateAllMarkersPopups() {{
   markers.forEach(m => {{
@@ -1056,6 +1129,7 @@ function toggleMobileView() {{
 // Initialize
 populateDistrictSelect(currentLang);
 render();
+syncFromSupabase();
 </script>
 </body>
 </html>

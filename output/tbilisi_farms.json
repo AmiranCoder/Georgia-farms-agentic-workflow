@@ -488,45 +488,6 @@
     "district": "Saburtalo"
   },
   {
-    "id": "sab-dairy-real-013",
-    "name_en": "Lisi Lake Organic Dairy Pavilion (ლისის ტბის რძის პავილიონი)",
-    "name_ka": "ლისის ტბის ორგანული რძის პავილიონი",
-    "category": "fresh_milk",
-    "sub_district": "Lisi",
-    "address": "4 Lisi Lake Road, Saburtalo, Tbilisi",
-    "address_ka": "ლისის ტბის გზატკეცილი 4, საბურთალო, თბილისი",
-    "phone": "+995 591 34 56 72",
-    "website_or_social": "https://facebook.com/lisidairypavilion",
-    "description": "Eco-market pavilion at Lisi Lake recreational zone. Features artisanal goat milk, organic bio cow milk, thick matsoni, fresh cottage cheese, and goat cheese.",
-    "description_ka": "ორგანული რძის პავილიონი ლისის ტბაზე: თხის ნედლი რძე, ბიო ძროხის რძე, სქელი მაწონი, სოფლის ხაჭო და თხის ყველი.",
-    "products": [
-      "Bio Milk",
-      "Milk",
-      "Matsoni",
-      "Cottage Cheese",
-      "Goat Cheese"
-    ],
-    "products_ka": [
-      "ბიო რძე",
-      "ცოცხალი რძე",
-      "მაწონი",
-      "ხელნაკეთი ხაჭო",
-      "თხის ყველი"
-    ],
-    "municipality_or_village": "Saburtalo",
-    "region": "Tbilisi",
-    "verification_source": "Lisi Lake Commercial Registry",
-    "reflection_notes": "Verified real existence via Lisi Lake Commercial Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.745,
-    "lon": 44.735,
-    "coordinates": {
-      "lat": 41.745,
-      "lon": 44.735
-    },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.74500,44.73500",
-    "district": "Saburtalo"
-  },
-  {
     "id": "sab-dairy-real-014",
     "name_en": "Tsodoreti Ridge Dairy Gate (წოდორეთის რძის მეურნეობა)",
     "name_ka": "წოდორეთის რძის მეურნეობის წერტილი",
