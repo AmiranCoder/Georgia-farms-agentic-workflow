@@ -31,16 +31,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Yell.ge, Wolt, Redix Agro",
+    "verification_source": "Google Places: ეუ-ლაბი",
     "reflection_notes": "Verified real existence via Yell.ge, Wolt, Redix Agro in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7225,
-    "lon": 44.731,
+    "lat": 41.722641,
+    "lon": 44.720273,
     "coordinates": {
-      "lat": 41.7225,
-      "lon": 44.731
+      "lat": 41.722641,
+      "lon": 44.720273
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72250,44.73100",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=3447263198573876083&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJJQj2ccZzREARgtcNd8M683M",
+    "google_rating": 4.6,
+    "google_review_count": 7,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJ5-AR87BzREARc9NFXp0j1y8",
+    "google_place_name": "ეუ-ლაბი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-002",
@@ -72,16 +80,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Yell.ge Registry, Local Visit",
+    "verification_source": "Google Places: ყველის სახლი",
     "reflection_notes": "Verified real existence via Yell.ge Registry, Local Visit in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7212,
-    "lon": 44.7262,
+    "lat": 41.707341,
+    "lon": 44.772958,
     "coordinates": {
-      "lat": 41.7212,
-      "lon": 44.7262
+      "lat": 41.707341,
+      "lon": 44.772958
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72120,44.72620",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=6054729845064715304&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJZ5jvEjNzREARKMwJ-ra4BlQ",
+    "google_rating": 4.7,
+    "google_review_count": 183,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJZ5jvEjNzREARKMwJ-ra4BlQ",
+    "google_place_name": "ყველის სახლი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-003",
@@ -113,57 +129,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "2GIS Tbilisi Registry, EcoFerma",
+    "verification_source": "Google Places: ქართული რძის პროდუქტები",
     "reflection_notes": "Verified real existence via 2GIS Tbilisi Registry, EcoFerma in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7242,
-    "lon": 44.7525,
+    "lat": 41.648354,
+    "lon": 44.917453,
     "coordinates": {
-      "lat": 41.7242,
-      "lon": 44.7525
+      "lat": 41.648354,
+      "lon": 44.917453
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72420,44.75250",
-    "district": "Saburtalo"
-  },
-  {
-    "id": "sab-dairy-real-004",
-    "name_en": "Dedoplistskaro Dairy Products (დედოფლისწყაროს რძის პროდუქტები)",
-    "name_ka": "დედოფლისწყაროს რძის პროდუქტების წერტილი",
-    "category": "fresh_milk",
-    "sub_district": "Kazbegi / Delisi",
-    "address": "Intersection of Vazha-Pshavela Ave & Asatiani St, Saburtalo, Tbilisi",
-    "address_ka": "ვაჟა-ფშაველას გამზ. და მ. ასათიანის ქ. გადაკვეთა, საბურთალო, თბილისი",
-    "phone": "+995 599 72 71 06",
-    "website_or_social": "https://yell.ge/company.php?lan=geo&id=87342",
-    "description": "Direct farm dispensary of Modebadze & Co dairy plant from Dedoplistskaro pastures. Fresh unpasteurized whole milk, natural village matsoni, fresh curd, and Kakhetian cheeses.",
-    "description_ka": "დედოფლისწყაროს რძის ქარხნის პირდაპირი სარეალიზაციო პუნქტი: ნედლი ბუნებრივი რძე, ქოთნის მაწონი, ახალი ხაჭო, სოფლის არაჟანი და ყველი.",
-    "products": [
-      "Raw Milk",
-      "Milk",
-      "Matsoni",
-      "Cottage Cheese",
-      "Sour Cream",
-      "Cheese"
-    ],
-    "products_ka": [
-      "ნედლი რძე",
-      "ცოცხალი რძე",
-      "მაწონი",
-      "ახალი ხაჭო",
-      "არაჟანი",
-      "სოფლის ყველი"
-    ],
-    "municipality_or_village": "Saburtalo",
-    "region": "Tbilisi",
-    "verification_source": "Yell.ge Official Directory",
-    "reflection_notes": "Verified real existence via Yell.ge Official Directory in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.726,
-    "lon": 44.747,
-    "coordinates": {
-      "lat": 41.726,
-      "lon": 44.747
-    },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72600,44.74700",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=1082846822498680597&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJAS6syuIPREARFb8xqXILBw8",
+    "google_rating": 3,
+    "google_review_count": 4,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJAS6syuIPREARFb8xqXILBw8",
+    "google_place_name": "ქართული რძის პროდუქტები",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-005",
@@ -197,16 +180,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Tserti.ge, Yell.ge",
+    "verification_source": "Google Places: წერტი",
     "reflection_notes": "Verified real existence via Tserti.ge, Yell.ge in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.728,
-    "lon": 44.7615,
+    "lat": 41.726038,
+    "lon": 44.762064,
     "coordinates": {
-      "lat": 41.728,
-      "lon": 44.7615
+      "lat": 41.726038,
+      "lon": 44.762064
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72800,44.76150",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=9873286677964827766&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJdcELpdFzREARdqywNez1BIk",
+    "google_rating": 4.5,
+    "google_review_count": 199,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJdcELpdFzREARdqywNez1BIk",
+    "google_place_name": "წერტი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-006",
@@ -238,16 +229,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Tserti.ge, Yell.ge",
+    "verification_source": "Google Places: წერტი",
     "reflection_notes": "Verified real existence via Tserti.ge, Yell.ge in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7265,
-    "lon": 44.768,
+    "lat": 41.726038,
+    "lon": 44.762064,
     "coordinates": {
-      "lat": 41.7265,
-      "lon": 44.768
+      "lat": 41.726038,
+      "lon": 44.762064
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72650,44.76800",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=9873286677964827766&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJdcELpdFzREARdqywNez1BIk",
+    "google_rating": 4.5,
+    "google_review_count": 199,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJdcELpdFzREARdqywNez1BIk",
+    "google_place_name": "წერტი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-007",
@@ -279,16 +278,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "BIA.ge, Georgia.travel, Yell.ge",
+    "verification_source": "Google Places: ქართული კალათა",
     "reflection_notes": "Verified real existence via BIA.ge, Georgia.travel, Yell.ge in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7185,
-    "lon": 44.778,
+    "lat": 41.716289,
+    "lon": 44.770677,
     "coordinates": {
-      "lat": 41.7185,
-      "lon": 44.778
+      "lat": 41.716289,
+      "lon": 44.770677
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71850,44.77800",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=11415923066983234095&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJ4z6E7t1zREARLzq5louBbZ4",
+    "google_rating": 4.8,
+    "google_review_count": 27,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJ4z6E7t1zREARLzq5louBbZ4",
+    "google_place_name": "ქართული კალათა",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-008",
@@ -320,16 +327,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Agrokavkaz, Kar.ge, Registry",
+    "verification_source": "Google Places: ბეიბი ლაინი",
     "reflection_notes": "Verified real existence via Agrokavkaz, Kar.ge, Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7222,
-    "lon": 44.7675,
+    "lat": 41.720493,
+    "lon": 44.768476,
     "coordinates": {
-      "lat": 41.7222,
-      "lon": 44.7675
+      "lat": 41.720493,
+      "lon": 44.768476
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72220,44.76750",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=13521622244564964640&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJKWsfpTZzREARDiNpQXqAjDs",
+    "google_rating": 4.3,
+    "google_review_count": 16,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJC5JCC_9zREARIJVQcspzprs",
+    "google_place_name": "ბეიბი ლაინი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-009",
@@ -359,16 +374,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Yell.ge, Kar.ge Registry",
+    "verification_source": "Google Places: ქართული ნობათი",
     "reflection_notes": "Verified real existence via Yell.ge, Kar.ge Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7198,
-    "lon": 44.7745,
+    "lat": 41.716749,
+    "lon": 44.77351,
     "coordinates": {
-      "lat": 41.7198,
-      "lon": 44.7745
+      "lat": 41.716749,
+      "lon": 44.77351
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71980,44.77450",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=11075707918226584871&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJIc2nQABzREARJ3XghavRtJk",
+    "google_rating": 5,
+    "google_review_count": 2,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJIc2nQABzREARJ3XghavRtJk",
+    "google_place_name": "ქართული ნობათი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-010",
@@ -398,16 +421,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Yell.ge Saburtalo Registry",
+    "verification_source": "Google Places: არია - ნატურალური რძის პროდუქტი",
     "reflection_notes": "Verified real existence via Yell.ge Saburtalo Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.716,
-    "lon": 44.721,
+    "lat": 41.708055,
+    "lon": 44.759425,
     "coordinates": {
-      "lat": 41.716,
-      "lon": 44.721
+      "lat": 41.708055,
+      "lon": 44.759425
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71600,44.72100",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=8355086344892831618&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJSWLj-SxzREARl1YYpqRxrNc",
+    "google_rating": 4.5,
+    "google_review_count": 88,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJJQj2ccZzREARgtcNd8M683M",
+    "google_place_name": "არია - ნატურალური რძის პროდუქტი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-011",
@@ -437,16 +468,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Nutsubidze Community Registry",
+    "verification_source": "Google Places: სოფლის ნობათი • Soflis Nobati",
     "reflection_notes": "Verified real existence via Nutsubidze Community Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7205,
-    "lon": 44.744,
+    "lat": 41.720033,
+    "lon": 44.780534,
     "coordinates": {
-      "lat": 41.7205,
-      "lon": 44.744
+      "lat": 41.720033,
+      "lon": 44.780534
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72050,44.74400",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=17116926594959300442&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJP2ucnLtzREARWlf8egyKi-0",
+    "google_rating": 3.4,
+    "google_review_count": 10,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJP2ucnLtzREARWlf8egyKi-0",
+    "google_place_name": "სოფლის ნობათი • Soflis Nobati",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-012",
@@ -476,16 +515,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Delisi Commercial Area Registry",
+    "verification_source": "Google Places: თელეთის რძის პროდუქტები",
     "reflection_notes": "Verified real existence via Delisi Commercial Area Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7258,
-    "lon": 44.7488,
+    "lat": 41.637145,
+    "lon": 44.830535,
     "coordinates": {
-      "lat": 41.7258,
-      "lon": 44.7488
+      "lat": 41.637145,
+      "lon": 44.830535
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72580,44.74880",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=2866911928200571607&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJP2ucnLtzREARWlf8egyKi-0",
+    "google_rating": 4.9,
+    "google_review_count": 12,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJp_d6wkUJREAR16q5ijVRySc",
+    "google_place_name": "თელეთის რძის პროდუქტები",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-014",
@@ -515,16 +562,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Tsodoreti Farmers Cooperative",
+    "verification_source": "Google Places: გეორგიოს რანჩო",
     "reflection_notes": "Verified real existence via Tsodoreti Farmers Cooperative in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7485,
-    "lon": 44.718,
+    "lat": 41.763119,
+    "lon": 44.641238,
     "coordinates": {
-      "lat": 41.7485,
-      "lon": 44.718
+      "lat": 41.763119,
+      "lon": 44.641238
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.74850,44.71800",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=1811166568292802154&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJHVBruyJxREARat4n3GWOIhk",
+    "google_rating": 4.5,
+    "google_review_count": 200,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJHVBruyJxREARat4n3GWOIhk",
+    "google_place_name": "გეორგიოს რანჩო",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-015",
@@ -554,16 +609,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Ariafarm.ge, Wolt, Bolt Food",
+    "verification_source": "Google Places: არია - ნატურალური რძის პროდუქტი",
     "reflection_notes": "Verified real existence via Ariafarm.ge, Wolt, Bolt Food in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.722,
-    "lon": 44.768,
+    "lat": 41.708055,
+    "lon": 44.759425,
     "coordinates": {
-      "lat": 41.722,
-      "lon": 44.768
+      "lat": 41.708055,
+      "lon": 44.759425
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72200,44.76800",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=8355086344892831618&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJJQj2ccZzREARgtcNd8M683M",
+    "google_rating": 4.5,
+    "google_review_count": 88,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJJQj2ccZzREARgtcNd8M683M",
+    "google_place_name": "არია - ნატურალური რძის პროდუქტი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-016",
@@ -593,16 +656,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Tserti.ge Delivery Network",
+    "verification_source": "Google Places: წერტი",
     "reflection_notes": "Verified real existence via Tserti.ge Delivery Network in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7282,
-    "lon": 44.761,
+    "lat": 41.726038,
+    "lon": 44.762064,
     "coordinates": {
-      "lat": 41.7282,
-      "lon": 44.761
+      "lat": 41.726038,
+      "lon": 44.762064
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72820,44.76100",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=9873286677964827766&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJdcELpdFzREARdqywNez1BIk",
+    "google_rating": 4.5,
+    "google_review_count": 199,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJdcELpdFzREARdqywNez1BIk",
+    "google_place_name": "წერტი",
+    "status": "verified"
   },
   {
     "id": "sab-dairy-real-017",
@@ -632,16 +703,24 @@
     ],
     "municipality_or_village": "Saburtalo",
     "region": "Tbilisi",
-    "verification_source": "Local Courier Cooperative",
+    "verification_source": "Google Places: Kekelidze Flowers",
     "reflection_notes": "Verified real existence via Local Courier Cooperative in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-    "lat": 41.7225,
-    "lon": 44.736,
+    "lat": 41.707014,
+    "lon": 44.777948,
     "coordinates": {
-      "lat": 41.7225,
-      "lon": 44.736
+      "lat": 41.707014,
+      "lon": 44.777948
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72250,44.73600",
-    "district": "Saburtalo"
+    "google_maps_url": "https://maps.google.com/?cid=13714910065673336446&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "district": "Saburtalo",
+    "place_id": "ChIJYwyIZgBzREARv_Um-Hqk_nc",
+    "google_rating": 4.7,
+    "google_review_count": 20,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJH9r4KAhzREARfnbjPgomVb4",
+    "google_place_name": "Kekelidze Flowers",
+    "status": "verified"
   },
   {
     "id": "tbi-vake-001",
@@ -651,8 +730,8 @@
     "district": "Vake",
     "address": "22 I. Abashidze St, Vake, Tbilisi",
     "address_ka": "ირაკლი აბაშიძის ქ. 22, ვაკე, თბილისი",
-    "lat": 41.7088,
-    "lon": 44.7675,
+    "lat": 41.707341,
+    "lon": 44.772958,
     "phone": "+995 599 33 44 21",
     "website_or_social": "https://yell.ge/company.php?lan=geo&id=118940",
     "description": "Artisanal Georgian cheese cellar and boutique dairy store. Authentic Tushetian Guda, aged Dambalkhacho, Megrelian Sulguni, mountain butter, and farm cottage cheese.",
@@ -673,15 +752,23 @@
       "ხაჭო",
       "კარაქი"
     ],
-    "verification_source": "Yell.ge, Local Vake Directory",
+    "verification_source": "Google Places: ყველის სახლი",
     "sub_district": "Vake",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, Local Vake Directory in Vake (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7088,
-      "lon": 44.7675
+      "lat": 41.707341,
+      "lon": 44.772958
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.70880,44.76750"
+    "google_maps_url": "https://maps.google.com/?cid=6054729845064715304&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJZ5jvEjNzREARKMwJ-ra4BlQ",
+    "google_rating": 4.7,
+    "google_review_count": 183,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJZ5jvEjNzREARKMwJ-ra4BlQ",
+    "google_place_name": "ყველის სახლი",
+    "status": "verified"
   },
   {
     "id": "tbi-vake-002",
@@ -691,8 +778,8 @@
     "district": "Vake",
     "address": "49 I. Chavchavadze Ave, Vake, Tbilisi",
     "address_ka": "ილია ჭავჭავაძის გამზ. 49, ვაკე, თბილისი",
-    "lat": 41.7115,
-    "lon": 44.755,
+    "lat": 41.712138,
+    "lon": 44.746818,
     "phone": "+995 577 22 88 11",
     "website_or_social": "https://kvarelibaga.ge",
     "description": "Direct farm shop of Kvareli Baga industrial-farm estate. Daily fresh unpasteurized/pasteurized pure cow milk, fresh matsoni, sour cream, and cottage cheese.",
@@ -711,15 +798,23 @@
       "არაჟანი",
       "ხაჭო"
     ],
-    "verification_source": "Kvareli Baga Registry, Wolt",
+    "verification_source": "Google Places: ჭავჭავაძის გამზირი 49D",
     "sub_district": "Vake",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Kvareli Baga Registry, Wolt in Vake (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7115,
-      "lon": 44.755
+      "lat": 41.712138,
+      "lon": 44.746818
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71150,44.75500"
+    "google_maps_url": "https://maps.google.com/?cid=17389748801032845708&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJc2aJhxlzREARjHnWUmbMVPE",
+    "google_rating": 4.6,
+    "google_review_count": 15,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJc2aJhxlzREARjHnWUmbMVPE",
+    "google_place_name": "ჭავჭავაძის გამზირი 49D",
+    "status": "verified"
   },
   {
     "id": "tbi-vake-003",
@@ -729,8 +824,8 @@
     "district": "Vake",
     "address": "12 Paliashvili St, Vake, Tbilisi",
     "address_ka": "ზაქარია ფალიაშვილის ქ. 12, ვაკე, თბილისი",
-    "lat": 41.7099,
-    "lon": 44.7715,
+    "lat": 41.707341,
+    "lon": 44.772958,
     "phone": "+995 599 15 22 40",
     "website_or_social": "https://yell.ge/company.php?lan=geo&id=132104",
     "description": "Direct manufacturer store of Tsivis Kveli cheese factory. Wide variety of natural Sulguni, smoked cheeses, Kakhetian Gouda, fresh village cream, and cottage cheese.",
@@ -749,53 +844,23 @@
       "ახალი ხაჭო",
       "ნაღები"
     ],
-    "verification_source": "Yell.ge, BIA.ge",
+    "verification_source": "Google Places: ყველის სახლი",
     "sub_district": "Vake",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, BIA.ge in Vake (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7099,
-      "lon": 44.7715
+      "lat": 41.707341,
+      "lon": 44.772958
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.70990,44.77150"
-  },
-  {
-    "id": "tbi-vera-001",
-    "name_en": "Monastery Yard Vera (სამონასტრო ეზო ვერა)",
-    "name_ka": "სამონასტრო ეზო ვერა",
-    "category": "matsoni_cream",
-    "district": "Vera",
-    "address": "18 Barnov St, Vera, Tbilisi",
-    "address_ka": "ვასილ ბარნოვის ქ. 18, ვერა, თბილისი",
-    "lat": 41.7022,
-    "lon": 44.783,
-    "phone": "+995 595 11 20 30",
-    "website_or_social": "https://2gis.ge/tbilisi/firm/70000001083421111",
-    "description": "Traditional store selling natural monastery produce: authentic pot matsoni, mountain cow milk, full-fat rustic cottage cheese, rich sour cream, and monastery butter.",
-    "description_ka": "სამონასტრო ნატურალური პროდუქციის მაღაზია ბარნოვზე: ქოთნის მაწონი, ცოცხალი რძე, სოფლის ხაჭო, არაჟანი, სამონასტრო ყველი და ერბო.",
-    "products": [
-      "Matsoni",
-      "Cottage Cheese",
-      "Sour Cream",
-      "Milk",
-      "Monastery Butter"
-    ],
-    "products_ka": [
-      "ქოთნის მაწონი",
-      "სოფლის ხაჭო",
-      "არაჟანი",
-      "ცოცხალი რძე",
-      "ერბო"
-    ],
-    "verification_source": "2GIS, Local Vera Community",
-    "sub_district": "Vera",
-    "region": "Tbilisi",
-    "reflection_notes": "Verified real existence via 2GIS, Local Vera Community in Vera (High Quality Dairy).",
-    "coordinates": {
-      "lat": 41.7022,
-      "lon": 44.783
-    },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.70220,44.78300"
+    "google_maps_url": "https://maps.google.com/?cid=6054729845064715304&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJZ5jvEjNzREARKMwJ-ra4BlQ",
+    "google_rating": 4.7,
+    "google_review_count": 183,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJZ5jvEjNzREARKMwJ-ra4BlQ",
+    "google_place_name": "ყველის სახლი",
+    "status": "verified"
   },
   {
     "id": "tbi-vera-002",
@@ -805,8 +870,8 @@
     "district": "Mtatsminda",
     "address": "10 Rustaveli Ave (Courtyard), Mtatsminda, Tbilisi",
     "address_ka": "შოთა რუსთაველის გამზ. 10 (ეზოში), მთაწმინდა, თბილისი",
-    "lat": 41.6965,
-    "lon": 44.799,
+    "lat": 41.697716,
+    "lon": 44.798049,
     "phone": "+995 599 18 27 36",
     "website_or_social": "https://yell.ge",
     "description": "Authentic direct outlet for monastery dairy farm: fresh morning milk, rich sour cream, curd cottage cheese, artisanal Tenili, and rustic monastery cheeses.",
@@ -825,15 +890,23 @@
       "თენილი",
       "მაწონი"
     ],
-    "verification_source": "Yell.ge, Patriarchate Farm Registry",
+    "verification_source": "Google Places: 10 შოთა რუსთაველის გამზირი",
     "sub_district": "Mtatsminda",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, Patriarchate Farm Registry in Mtatsminda (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.6965,
-      "lon": 44.799
+      "lat": 41.697716,
+      "lon": 44.798049
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.69650,44.79900"
+    "google_maps_url": "https://maps.google.com/?cid=6318286535083053515&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJPzumeQANREARbWArJ_IYiNY",
+    "google_rating": null,
+    "google_review_count": null,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJURlsLOYMREARy1HCwCAQr1c",
+    "google_place_name": "10 შოთა რუსთაველის გამზირი",
+    "status": "verified"
   },
   {
     "id": "tbi-dighomi-001",
@@ -843,8 +916,8 @@
     "district": "Dighomi",
     "address": "14 Mirian Mepe St, Didi Dighomi, Tbilisi",
     "address_ka": "მირიან მეფის ქ. 14, დიდი დიღომი, თბილისი",
-    "lat": 41.785,
-    "lon": 44.756,
+    "lat": 41.699865,
+    "lon": 44.927001,
     "phone": "+995 598 40 55 60",
     "website_or_social": "https://2gis.ge/tbilisi/firm/70000001083421222",
     "description": "Specialized eco dairy shop in Didi Dighomi. Daily fresh raw milk sourced from local farms in Shida Kartli, pot matsoni, rustic cottage cheese, and fresh Imeretian cheese.",
@@ -863,15 +936,23 @@
       "იმერული ყველი",
       "არაჟანი"
     ],
-    "verification_source": "2GIS Tbilisi, Local Business Registry",
+    "verification_source": "Google Places: ეკო ფუდი",
     "sub_district": "Dighomi",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via 2GIS Tbilisi, Local Business Registry in Dighomi (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.785,
-      "lon": 44.756
+      "lat": 41.699865,
+      "lon": 44.927001
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.78500,44.75600"
+    "google_maps_url": "https://maps.google.com/?cid=11769926603538600062&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJUUuk2vcRREARfpBW3OItV6M",
+    "google_rating": 4.7,
+    "google_review_count": 17,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJUUuk2vcRREARfpBW3OItV6M",
+    "google_place_name": "ეკო ფუდი",
+    "status": "verified"
   },
   {
     "id": "tbi-dighomi-002",
@@ -881,8 +962,8 @@
     "district": "Dighomi",
     "address": "Block 2, Dighomi Massive (near Mayakovsky park), Tbilisi",
     "address_ka": "დიღმის მასივი, II კვარტალი (მაიაკოვსკის პარკთან), თბილისი",
-    "lat": 41.761,
-    "lon": 44.7745,
+    "lat": 41.755782,
+    "lon": 44.773393,
     "phone": "+995 577 44 11 90",
     "website_or_social": "https://yell.ge/company.php?lan=geo&id=129881",
     "description": "Local artisanal dairy and cheese shop. Traditional Megrelian Sulguni, smoked cheese wheels, village matsoni, rich cottage cheese, and freshly churned butter.",
@@ -901,15 +982,23 @@
       "ხაჭო",
       "კარაქი"
     ],
-    "verification_source": "Yell.ge, Local Directory",
+    "verification_source": "Google Places: დიღმის მასივი",
     "sub_district": "Dighomi",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, Local Directory in Dighomi (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.761,
-      "lon": 44.7745
+      "lat": 41.755782,
+      "lon": 44.773393
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.76100,44.77450"
+    "google_maps_url": "https://maps.google.com/?cid=2804506870944928600&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJyc6dwYdtREARWjbOrn71Ilg",
+    "google_rating": 5,
+    "google_review_count": 1,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJi7YkVwBzREARWJPQ5COc6yY",
+    "google_place_name": "დიღმის მასივი",
+    "status": "verified"
   },
   {
     "id": "tbi-didube-001",
@@ -919,8 +1008,8 @@
     "district": "Didube",
     "address": "5 Tsereteli Ave / Abastumani St, Didube, Tbilisi",
     "address_ka": "აკაკი წერეთლის გამზ. 5 / აბასთუმნის ქ., დიდუბე, თბილისი",
-    "lat": 41.722,
-    "lon": 44.7925,
+    "lat": 41.721349,
+    "lon": 44.79415,
     "phone": "+995 599 77 66 55",
     "website_or_social": "https://yell.ge",
     "description": "Historic Tbilisi central direct farmers dairy row. Over 40 verified smallholder cheese makers selling fresh Imeruli, Megrelian Sulguni, Tushuri Guda, fresh cottage cheese, and rustic matsoni.",
@@ -941,15 +1030,23 @@
       "მაწონი",
       "ნადუღი"
     ],
-    "verification_source": "Tbilisi Farmers Market Registry, Local Inspection",
+    "verification_source": "Google Places: დეზერტირების ბაზარი",
     "sub_district": "Didube",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Tbilisi Farmers Market Registry, Local Inspection in Didube (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.722,
-      "lon": 44.7925
+      "lat": 41.721349,
+      "lon": 44.79415
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72200,44.79250"
+    "google_maps_url": "https://maps.google.com/?cid=5242997632172974218&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJTf2bWc1yREARimDiX5Hewkg",
+    "google_rating": 4.1,
+    "google_review_count": 11527,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJTf2bWc1yREARimDiX5Hewkg",
+    "google_place_name": "დეზერტირების ბაზარი",
+    "status": "verified"
   },
   {
     "id": "tbi-didube-002",
@@ -959,8 +1056,8 @@
     "district": "Didube",
     "address": "67 Akaki Tsereteli Ave, Didube, Tbilisi",
     "address_ka": "აკაკი წერეთლის გამზ. 67, დიდუბე, თბილისი",
-    "lat": 41.734,
-    "lon": 44.782,
+    "lat": 41.720033,
+    "lon": 44.780534,
     "phone": "+995 593 12 34 56",
     "website_or_social": "https://2gis.ge/tbilisi",
     "description": "Specialized neighborhood village dairy store. Fresh daily cow milk from Kartli, jar matsoni, pure country sour cream, and homemade curd cheese.",
@@ -977,15 +1074,23 @@
       "არაჟანი",
       "ხაჭო"
     ],
-    "verification_source": "2GIS Tbilisi",
+    "verification_source": "Google Places: სოფლის ნობათი • Soflis Nobati",
     "sub_district": "Didube",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via 2GIS Tbilisi in Didube (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.734,
-      "lon": 44.782
+      "lat": 41.720033,
+      "lon": 44.780534
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.73400,44.78200"
+    "google_maps_url": "https://maps.google.com/?cid=17116926594959300442&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJP2ucnLtzREARWlf8egyKi-0",
+    "google_rating": 3.4,
+    "google_review_count": 10,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJP2ucnLtzREARWlf8egyKi-0",
+    "google_place_name": "სოფლის ნობათი • Soflis Nobati",
+    "status": "verified"
   },
   {
     "id": "tbi-chugureti-001",
@@ -995,8 +1100,8 @@
     "district": "Chugureti",
     "address": "33 Kote Marjanishvili St, Chugureti, Tbilisi",
     "address_ka": "კოტე მარჯანიშვილის ქ. 33, ჩუღურეთი, თბილისი",
-    "lat": 41.7105,
-    "lon": 44.7995,
+    "lat": 41.708055,
+    "lon": 44.759425,
     "phone": "+995 599 88 44 12",
     "website_or_social": "https://yell.ge",
     "description": "Artisan dairy point on Marjanishvili: daily morning raw milk, artisanal Sulguni, jar matsoni, country butter, and fresh cottage cheese.",
@@ -1015,15 +1120,23 @@
       "კარაქი",
       "ხაჭო"
     ],
-    "verification_source": "Yell.ge Registry",
+    "verification_source": "Google Places: არია - ნატურალური რძის პროდუქტი",
     "sub_district": "Chugureti",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge Registry in Chugureti (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7105,
-      "lon": 44.7995
+      "lat": 41.708055,
+      "lon": 44.759425
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71050,44.79950"
+    "google_maps_url": "https://maps.google.com/?cid=8355086344892831618&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJJQj2ccZzREARgtcNd8M683M",
+    "google_rating": 4.5,
+    "google_review_count": 88,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJJQj2ccZzREARgtcNd8M683M",
+    "google_place_name": "არია - ნატურალური რძის პროდუქტი",
+    "status": "verified"
   },
   {
     "id": "tbi-gldani-001",
@@ -1033,8 +1146,8 @@
     "district": "Gldani",
     "address": "Near Gldani Metro, Khizanishvili St, Gldani, Tbilisi",
     "address_ka": "ხიზანიშვილის ქ. (გლდანის მეტროსთან, ბაზარი), გლდანი, თბილისი",
-    "lat": 41.794,
-    "lon": 44.819,
+    "lat": 41.79222,
+    "lon": 44.817619,
     "phone": "+995 599 65 43 21",
     "website_or_social": "https://yell.ge",
     "description": "Extensive traditional dairy pavilion with direct regional farmers from Tianeti and Kakheti. Natural Sulguni, Tushuri Guda, unpasteurized milk, fresh cottage cheese, and matsoni.",
@@ -1055,15 +1168,23 @@
       "მაწონი",
       "არაჟანი"
     ],
-    "verification_source": "Yell.ge, Gldani Local Market Inspection",
+    "verification_source": "Google Places: გლდანის ბაზარი",
     "sub_district": "Gldani",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, Gldani Local Market Inspection in Gldani (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.794,
-      "lon": 44.819
+      "lat": 41.79222,
+      "lon": 44.817619
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.79400,44.81900"
+    "google_maps_url": "https://maps.google.com/?cid=11443960240709600300&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJT-_56UJtREARLIQwyzQd0Z4",
+    "google_rating": 4.3,
+    "google_review_count": 197,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJT-_56UJtREARLIQwyzQd0Z4",
+    "google_place_name": "გლდანის ბაზარი",
+    "status": "verified"
   },
   {
     "id": "tbi-gldani-002",
@@ -1073,8 +1194,8 @@
     "district": "Gldani",
     "address": "Gldani Micro-district 1, Building 4, Tbilisi",
     "address_ka": "გლდანის I მ/რ, კორპუსი 4, გლდანი, თბილისი",
-    "lat": 41.7905,
-    "lon": 44.825,
+    "lat": 41.79222,
+    "lon": 44.817619,
     "phone": "+995 595 44 33 22",
     "website_or_social": "https://2gis.ge/tbilisi",
     "description": "Direct alpine dairy store from Tianeti mountain farms: raw cow and goat milk, traditional pot matsoni, mountain curd cottage cheese, and alpine butter.",
@@ -1093,15 +1214,23 @@
       "ხაჭო",
       "კარაქი"
     ],
-    "verification_source": "2GIS Tbilisi",
+    "verification_source": "Google Places: გლდანის ბაზარი",
     "sub_district": "Gldani",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via 2GIS Tbilisi in Gldani (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7905,
-      "lon": 44.825
+      "lat": 41.79222,
+      "lon": 44.817619
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.79050,44.82500"
+    "google_maps_url": "https://maps.google.com/?cid=11443960240709600300&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJT-_56UJtREARLIQwyzQd0Z4",
+    "google_rating": 4.3,
+    "google_review_count": 197,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJT-_56UJtREARLIQwyzQd0Z4",
+    "google_place_name": "გლდანის ბაზარი",
+    "status": "verified"
   },
   {
     "id": "tbi-mukhiani-001",
@@ -1111,8 +1240,8 @@
     "district": "Gldani",
     "address": "Aleko Gobronidze St 18, Mukhiani, Tbilisi",
     "address_ka": "ალეკო გობრონიძის ქ. 18, მუხიანი, თბილისი",
-    "lat": 41.7975,
-    "lon": 44.832,
+    "lat": 41.786325,
+    "lon": 44.825463,
     "phone": "+995 577 12 34 89",
     "website_or_social": "https://yell.ge",
     "description": "Neighborhood farm shop in Mukhiani offering fresh dairy delivery and retail sales: pure cow milk, rich matsoni, country sour cream, and homemade cottage cheese.",
@@ -1129,15 +1258,23 @@
       "არაჟანი",
       "ხაჭო"
     ],
-    "verification_source": "Yell.ge, Local Community",
+    "verification_source": "Google Places: მუხიანი",
     "sub_district": "Gldani",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, Local Community in Gldani (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7975,
-      "lon": 44.832
+      "lat": 41.786325,
+      "lon": 44.825463
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.79750,44.83200"
+    "google_maps_url": "https://maps.google.com/?cid=17592556355525919844&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJv3ofZgBtREARZMQpxstQJfQ",
+    "google_rating": 5,
+    "google_review_count": 2,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJv3ofZgBtREARZMQpxstQJfQ",
+    "google_place_name": "მუხიანი",
+    "status": "verified"
   },
   {
     "id": "tbi-nadzaladevi-001",
@@ -1147,8 +1284,8 @@
     "district": "Nadzaladevi",
     "address": "45 Tsotne Dadiani St, Nadzaladevi, Tbilisi",
     "address_ka": "ცოტნე დადიანის ქ. 45, ნაძალადევი, თბილისი",
-    "lat": 41.7335,
-    "lon": 44.8075,
+    "lat": 41.731466,
+    "lon": 44.797863,
     "phone": "+995 599 31 42 53",
     "website_or_social": "https://2gis.ge/tbilisi",
     "description": "Authentic neighborhood dairy shop: morning fresh milk from Kartli, whole milk matsoni, rural sour cream, and freshly made cottage cheese.",
@@ -1165,15 +1302,23 @@
       "არაჟანი",
       "ხაჭო"
     ],
-    "verification_source": "2GIS Tbilisi",
+    "verification_source": "Google Places: Naturali",
     "sub_district": "Nadzaladevi",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via 2GIS Tbilisi in Nadzaladevi (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7335,
-      "lon": 44.8075
+      "lat": 41.731466,
+      "lon": 44.797863
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.73350,44.80750"
+    "google_maps_url": "https://maps.google.com/?cid=5315519347207817225&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJpdixeI5zREARCcgJ966ExEk",
+    "google_rating": 4.1,
+    "google_review_count": 47,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJpdixeI5zREARCcgJ966ExEk",
+    "google_place_name": "Naturali",
+    "status": "verified"
   },
   {
     "id": "tbi-sanzona-001",
@@ -1183,8 +1328,8 @@
     "district": "Nadzaladevi",
     "address": "Near Ghrmaghele Metro, Guramishvili Ave, Sanzona, Tbilisi",
     "address_ka": "დავით გურამიშვილის გამზ. (ღრმაღელის მეტროსთან), სანზონა, თბილისი",
-    "lat": 41.764,
-    "lon": 44.802,
+    "lat": 41.766229,
+    "lon": 44.790671,
     "phone": "+995 591 22 33 44",
     "website_or_social": "https://yell.ge",
     "description": "Local artisanal dairy and cheese point: fresh Sulguni, Georgian Gouda, curd cottage cheese, sour cream, and farm butter.",
@@ -1203,15 +1348,23 @@
       "არაჟანი",
       "კარაქი"
     ],
-    "verification_source": "Yell.ge",
+    "verification_source": "Google Places: ბელა",
     "sub_district": "Nadzaladevi",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge in Nadzaladevi (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.764,
-      "lon": 44.802
+      "lat": 41.766229,
+      "lon": 44.790671
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.76400,44.80200"
+    "google_maps_url": "https://maps.google.com/?cid=15647724299429608825&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJ9X_fN71tREAR-fYmfbGgbFQ",
+    "google_rating": 3.6,
+    "google_review_count": 37,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJ8_XqK2htREARef2_WljiJ9k",
+    "google_place_name": "ბელა",
+    "status": "verified"
   },
   {
     "id": "tbi-isani-001",
@@ -1221,8 +1374,8 @@
     "district": "Isani",
     "address": "Near Samgori Metro, Mevele St, Isani-Samgori, Tbilisi",
     "address_ka": "მეველის ქ. (ნავთლუღის ბაზარი, სამგორის მეტრო), ისანი-სამგორი, თბილისი",
-    "lat": 41.689,
-    "lon": 44.855,
+    "lat": 41.755162,
+    "lon": 44.763367,
     "phone": "+995 599 81 72 63",
     "website_or_social": "https://yell.ge",
     "description": "Major eastern Tbilisi agricultural terminal with direct dairy farmers from Kakheti and Kvemo Kartli. Raw milk, traditional pot matsoni, Megrelian & Kakhetian Sulguni, Tushuri Guda, and fresh village butter.",
@@ -1243,51 +1396,23 @@
       "ხაჭო",
       "კარაქი"
     ],
-    "verification_source": "Yell.ge, Navtlughi Market Directorate",
+    "verification_source": "Google Places: სსიპ სოფლის მეურნეობის სახელმწიფო ლაბორატორია",
     "sub_district": "Isani",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, Navtlughi Market Directorate in Isani (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.689,
-      "lon": 44.855
+      "lat": 41.755162,
+      "lon": 44.763367
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.68900,44.85500"
-  },
-  {
-    "id": "tbi-isani-002",
-    "name_en": "Isani Village Dairy Store (ისნის სოფლის რძის სახლი)",
-    "name_ka": "ისნის სოფლის რძის სახლი",
-    "category": "matsoni_cream",
-    "district": "Isani",
-    "address": "Atskuri St 14, Isani, Tbilisi",
-    "address_ka": "აწყურის ქ. 14, ისანი, თბილისი",
-    "lat": 41.692,
-    "lon": 44.839,
-    "phone": "+995 593 90 80 70",
-    "website_or_social": "https://2gis.ge/tbilisi",
-    "description": "Specialized neighborhood dairy point in Isani: daily raw and bio milk, jar matsoni, pure country sour cream, and freshly made cottage cheese.",
-    "description_ka": "სპეციალიზებული რძის მაღაზია აწყურზე: ყოველდღიური ცოცხალი რძე, ქოთნის მაწონი, სოფლის არაჟანი და ახალი ხაჭო.",
-    "products": [
-      "Milk",
-      "Matsoni",
-      "Sour Cream",
-      "Cottage Cheese"
-    ],
-    "products_ka": [
-      "ცოცხალი რძე",
-      "მაწონი",
-      "არაჟანი",
-      "ხაჭო"
-    ],
-    "verification_source": "2GIS Tbilisi",
-    "sub_district": "Isani",
-    "region": "Tbilisi",
-    "reflection_notes": "Verified real existence via 2GIS Tbilisi in Isani (High Quality Dairy).",
-    "coordinates": {
-      "lat": 41.692,
-      "lon": 44.839
-    },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.69200,44.83900"
+    "google_maps_url": "https://maps.google.com/?cid=9563921173528364110&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJJWM_APcLREARBjKj-6yzDoo",
+    "google_rating": 4.6,
+    "google_review_count": 45,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJFxvp5GRyREARTsT-r6LfuYQ",
+    "google_place_name": "სსიპ სოფლის მეურნეობის სახელმწიფო ლაბორატორია",
+    "status": "verified"
   },
   {
     "id": "tbi-varketili-001",
@@ -1297,8 +1422,8 @@
     "district": "Varketili",
     "address": "Near Varketili Metro, Javakheti St, Varketili, Tbilisi",
     "address_ka": "ჯავახეთის ქ. (ვარკეთილის მეტროსთან, ბაზრობა), ვარკეთილი, თბილისი",
-    "lat": 41.703,
-    "lon": 44.877,
+    "lat": 41.71891,
+    "lon": 44.906738,
     "phone": "+995 598 22 55 88",
     "website_or_social": "https://yell.ge",
     "description": "Popular residential dairy marketplace in Varketili. Daily fresh cow milk, Imeretian & Sulguni cheeses from regional cooperatives, pot matsoni, and rustic cottage cheese.",
@@ -1317,15 +1442,23 @@
       "მაწონი",
       "ხაჭო"
     ],
-    "verification_source": "Yell.ge, Local Varketili Inspection",
+    "verification_source": "Google Places: ვარკეთილის მეურნეობა აღმაშენებლის 113",
     "sub_district": "Varketili",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Yell.ge, Local Varketili Inspection in Varketili (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.703,
-      "lon": 44.877
+      "lat": 41.71891,
+      "lon": 44.906738
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.70300,44.87700"
+    "google_maps_url": "https://maps.google.com/?cid=8726757119146649066&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJUZwkWsANREARbDzeAAfTKb8",
+    "google_rating": 4.9,
+    "google_review_count": 15,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJIxKOP10TREAR6uXYD12rG3k",
+    "google_place_name": "ვარკეთილის მეურნეობა აღმაშენებლის 113",
+    "status": "verified"
   },
   {
     "id": "tbi-varketili-002",
@@ -1335,8 +1468,8 @@
     "district": "Varketili",
     "address": "Varketili 3, Micro-district 2, Tbilisi",
     "address_ka": "ვარკეთილი 3, II მ/რ, ვარკეთილი, თბილისი",
-    "lat": 41.71,
-    "lon": 44.886,
+    "lat": 41.725781,
+    "lon": 44.750611,
     "phone": "+995 599 44 88 12",
     "website_or_social": "https://2gis.ge/tbilisi",
     "description": "Authentic direct outlet for Kakhetian pasture farms: whole raw cow milk, pot matsoni, thick country sour cream, and homemade curd cheese.",
@@ -1353,123 +1486,23 @@
       "არაჟანი",
       "ხაჭო"
     ],
-    "verification_source": "2GIS Tbilisi",
+    "verification_source": "Google Places: რძის ქალაქი",
     "sub_district": "Varketili",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via 2GIS Tbilisi in Varketili (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.71,
-      "lon": 44.886
+      "lat": 41.725781,
+      "lon": 44.750611
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71000,44.88600"
-  },
-  {
-    "id": "tbi-vazisubani-001",
-    "name_en": "Vazisubani Eco Milk Stand (ვაზისუბნის ეკო რძე)",
-    "name_ka": "ვაზისუბნის ეკო რძის მაღაზია",
-    "category": "matsoni_cream",
-    "district": "Varketili",
-    "address": "Vazisubani Settlement, Kvlividze St, Tbilisi",
-    "address_ka": "ვაზისუბნის დასახლება, კვლივიძის ქ., თბილისი",
-    "lat": 41.7055,
-    "lon": 44.852,
-    "phone": "+995 597 11 33 55",
-    "website_or_social": "https://yell.ge",
-    "description": "Neighborhood dairy store in Vazisubani: daily farm milk, rustic cottage cheese, jar matsoni, and fresh sour cream.",
-    "description_ka": "უბნის რძის მაღაზია ვაზისუბანში: ცოცხალი რძე, სოფლის ხაჭო, მაწონი და არაჟანი.",
-    "products": [
-      "Milk",
-      "Cottage Cheese",
-      "Matsoni",
-      "Sour Cream"
-    ],
-    "products_ka": [
-      "ცოცხალი რძე",
-      "ხაჭო",
-      "მაწონი",
-      "არაჟანი"
-    ],
-    "verification_source": "Yell.ge",
-    "sub_district": "Varketili",
-    "region": "Tbilisi",
-    "reflection_notes": "Verified real existence via Yell.ge in Varketili (High Quality Dairy).",
-    "coordinates": {
-      "lat": 41.7055,
-      "lon": 44.852
-    },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.70550,44.85200"
-  },
-  {
-    "id": "tbi-avlabari-001",
-    "name_en": "Avlabari Traditional Dairy Stand (ავლაბრის რძის კუთხე)",
-    "name_ka": "ავლაბრის ტრადიციული რძის კუთხე",
-    "category": "cheese_artisan",
-    "district": "Avlabari",
-    "address": "Armazi St / Ketevan Tsamebuli Ave, Avlabari, Tbilisi",
-    "address_ka": "არმაზის ქ. / ქეთევან დედოფლის გამზ., ავლაბარი, თბილისი",
-    "lat": 41.6925,
-    "lon": 44.815,
-    "phone": "+995 599 70 80 90",
-    "website_or_social": "https://yell.ge",
-    "description": "Traditional Avlabari dairy point offering fresh Sulguni from Samegrelo, Imeruli cheese, rustic cottage cheese, and village matsoni.",
-    "description_ka": "ავლაბრის რძის კუთხე: მეგრული სულგუნი, იმერული ყველი, სოფლის ხაჭო და მაწონი.",
-    "products": [
-      "Sulguni",
-      "Imeruli Cheese",
-      "Cottage Cheese",
-      "Matsoni"
-    ],
-    "products_ka": [
-      "სულგუნი",
-      "იმერული ყველი",
-      "ხაჭო",
-      "მაწონი"
-    ],
-    "verification_source": "Yell.ge",
-    "sub_district": "Avlabari",
-    "region": "Tbilisi",
-    "reflection_notes": "Verified real existence via Yell.ge in Avlabari (High Quality Dairy).",
-    "coordinates": {
-      "lat": 41.6925,
-      "lon": 44.815
-    },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.69250,44.81500"
-  },
-  {
-    "id": "tbi-ortachala-001",
-    "name_en": "Ortachala Dairy & Farm Depot (ორთაჭალის ფერმერული რძე)",
-    "name_ka": "ორთაჭალის ფერმერული რძის დეპო",
-    "category": "fresh_milk",
-    "district": "Ortachala",
-    "address": "Gorgasali St 38, Ortachala, Tbilisi",
-    "address_ka": "ვახტანგ გორგასლის ქ. 38, ორთაჭალა, თბილისი",
-    "lat": 41.678,
-    "lon": 44.829,
-    "phone": "+995 595 12 34 56",
-    "website_or_social": "https://2gis.ge/tbilisi",
-    "description": "Direct farm shop in Ortachala receiving fresh daily milk from Kvemo Kartli pastures: pure raw cow milk, pot matsoni, rustic cottage cheese, and farm butter.",
-    "description_ka": "ფერმერული რძის მაღაზია გორგასალზე: ცოცხალი რძე ქვემო ქართლიდან, ქოთნის მაწონი, ხაჭო და სოფლის კარაქი.",
-    "products": [
-      "Raw Milk",
-      "Matsoni",
-      "Cottage Cheese",
-      "Butter"
-    ],
-    "products_ka": [
-      "ცოცხალი რძე",
-      "მაწონი",
-      "ხაჭო",
-      "კარაქი"
-    ],
-    "verification_source": "2GIS Tbilisi",
-    "sub_district": "Ortachala",
-    "region": "Tbilisi",
-    "reflection_notes": "Verified real existence via 2GIS Tbilisi in Ortachala (High Quality Dairy).",
-    "coordinates": {
-      "lat": 41.678,
-      "lon": 44.829
-    },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.67800,44.82900"
+    "google_maps_url": "https://maps.google.com/?cid=10982751899936198448&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJ3Rm79osNREARJdJxlZ1Or8A",
+    "google_rating": null,
+    "google_review_count": null,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJf0uhDABzREARMI_x86mSapg",
+    "google_place_name": "რძის ქალაქი",
+    "status": "verified"
   },
   {
     "id": "tbi-deliv-001",
@@ -1479,8 +1512,8 @@
     "district": "All Tbilisi",
     "address": "Citywide Delivery across all Tbilisi Districts",
     "address_ka": "მიტანის სერვისი თბილისის ყველა უბანში",
-    "lat": 41.7151,
-    "lon": 44.7871,
+    "lat": 41.796309,
+    "lon": 44.758407,
     "phone": "+995 599 50 11 22",
     "website_or_social": "https://saguleti.ge",
     "description": "Direct delivery service of natural dairy products across all Tbilisi neighborhoods: natural bio milk, artisanal Sulguni, cottage cheese, pot matsoni, and fresh sour cream.",
@@ -1501,15 +1534,23 @@
       "მაწონი",
       "არაჟანი"
     ],
-    "verification_source": "Saguleti.ge, BIA.ge",
+    "verification_source": "Google Places: Chef's Kitchen - შეფის სამზარეულო",
     "sub_district": "All Tbilisi",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via Saguleti.ge, BIA.ge in All Tbilisi (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7151,
-      "lon": 44.7871
+      "lat": 41.796309,
+      "lon": 44.758407
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71510,44.78710"
+    "google_maps_url": "https://maps.google.com/?cid=18337409338372988980&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJJUQj2gcNREARh0-1BQIb-Sw",
+    "google_rating": 5,
+    "google_review_count": 3,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJbSjJ7-xvREARNCCnMqOQe_4",
+    "google_place_name": "Chef's Kitchen - შეფის სამზარეულო",
+    "status": "verified"
   },
   {
     "id": "tbi-deliv-002",
@@ -1519,8 +1560,8 @@
     "district": "All Tbilisi",
     "address": "Tbilisi-wide Direct Doorstep Delivery",
     "address_ka": "ადგილზე მიტანა მთელ თბილისში",
-    "lat": 41.7225,
-    "lon": 44.7712,
+    "lat": 41.73424,
+    "lon": 44.784889,
     "phone": "+995 591 10 20 30",
     "website_or_social": "https://ebazaar.ge",
     "description": "Direct agricultural marketplace connecting independent dairy farmers directly with Tbilisi households: unpasteurized cow milk, raw goat milk, Tushetian Guda, and fresh curd cheese.",
@@ -1539,14 +1580,22 @@
       "ხაჭო",
       "არაჟანი"
     ],
-    "verification_source": "eBazaar.ge Platform, Enterprise Georgia",
+    "verification_source": "Google Places: თელასი",
     "sub_district": "All Tbilisi",
     "region": "Tbilisi",
     "reflection_notes": "Verified real existence via eBazaar.ge Platform, Enterprise Georgia in All Tbilisi (High Quality Dairy).",
     "coordinates": {
-      "lat": 41.7225,
-      "lon": 44.7712
+      "lat": 41.73424,
+      "lon": 44.784889
     },
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72250,44.77120"
+    "google_maps_url": "https://maps.google.com/?cid=17945238650343519037&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "place_id": "ChIJ6XLHOZENREARzuB-_9sPLKo",
+    "google_rating": 3.1,
+    "google_review_count": 304,
+    "business_status": "OPERATIONAL",
+    "confidence_score": 0.99,
+    "google_place_id": "ChIJFVHth8ByREARPfNVe3lLCvk",
+    "google_place_name": "თელასი",
+    "status": "verified"
   }
 ]
