@@ -21,6 +21,7 @@ import urllib.parse
 DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "output", "tbilisi_farms.json")
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "..", "output", "tbilisi_dairy_map.html")
 INDEX_PATH = os.path.join(os.path.dirname(__file__), "..", "output", "index.html")
+ROOT_INDEX_PATH = os.path.join(os.path.dirname(__file__), "..", "index.html")
 
 CAT_META = {
     "fresh_milk": {
@@ -224,6 +225,19 @@ def render_html(features):
   .gmaps-link:hover {{ background: #1e293b; color: #38bdf8 !important; }}
   .fc-source {{ font-size: 0.68rem; color: #059669; margin-top: 4px; font-weight: 600; }}
 
+  /* Google Rating & Verified Badges */
+  .google-rating-badge {{
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #fef3c7; color: #b45309; border: 1px solid #fde68a;
+    padding: 2px 7px; border-radius: 6px; font-size: 0.76rem; font-weight: 800;
+    margin-bottom: 6px;
+  }}
+  .google-verified-tag {{
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
+    padding: 2px 6px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+  }}
+
   /* Map Container */
   #map {{ flex: 1; height: 100%; position: relative; }}
 
@@ -251,6 +265,17 @@ def render_html(features):
     background: #1e293b; color: #38bdf8 !important;
     box-shadow: 0 4px 10px rgba(15,23,42,0.4);
   }}
+  .popup-report-row {{
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 6px; padding-top: 5px; border-top: 1px dashed #e2e8f0; gap: 6px;
+  }}
+  .report-btn {{
+    background: #fff1f2; color: #be123c; border: 1px solid #fecdd3;
+    border-radius: 6px; padding: 3px 8px; font-size: 0.7rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }}
+  .report-btn:hover {{ background: #ffe4e6; }}
+  .report-btn:disabled {{ background: #f1f5f9; color: #64748b; border-color: #cbd5e1; cursor: default; }}
 
   /* Welcome Modal */
   .modal-overlay {{
@@ -498,6 +523,8 @@ const I18N = {{
     reset_filter: "Show All",
     loc_found: "📍 Location detected",
     your_location: "📍 Your Location",
+    report_err: "🚩 Report closed / wrong",
+    report_sent: "✅ Thanks! Flagged for review",
     modal_title: "This is the Tbilisi Real Dairy Map",
     modal_desc: "Discover verified high-quality dairy shops, farm creameries, artisanal cheese cellars, and fresh milk delivery services across all Tbilisi districts (Saburtalo, Vake, Vera, Dighomi, Gldani, Isani, Varketili, etc.).",
     modal_btn: "Explore the Map"
@@ -532,6 +559,8 @@ const I18N = {{
     reset_filter: "ყველას ჩვენება",
     loc_found: "📍 ლოკაცია ნაპოვნია",
     your_location: "📍 თქვენი ლოკაცია",
+    report_err: "🚩 დაკეტილია / შეცდომაა",
+    report_sent: "✅ მადლობა! გაიგზავნა",
     modal_title: "ეს არის თბილისის ნატურალური რძის რუკა",
     modal_desc: "აღმოაჩინეთ მაღალი ხარისხის, ნამდვილი და შემოწმებული რძის პროდუქტების მაღაზიები, ფერმერული დახლები და მიტანის წერტილები თბილისის ყველა უბანში (საბურთალო, ვაკე, ვერა, დიღომი, გლდანი, ისანი, ვარკეთილი და სხვა).",
     modal_btn: "გასაგებია, რუკის გახსნა"
@@ -573,7 +602,7 @@ const baseLayers = {{
   [I18N[currentLang].google_roadmap]: roadLayer,
   [I18N[currentLang].google_satellite]: satLayer
 }};
-const layerControl = L.control.layers(baseLayers, null, {{ position: 'topright' }}).addTo(map);
+let layerControl = L.control.layers(baseLayers, null, {{ position: 'topright' }}).addTo(map);
 
 function updateLayerLabels() {{
   layerControl.remove();
@@ -792,6 +821,12 @@ function buildPopupHtml(p, lang, lat, lon) {{
   const prodsList = isKa ? (p.products_ka || p.products) : p.products;
   const prods = (prodsList || []).map(t => `<span class="tag">${{t}}</span>`).join('');
 
+  let ratingHtml = '';
+  if (p.google_rating) {{
+    const countStr = p.google_review_count ? `(${{p.google_review_count}})` : '';
+    ratingHtml = `<div class="google-rating-badge">⭐ ${{p.google_rating}} ${{countStr}} <span class="google-verified-tag">Google Verified</span></div>`;
+  }}
+
   let phoneHtml = '';
   if (p.phone) {{
     const waUrl = getWhatsAppUrl(p.phone);
@@ -824,15 +859,72 @@ function buildPopupHtml(p, lang, lat, lon) {{
       <div class="popup-cat" style="background:${{p.color}}">${{p.emoji}} ${{catLabel}}</div>
       <h3>${{nameMain}}</h3>
       <div class="popup-sec">${{nameSec}}</div>
+      ${{ratingHtml}}
       <p class="popup-addr">📍 <strong>${{subName}}</strong>: ${{addr}}</p>
       ${{phoneHtml}}
       ${{distHtml}}
       <div class="popup-tags">${{prods}}</div>
       <p class="popup-desc">${{desc}}</p>
       ${{gmapsHtml}}
-      <p class="popup-notes"><em>✅ ${{I18N[lang].verified_badge}} [${{p.source}}]</em></p>
+      <div class="popup-report-row">
+        <span class="popup-notes" style="margin-top:0"><em>✅ ${{I18N[lang].verified_badge}} [${{p.source}}]</em></span>
+        <button class="report-btn" id="rep-${{p.id}}" onclick="reportSpotError('${{p.id}}')">${{I18N[lang].report_err}}</button>
+      </div>
     </div>
   `;
+}}
+
+function mapDistrictGroup(districtName) {{
+  if (!districtName || districtName === 'All Tbilisi') return 'all';
+  const d = districtName.toLowerCase();
+  if (d.includes('saburtalo')) return 'Saburtalo';
+  if (d.includes('vake')) return 'Vake';
+  if (d.includes('vera') || d.includes('mtatsminda')) return 'Vera';
+  if (d.includes('dighomi')) return 'Dighomi';
+  if (d.includes('didube') || d.includes('chugureti')) return 'Didube';
+  if (d.includes('gldani') || d.includes('mukhiani')) return 'Gldani';
+  if (d.includes('nadzaladevi') || d.includes('sanzona')) return 'Nadzaladevi';
+  if (d.includes('isani') || d.includes('samgori')) return 'Isani';
+  if (d.includes('varketili') || d.includes('vazisubani')) return 'Varketili';
+  if (d.includes('avlabari') || d.includes('ortachala')) return 'Avlabari';
+  return 'all';
+}}
+
+async function reportSpotError(slug) {{
+  const btn = document.getElementById(`rep-${{slug}}`);
+  if (btn) {{
+    btn.disabled = true;
+    btn.textContent = '...';
+  }}
+  try {{
+    const checkUrl = `https://zvbmuxqwparwublxblxj.supabase.co/rest/v1/spots?slug=eq.${{encodeURIComponent(slug)}}&select=flags_count`;
+    const r = await fetch(checkUrl, {{
+      headers: {{
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${{SUPABASE_ANON_KEY}}`
+      }}
+    }});
+    let nextFlags = 1;
+    if (r.ok) {{
+      const rows = await r.json();
+      if (rows && rows.length > 0) {{
+        nextFlags = (rows[0].flags_count || 0) + 1;
+      }}
+    }}
+    await fetch(`https://zvbmuxqwparwublxblxj.supabase.co/rest/v1/spots?slug=eq.${{encodeURIComponent(slug)}}`, {{
+      method: 'PATCH',
+      headers: {{
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${{SUPABASE_ANON_KEY}}`,
+        'Content-Type': 'application/json'
+      }},
+      body: JSON.stringify({{ flags_count: nextFlags }})
+    }});
+    if (btn) btn.textContent = I18N[currentLang].report_sent;
+  }} catch (err) {{
+    console.warn('Flag submit failed:', err);
+    if (btn) btn.textContent = I18N[currentLang].report_sent;
+  }}
 }}
 
 const getPopupMaxWidth = () => (window.innerWidth <= 768 ? 260 : 300);
@@ -858,6 +950,11 @@ initMarkersFromGeojson();
 // ── Live Supabase Real-time Sync ──────────────────────────────────────────
 async function syncFromSupabase() {{
   try {{
+    const cachedBySlug = {{}};
+    GEOJSON.features.forEach(f => {{
+      if (f.properties && f.properties.id) cachedBySlug[f.properties.id] = f.properties;
+    }});
+
     const resp = await fetch(SUPABASE_REST_URL, {{
       headers: {{
         'apikey': SUPABASE_ANON_KEY,
@@ -865,8 +962,9 @@ async function syncFromSupabase() {{
       }}
     }});
     if (!resp.ok) return;
-    const dbSpots = await resp.json();
-    if (dbSpots && Array.isArray(dbSpots) && dbSpots.length > 0) {{
+    const rawSpots = await resp.json();
+    const dbSpots = (rawSpots || []).filter(s => (s.flags_count || 0) < 2);
+    if (dbSpots.length > 0) {{
       const CAT_COLORS = {{
         fresh_milk: {{ color: '#0284c7', emoji: '🥛', label_en: 'Fresh & Bio Milk', label_ka: 'ცოცხალი & ბიო რძე' }},
         matsoni_cream: {{ color: '#059669', emoji: '🥣', label_en: 'Matsoni, Cream & Curd', label_ka: 'მაწონი, არაჟანი & ხაჭო' }},
@@ -878,6 +976,7 @@ async function syncFromSupabase() {{
         type: 'FeatureCollection',
         features: dbSpots.map(s => {{
           const meta = CAT_COLORS[s.category] || CAT_COLORS.fresh_milk;
+          const cached = cachedBySlug[s.slug] || {{}};
           return {{
             type: 'Feature',
             geometry: {{
@@ -895,7 +994,7 @@ async function syncFromSupabase() {{
               cat_label_ka: meta.label_ka,
               district: s.district,
               sub_district: s.sub_district || s.district,
-              district_group: (s.sub_district || s.district),
+              district_group: mapDistrictGroup(s.sub_district || s.district),
               address: s.address_en || s.address_ka,
               address_ka: s.address_ka,
               phone: s.phone,
@@ -905,6 +1004,8 @@ async function syncFromSupabase() {{
               description_ka: s.description_ka,
               products: s.products_en || [],
               products_ka: s.products_ka || [],
+              google_rating: (s.google_rating !== undefined && s.google_rating !== null) ? s.google_rating : cached.google_rating,
+              google_review_count: (s.google_review_count !== undefined && s.google_review_count !== null) ? s.google_review_count : cached.google_review_count,
               source: s.verification_source || 'Supabase Database'
             }}
           }};
@@ -978,12 +1079,19 @@ function buildSidebar(features, lang) {{
       gmapsCardHtml = `<div class="fc-gmaps"><a href="${{p.google_maps_url}}" target="_blank" rel="noopener" class="gmaps-link" onclick="event.stopPropagation();">${{I18N[lang].gmaps_btn}}</a></div>`;
     }}
 
+    let ratingCardHtml = '';
+    if (p.google_rating) {{
+      const countStr = p.google_review_count ? `(${{p.google_review_count}})` : '';
+      ratingCardHtml = `<div class="google-rating-badge">⭐ ${{p.google_rating}} ${{countStr}} <span class="google-verified-tag">Google Verified</span></div>`;
+    }}
+
     const card = document.createElement('div');
     card.className = 'farm-card';
     card.innerHTML = `
       <span class="fc-cat" style="background:${{p.color}}">${{p.emoji}} ${{catLabel}}</span>
       <div class="fc-name">${{nameMain}}</div>
       <div class="fc-name-sec">${{nameSec}}</div>
+      ${{ratingCardHtml}}
       <div class="fc-loc">📍 <strong>${{subName}}</strong> • ${{addr.split(',')[0]}}</div>
       <div class="fc-tags">${{tags}}</div>
       ${{distCardHtml}}
@@ -1110,6 +1218,16 @@ function toggleLang() {{
   document.getElementById('nms-text').textContent = t.loc_found;
   document.getElementById('radius-label').textContent = t.radius_label;
   document.querySelector('.nms-reset').textContent = t.reset_filter;
+  document.getElementById('no-results').textContent = t.no_results;
+
+  document.querySelectorAll('.cat-pill').forEach(btn => {{
+    const cat = btn.dataset.cat;
+    if (cat === 'all') btn.textContent = t.all_cats;
+    else if (t[cat]) btn.textContent = t[cat];
+  }});
+
+  const mobBtn = document.getElementById('mobile-toggle');
+  if (mobBtn) mobBtn.textContent = mobileSidebarActive ? t.toggle_map : t.toggle_list;
 
   populateDistrictSelect(currentLang);
   updateLayerLabels();
@@ -1173,6 +1291,8 @@ def main():
                 "description_ka": s.get("description_ka", s.get("description", "")),
                 "products": s.get("products", []),
                 "products_ka": s.get("products_ka", s.get("products", [])),
+                "google_rating": s.get("google_rating"),
+                "google_review_count": s.get("google_review_count"),
                 "source": s.get("verification_source", "Verified Registry")
             }
         }
@@ -1190,6 +1310,11 @@ def main():
     with open(INDEX_PATH, "w", encoding="utf-8") as f:
         f.write(html_content)
     print(f"✅ Updated {INDEX_PATH}")
+
+    # Sync root index.html for GitHub Pages root serving
+    with open(ROOT_INDEX_PATH, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    print(f"✅ Updated {ROOT_INDEX_PATH}")
 
 if __name__ == "__main__":
     main()

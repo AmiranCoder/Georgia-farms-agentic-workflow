@@ -57,6 +57,8 @@ CREATE TABLE IF NOT EXISTS spots (
     
     -- 🛡️ Anti-Hallucination & Verification Auditing
     place_id VARCHAR(255),               -- Google Maps / 2GIS Place ID
+    google_rating NUMERIC(2, 1),         -- Live Google Maps rating (e.g. 4.7)
+    google_review_count INTEGER,         -- Google Maps user review count
     confidence_score NUMERIC(3, 2) DEFAULT 0.90 CHECK (confidence_score >= 0.00 AND confidence_score <= 1.00),
     status VARCHAR(30) DEFAULT 'verified' CHECK (status IN ('verified', 'pending', 'flagged', 'closed')),
     verification_source VARCHAR(150),
