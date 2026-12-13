@@ -1,6 +1,6 @@
 # 🏆 Evaluation Report: Tbilisi All-Districts High-Quality Dairy Platform
 **Mode**: `tbilisi`  
-**Generated At**: `2026-12-04 13:40:49 UTC`  
+**Generated At**: `2026-12-06 21:05:31 UTC`  
 **Composite Quality Score**: **`100.0%`** (Grade: **`A+`**)
 
 | Dimension | Target | Result | Status |
@@ -9,4 +9,4 @@
 | **BBox Accuracy** | 100% strictly in zone | 64/64 inside boundary | ✅ PASS |
 | **Category Balance** | 4/4 categories | 4/4 covered | ✅ PASS |
 | **Duplicate Check** | 0 duplicates | 0 detected | ✅ PASS |
-| **Map Artifact** | Leaflet + Google Tiles + i18n | Validated (146.3 KB) | ✅ PASS |
+| **Map Artifact** | Leaflet + Google Tiles + i18n | Validated (156.9 KB) | ✅ PASS |

@@ -3,37 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>თბილისის ნამდვილი რძის რუკა | Tbilisi Real Dairy Map</title>
+<title>AgroRuka — თბილისის ნამდვილი რძის რუკა | Tbilisi Real Dairy Map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; height: 100vh; display: flex; flex-direction: column; background: #f8fafc; color: #0f172a; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; height: 100vh; display: flex; flex-direction: column; background: #f8fafc; color: #0f172a; overflow: hidden; }
   
-  /* Header */
+  /* Navbar */
   #header {
-    background: #0369a1; color: white; padding: 10px 20px;
-    display: flex; align-items: center; justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 1000; flex-shrink: 0;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 52%, #0f766e 100%);
+    color: white; padding: 10px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 4px 16px rgba(12, 74, 110, 0.22); z-index: 1000; flex-shrink: 0;
   }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; cursor: pointer; }
+  .brand-logo {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.28);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .brand-wrap:hover .brand-logo { transform: translateY(-1px) scale(1.03); background: rgba(255,255,255,0.2); }
   .header-left { display: flex; flex-direction: column; gap: 2px; }
-  #header-title { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  #header-sub { font-size: 0.76rem; opacity: 0.9; color: #e0f2fe; }
-  .header-right { display: flex; align-items: center; gap: 14px; }
+  .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #header-title { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; line-height: 1.1; }
+  .brand-badge {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    background: rgba(52, 211, 153, 0.22); color: #a7f3d0;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    padding: 2px 8px; border-radius: 999px;
+  }
+  #header-sub { font-size: 0.75rem; opacity: 0.92; color: #e0f2fe; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-btn {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+    color: #f0f9ff; border-radius: 9px; padding: 6px 11px; font-size: 0.79rem;
+    font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.45); transform: translateY(-1px); }
   .lang-toggle {
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4);
-    color: white; border-radius: 20px; padding: 4px 12px; font-size: 0.82rem;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45);
+    color: white; border-radius: 999px; padding: 6px 13px; font-size: 0.8rem;
     font-weight: 700; cursor: pointer; transition: all 0.2s;
   }
-  .lang-toggle:hover { background: rgba(255,255,255,0.3); }
-  .stats { font-size: 0.8rem; background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 12px; }
+  .lang-toggle:hover { background: rgba(255,255,255,0.34); transform: translateY(-1px); }
+  .stats {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.8rem; font-weight: 700;
+    background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255,255,255,0.18);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+  }
 
   /* Main Layout */
-  #main { display: flex; flex: 1; overflow: hidden; position: relative; }
+  #main { display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative; }
   
   /* Sidebar */
   #sidebar {
     width: 380px; background: white; border-right: 1px solid #e2e8f0;
-    display: flex; flex-direction: column; z-index: 500; flex-shrink: 0;
+    display: flex; flex-direction: column; min-height: 0; z-index: 500; flex-shrink: 0;
   }
   #controls { padding: 14px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
   
@@ -127,7 +164,6 @@
     transition: background 0.15s;
   }
   .gmaps-link:hover { background: #1e293b; color: #38bdf8 !important; }
-  .fc-source { font-size: 0.68rem; color: #059669; margin-top: 4px; font-weight: 600; }
 
   /* Google Rating & Verified Badges */
   .google-rating-badge {
@@ -145,6 +181,92 @@
   /* Map Container */
   #map { flex: 1; height: 100%; position: relative; }
 
+  /* Farms Around Style AgroRuka Map Pins */
+  .agro-pin-icon { background: transparent !important; border: none !important; }
+  .agro-pin-wrap {
+    position: relative; width: 42px; height: 52px;
+    display: flex; align-items: flex-start; justify-content: center;
+    cursor: pointer;
+  }
+  .agro-pin-shadow {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 18px; height: 5px; border-radius: 50%;
+    background: rgba(15, 23, 42, 0.28);
+    filter: blur(1.5px);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .agro-pin-pulse {
+    position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 11px; border-radius: 50%;
+    border: 2px solid #16a34a; opacity: 0; pointer-events: none;
+  }
+  .agro-pin-wrap.is-active .agro-pin-pulse {
+    animation: agroPinPulse 1.6s ease-out infinite;
+  }
+  @keyframes agroPinPulse {
+    0% { transform: translateX(-50%) scale(0.7); opacity: 0.9; }
+    100% { transform: translateX(-50%) scale(2.2); opacity: 0; }
+  }
+  .agro-pin {
+    position: relative; width: 40px; height: 50px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    transform-origin: 50% 92%;
+    filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.26));
+  }
+  .agro-pin-shape {
+    fill: #ffffff;
+    stroke: #334155;
+    stroke-width: 1.9;
+    transition: stroke 0.18s ease, stroke-width 0.18s ease, fill 0.18s ease;
+  }
+  .agro-pin-wrap:hover .agro-pin {
+    transform: translateY(-4px) scale(1.13);
+    filter: drop-shadow(0 8px 15px rgba(15, 23, 42, 0.34));
+  }
+  .agro-pin-wrap:hover .agro-pin-shape {
+    stroke: #15803d;
+    stroke-width: 2.3;
+  }
+  .agro-pin-wrap:hover .agro-pin-shadow {
+    transform: translateX(-50%) scale(0.8); opacity: 0.2;
+  }
+  .agro-pin-wrap.is-active .agro-pin {
+    transform: translateY(-5px) scale(1.18);
+    filter: drop-shadow(0 10px 18px rgba(21, 128, 61, 0.42));
+  }
+  .agro-pin-wrap.is-active .agro-pin-shape {
+    fill: #f0fdf4;
+    stroke: #15803d;
+    stroke-width: 2.5;
+  }
+  .agro-pin-art {
+    position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .agro-pin-art img {
+    width: 24px; height: 24px; display: block;
+    filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.18));
+  }
+  .leaflet-tooltip.agro-tooltip {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(6px);
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  }
+  .leaflet-tooltip.agro-tooltip::before {
+    border-top-color: rgba(255, 255, 255, 0.97);
+  }
+  .agro-tt-sub {
+    display: block; font-size: 0.68rem; font-weight: 600; color: #64748b; margin-top: 1px;
+  }
+
   /* Popups */
   .popup-card { padding: 4px; max-width: 290px; }
   .popup-cat { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; color: white; margin-bottom: 6px; }
@@ -156,7 +278,6 @@
   .popup-phone a:hover { text-decoration: underline; }
   .popup-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
   .popup-desc { font-size: 0.78rem; color: #475569; line-height: 1.4; margin: 6px 0; }
-  .popup-notes { font-size: 0.72rem; color: #0369a1; margin-top: 4px; }
   .popup-gmaps { margin-top: 8px; }
   .gmaps-btn {
     display: inline-flex; align-items: center; justify-content: center; width: 100%; text-align: center;
@@ -169,17 +290,6 @@
     background: #1e293b; color: #38bdf8 !important;
     box-shadow: 0 4px 10px rgba(15,23,42,0.4);
   }
-  .popup-report-row {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 6px; padding-top: 5px; border-top: 1px dashed #e2e8f0; gap: 6px;
-  }
-  .report-btn {
-    background: #fff1f2; color: #be123c; border: 1px solid #fecdd3;
-    border-radius: 6px; padding: 3px 8px; font-size: 0.7rem; font-weight: 600;
-    cursor: pointer; transition: all 0.15s;
-  }
-  .report-btn:hover { background: #ffe4e6; }
-  .report-btn:disabled { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; cursor: default; }
 
   /* Welcome Modal */
   .modal-overlay {
@@ -216,15 +326,41 @@
     background: linear-gradient(135deg, #02537c 0%, #0369a1 100%);
   }
 
+  /* Footer */
+  #footer {
+    background: #0f172a; color: #cbd5e1;
+    border-top: 1px solid #1e293b;
+    padding: 8px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 0.76rem; flex-shrink: 0; z-index: 900;
+  }
+  .footer-left { display: flex; align-items: center; gap: 8px; color: #94a3b8; }
+  .footer-brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 6px; }
+  .footer-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .footer-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #e2e8f0; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+  }
+  .footer-link {
+    background: none; border: none; color: #38bdf8; font-size: 0.74rem; font-weight: 700;
+    cursor: pointer; padding: 2px 4px; transition: color 0.15s;
+  }
+  .footer-link:hover { color: #7dd3fc; text-decoration: underline; }
+
   /* Mobile Responsive */
   .mobile-toggle-btn { display: none; }
   #no-results { display: none; padding: 20px; text-align: center; color: #666; font-size: 0.88rem; }
 
   @media (max-width: 768px) {
-    #header { padding: 10px 14px; }
-    #header-title { font-size: 1.05rem; }
-    #header-title span { display: none; }
-    .stats { display: none; }
+    #header { padding: 9px 14px; gap: 8px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 9px; }
+    #header-title { font-size: 1.06rem; }
+    .brand-badge { display: none; }
+    #header-sub { display: none; }
+    .nav-links { display: none; }
+    .stats { padding: 4px 9px; font-size: 0.74rem; }
+    .lang-toggle { padding: 5px 10px; font-size: 0.76rem; }
     #main { position: relative; }
     #sidebar {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -234,12 +370,14 @@
     #map.mobile-hidden { display: none; }
     .mobile-toggle-btn {
       display: flex; align-items: center; justify-content: center;
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%);
       z-index: 1500; background: #0369a1; color: white;
       border: 2px solid white; border-radius: 30px;
       padding: 10px 22px; font-size: 0.92rem; font-weight: 700;
       box-shadow: 0 4px 14px rgba(0,0,0,0.38); cursor: pointer;
     }
+    #footer { padding: 7px 14px; font-size: 0.7rem; }
+    .footer-right .footer-chip-hide-mobile { display: none; }
 
     /* Compact Leaflet Popups on Mobile */
     .leaflet-popup-content-wrapper {
@@ -305,16 +443,32 @@
 </head>
 <body>
 
-<div id="header">
-  <div class="header-left">
-    <h1 id="header-title">🥛 Tbilisi Real Dairy Directory <span>| თბილისის ნამდვილი რძის ობიექტები</span></h1>
-    <div id="header-sub">Verified Real Shops & Delivery across all Tbilisi Districts • Raw Milk, Bio Milk, Curd, Matsoni, Sour Cream</div>
+<header id="header">
+  <div class="brand-wrap" onclick="resetMapHome()" title="AgroRuka">
+    <div class="brand-logo" aria-label="AgroRuka Logo">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C11.373 3 6 8.373 6 15C6 23.25 18 33 18 33C18 33 30 23.25 30 15C30 8.373 24.627 3 18 3Z" fill="#34D399" fill-opacity="0.25" stroke="#A7F3D0" stroke-width="2"/>
+        <path d="M18 8.5C18 8.5 12.5 14.3 12.5 18.2C12.5 21.238 14.962 23.7 18 23.7C21.038 23.7 23.5 21.238 23.5 18.2C23.5 14.3 18 8.5 18 8.5Z" fill="#FFFFFF"/>
+        <path d="M15.2 18.6C16.2 17.1 18.4 16.4 20.6 17.2C19.8 19.3 17.8 20.6 15.5 20.1C15.2 19.6 15.1 19.1 15.2 18.6Z" fill="#059669"/>
+      </svg>
+    </div>
+    <div class="header-left">
+      <div class="brand-title-row">
+        <h1 id="header-title">AgroRuka</h1>
+        <span class="brand-badge" id="brand-badge">თბილისი • რძე & ყველი</span>
+      </div>
+      <div id="header-sub">ნამდვილი ფერმერული რძე, მაწონი, ხაჭო და ხელნაკეთი ყველი თბილისის ყველა უბანში</div>
+    </div>
   </div>
   <div class="header-right">
-    <div class="stats"><span id="stat-total">0</span> <span id="stat-label">ობიექტი</span></div>
+    <nav class="nav-links" aria-label="Primary">
+      <button class="nav-btn" id="nav-map-btn" onclick="resetMapHome()">🗺️ რუკა</button>
+      <button class="nav-btn" id="nav-about-btn" onclick="openWelcomeModal()">ℹ️ შესახებ</button>
+    </nav>
+    <div class="stats"><span class="live-dot"></span><span id="stat-total">0</span> <span id="stat-label">ობიექტი</span></div>
     <button class="lang-toggle" onclick="toggleLang()" id="lang-btn">English</button>
   </div>
-</div>
+</header>
 
 <div id="main">
   <div id="sidebar">
@@ -365,13 +519,37 @@
   <div id="map"></div>
 </div>
 
+<footer id="footer">
+  <div class="footer-left">
+    <span class="footer-brand">
+      <svg width="16" height="16" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C11.373 3 6 8.373 6 15C6 23.25 18 33 18 33C18 33 30 23.25 30 15C30 8.373 24.627 3 18 3Z" fill="#10B981" stroke="#6EE7B7" stroke-width="2"/>
+        <path d="M18 9C18 9 13 14.5 13 18C13 20.761 15.239 23 18 23C20.761 23 23 20.761 23 18C23 14.5 18 9 18 9Z" fill="#FFFFFF"/>
+      </svg>
+      AgroRuka
+    </span>
+    <span id="footer-copy">© 2026 • თბილისის ნამდვილი ფერმერული რძისა და ყველის რუკა</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-chip footer-chip-hide-mobile" id="footer-districts">📍 თბილისის 10+ უბანი</span>
+    <span class="footer-chip" id="footer-verified">✅ Google Maps ვერიფიცირებული</span>
+    <button class="footer-link" id="footer-about-btn" onclick="openWelcomeModal()">პროექტის შესახებ</button>
+  </div>
+</footer>
+
 <button class="mobile-toggle-btn" id="mobile-toggle" onclick="toggleMobileView()">📋 სიის ნახვა</button>
 
 <!-- Welcome Modal -->
 <div id="welcome-modal" class="modal-overlay">
   <div class="modal-card">
-    <div class="modal-icon">🥛</div>
-    <h2 class="modal-title" id="modal-title">ეს არის თბილისის ნატურალური რძის რუკა</h2>
+    <div class="modal-icon">
+      <svg width="52" height="52" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C11.373 3 6 8.373 6 15C6 23.25 18 33 18 33C18 33 30 23.25 30 15C30 8.373 24.627 3 18 3Z" fill="#0284C7" fill-opacity="0.16" stroke="#0284C7" stroke-width="2"/>
+        <path d="M18 8.5C18 8.5 12.5 14.3 12.5 18.2C12.5 21.238 14.962 23.7 18 23.7C21.038 23.7 23.5 21.238 23.5 18.2C23.5 14.3 18 8.5 18 8.5Z" fill="#0284C7"/>
+        <path d="M15.2 18.6C16.2 17.1 18.4 16.4 20.6 17.2C19.8 19.3 17.8 20.6 15.5 20.1C15.2 19.6 15.1 19.1 15.2 18.6Z" fill="#34D399"/>
+      </svg>
+    </div>
+    <h2 class="modal-title" id="modal-title">AgroRuka — თბილისის ნატურალური რძის რუკა</h2>
     <p class="modal-desc" id="modal-desc">
       აღმოაჩინეთ მაღალი ხარისხის, ნამდვილი და შემოწმებული რძის პროდუქტების მაღაზიები, ფერმერული დახლები და მიტანის წერტილები თბილისის ყველა უბანში (საბურთალო, ვაკე, ვერა, დიღომი, გლდანი, ისანი, ვარკეთილი და სხვა).
     </p>
@@ -398,8 +576,15 @@ let isNearMeActive = false;
 
 const I18N = {
   en: {
-    header_title: "🥛 Tbilisi Real Dairy Directory",
-    header_sub: "Verified Real Shops & Delivery across all Tbilisi Districts • Raw Milk, Bio Milk, Curd, Matsoni, Sour Cream",
+    header_title: "AgroRuka",
+    brand_badge: "Tbilisi • Dairy & Cheese",
+    header_sub: "Real farm milk, matsoni, curd & artisanal cheese across all Tbilisi districts",
+    nav_map: "🗺️ Map",
+    nav_about: "ℹ️ About",
+    footer_copy: "© 2026 • Real Farm Dairy & Cheese Map of Tbilisi",
+    footer_districts: "📍 10+ Tbilisi Districts",
+    footer_verified: "✅ Google Maps Verified",
+    footer_about: "About AgroRuka",
     stat_label: "spots",
     search_placeholder: "Search: milk, matsoni, cottage cheese, sour cream...",
     all_districts: "All Tbilisi Districts",
@@ -411,7 +596,6 @@ const I18N = {
     no_results: "No verified dairy producers match your search criteria.",
     call: "Call / WhatsApp",
     website: "Website / Page",
-    verified_badge: "Verified Real Existence",
     gmaps_btn: "📍 View on Google Maps",
     google_roadmap: "Google Roadmap",
     google_satellite: "Google Satellite",
@@ -427,15 +611,20 @@ const I18N = {
     reset_filter: "Show All",
     loc_found: "📍 Location detected",
     your_location: "📍 Your Location",
-    report_err: "🚩 Report closed / wrong",
-    report_sent: "✅ Thanks! Flagged for review",
-    modal_title: "This is the Tbilisi Real Dairy Map",
+    modal_title: "AgroRuka — Tbilisi Real Dairy Map",
     modal_desc: "Discover verified high-quality dairy shops, farm creameries, artisanal cheese cellars, and fresh milk delivery services across all Tbilisi districts (Saburtalo, Vake, Vera, Dighomi, Gldani, Isani, Varketili, etc.).",
     modal_btn: "Explore the Map"
   },
   ka: {
-    header_title: "🥛 Tbilisi Real Dairy Directory",
-    header_sub: "Verified Real Shops & Delivery across all Tbilisi Districts • Raw Milk, Bio Milk, Curd, Matsoni, Sour Cream",
+    header_title: "AgroRuka",
+    brand_badge: "თბილისი • რძე & ყველი",
+    header_sub: "ნამდვილი ფერმერული რძე, მაწონი, ხაჭო და ხელნაკეთი ყველი თბილისის ყველა უბანში",
+    nav_map: "🗺️ რუკა",
+    nav_about: "ℹ️ შესახებ",
+    footer_copy: "© 2026 • თბილისის ნამდვილი ფერმერული რძისა და ყველის რუკა",
+    footer_districts: "📍 თბილისის 10+ უბანი",
+    footer_verified: "✅ Google Maps ვერიფიცირებული",
+    footer_about: "პროექტის შესახებ",
     stat_label: "ობიექტი",
     search_placeholder: "ძიება: რძე, მაწონი, ხაჭო, არაჟანი, ყველი...",
     all_districts: "მთელი თბილისი",
@@ -447,7 +636,6 @@ const I18N = {
     no_results: "მითითებული ფილტრებით რძის ობიექტი ვერ მოიძებნა.",
     call: "დარეკვა / WhatsApp",
     website: "ვებ-გვერდი / ბმული",
-    verified_badge: "ნამდვილი შემოწმებული ობიექტი",
     gmaps_btn: "📍 ნახე Google Maps-ზე",
     google_roadmap: "Google რუკა",
     google_satellite: "Google თანამგზავრი",
@@ -463,9 +651,7 @@ const I18N = {
     reset_filter: "ყველას ჩვენება",
     loc_found: "📍 ლოკაცია ნაპოვნია",
     your_location: "📍 თქვენი ლოკაცია",
-    report_err: "🚩 დაკეტილია / შეცდომაა",
-    report_sent: "✅ მადლობა! გაიგზავნა",
-    modal_title: "ეს არის თბილისის ნატურალური რძის რუკა",
+    modal_title: "AgroRuka — თბილისის ნატურალური რძის რუკა",
     modal_desc: "აღმოაჩინეთ მაღალი ხარისხის, ნამდვილი და შემოწმებული რძის პროდუქტების მაღაზიები, ფერმერული დახლები და მიტანის წერტილები თბილისის ყველა უბანში (საბურთალო, ვაკე, ვერა, დიღომი, გლდანი, ისანი, ვარკეთილი და სხვა).",
     modal_btn: "გასაგებია, რუკის გახსნა"
   }
@@ -475,8 +661,29 @@ function closeWelcomeModal() {
   const modal = document.getElementById('welcome-modal');
   if (modal) {
     modal.classList.add('hidden');
-    setTimeout(() => modal.remove(), 350);
   }
+}
+
+function openWelcomeModal() {
+  const modal = document.getElementById('welcome-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+  }
+}
+
+function resetMapHome() {
+  currentCategory = 'all';
+  currentDistrict = 'all';
+  currentSearch = '';
+  document.getElementById('search-input').value = '';
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === 'all');
+  });
+  populateDistrictSelect(currentLang);
+  render();
+  setActivePin(null);
+  map.closePopup();
+  map.flyTo([41.7200, 44.7800], 12, { animate: true, duration: 0.7 });
 }
 
 // ── Map Init (Centered on Tbilisi) ──────────────────────────────────
@@ -519,22 +726,52 @@ function updateLayerLabels() {
   layerControl = L.control.layers(newBase, null, { position: 'topright' }).addTo(map);
 }
 
-function makeIcon(color, emoji) {
+const PIN_TWEMOJI_URLS = {
+  fresh_milk: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f95b.svg',
+  matsoni_cream: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f963.svg',
+  cheese_artisan: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f9c0.svg',
+  delivery_coop: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f69a.svg'
+};
+
+function makeIcon(p) {
+  const iconUrl = PIN_TWEMOJI_URLS[p.category] || PIN_TWEMOJI_URLS.fresh_milk;
+  const fallbackEmoji = p.emoji || '🥛';
   return L.divIcon({
-    className: 'custom-pin',
-    html: `<div style="
-      background-color: ${color};
-      width: 32px; height: 32px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      border: 2px solid white;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-      display: flex; align-items: center; justify-content: center;
-    "><span style="transform: rotate(45deg); font-size: 15px;">${emoji}</span></div>`,
-    iconSize: [32, 32],
-    iconAnchor: [16, 32],
-    popupAnchor: [0, -32]
+    className: 'agro-pin-icon',
+    html: `
+      <div class="agro-pin-wrap" data-pin-id="${p.id}">
+        <div class="agro-pin-shadow"></div>
+        <div class="agro-pin-pulse"></div>
+        <div class="agro-pin">
+          <svg width="40" height="50" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="agro-pin-shape" d="M18 2C9.163 2 2 9.163 2 18C2 28.8 14.4 39.2 17.15 41.45C17.64 41.85 18.36 41.85 18.85 41.45C21.6 39.2 34 28.8 34 18C34 9.163 26.837 2 18 2Z"/>
+          </svg>
+          <div class="agro-pin-art">
+            <img src="${iconUrl}" alt="${fallbackEmoji}" loading="lazy" />
+          </div>
+        </div>
+      </div>`,
+    iconSize: [42, 52],
+    iconAnchor: [21, 50],
+    popupAnchor: [0, -46],
+    tooltipAnchor: [0, -44]
   });
+}
+
+function buildTooltipHtml(p, lang) {
+  const isKa = (lang === 'ka');
+  const name = isKa ? p.name_ka : p.name_en;
+  const sub = p.sub_district || p.district || '';
+  const ratingStr = p.google_rating ? ` • ⭐ ${p.google_rating}` : '';
+  return `${name}<span class="agro-tt-sub">📍 ${sub}${ratingStr}</span>`;
+}
+
+function setActivePin(slug) {
+  document.querySelectorAll('.agro-pin-wrap.is-active').forEach(el => el.classList.remove('is-active'));
+  markers.forEach(mk => mk.setZIndexOffset(mk.featureProps && mk.featureProps.id === slug ? 1000 : 0));
+  if (!slug) return;
+  const target = document.querySelector(`.agro-pin-wrap[data-pin-id="${slug}"]`);
+  if (target) target.classList.add('is-active');
 }
 
 function getWhatsAppUrl(phone) {
@@ -770,10 +1007,6 @@ function buildPopupHtml(p, lang, lat, lon) {
       <div class="popup-tags">${prods}</div>
       <p class="popup-desc">${desc}</p>
       ${gmapsHtml}
-      <div class="popup-report-row">
-        <span class="popup-notes" style="margin-top:0"><em>✅ ${I18N[lang].verified_badge} [${p.source}]</em></span>
-        <button class="report-btn" id="rep-${p.id}" onclick="reportSpotError('${p.id}')">${I18N[lang].report_err}</button>
-      </div>
     </div>
   `;
 }
@@ -794,43 +1027,6 @@ function mapDistrictGroup(districtName) {
   return 'all';
 }
 
-async function reportSpotError(slug) {
-  const btn = document.getElementById(`rep-${slug}`);
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = '...';
-  }
-  try {
-    const checkUrl = `https://zvbmuxqwparwublxblxj.supabase.co/rest/v1/spots?slug=eq.${encodeURIComponent(slug)}&select=flags_count`;
-    const r = await fetch(checkUrl, {
-      headers: {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-      }
-    });
-    let nextFlags = 1;
-    if (r.ok) {
-      const rows = await r.json();
-      if (rows && rows.length > 0) {
-        nextFlags = (rows[0].flags_count || 0) + 1;
-      }
-    }
-    await fetch(`https://zvbmuxqwparwublxblxj.supabase.co/rest/v1/spots?slug=eq.${encodeURIComponent(slug)}`, {
-      method: 'PATCH',
-      headers: {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ flags_count: nextFlags })
-    });
-    if (btn) btn.textContent = I18N[currentLang].report_sent;
-  } catch (err) {
-    console.warn('Flag submit failed:', err);
-    if (btn) btn.textContent = I18N[currentLang].report_sent;
-  }
-}
-
 const getPopupMaxWidth = () => (window.innerWidth <= 768 ? 260 : 300);
 let markers = [];
 
@@ -840,10 +1036,22 @@ function initMarkersFromGeojson() {
   GEOJSON.features.forEach(f => {
     const p = f.properties;
     const [lon, lat] = f.geometry.coordinates;
-    const marker = L.marker([lat, lon], { icon: makeIcon(p.color, p.emoji) })
-      .bindPopup(buildPopupHtml(p, currentLang, lat, lon), { maxWidth: getPopupMaxWidth() });
+    const marker = L.marker([lat, lon], { icon: makeIcon(p), riseOnHover: true })
+      .bindPopup(buildPopupHtml(p, currentLang, lat, lon), { maxWidth: getPopupMaxWidth() })
+      .bindTooltip(buildTooltipHtml(p, currentLang), { direction: 'top', className: 'agro-tooltip', opacity: 1 });
     marker.featureProps = p;
     marker.coords = [lat, lon];
+    marker.on('popupopen', () => {
+      setActivePin(p.id);
+      document.querySelectorAll('.farm-card').forEach(c => {
+        const match = (c.dataset.slug === p.id);
+        c.classList.toggle('selected', match);
+        if (match) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    marker.on('popupclose', () => {
+      setActivePin(null);
+    });
     marker.addTo(map);
     markers.push(marker);
   });
@@ -928,6 +1136,7 @@ function updateAllMarkersPopups() {
   markers.forEach(m => {
     const wasOpen = m.isPopupOpen();
     m.bindPopup(buildPopupHtml(m.featureProps, currentLang, m.coords[0], m.coords[1]), { maxWidth: getPopupMaxWidth() });
+    m.setTooltipContent(buildTooltipHtml(m.featureProps, currentLang));
     if (wasOpen) m.openPopup();
   });
 }
@@ -991,6 +1200,7 @@ function buildSidebar(features, lang) {
 
     const card = document.createElement('div');
     card.className = 'farm-card';
+    card.dataset.slug = p.id;
     card.innerHTML = `
       <span class="fc-cat" style="background:${p.color}">${p.emoji} ${catLabel}</span>
       <div class="fc-name">${nameMain}</div>
@@ -1001,14 +1211,13 @@ function buildSidebar(features, lang) {
       ${distCardHtml}
       ${waCardHtml}
       ${gmapsCardHtml}
-      <div class="fc-source">✅ ${I18N[lang].verified_badge} [${p.source}]</div>
     `;
 
     card.addEventListener('click', () => {
       document.querySelectorAll('.farm-card').forEach(c => c.classList.remove('selected'));
       card.classList.add('selected');
       map.flyTo([lat, lon], 16, { animate: true, duration: 0.8 });
-      const m = markers.find(mk => mk.coords[0] === lat && mk.coords[1] === lon);
+      const m = markers.find(mk => mk.featureProps && mk.featureProps.id === p.id);
       if (m) m.openPopup();
       if (window.innerWidth <= 768) {
         toggleMobileView();
@@ -1116,6 +1325,17 @@ function toggleLang() {
   const t = I18N[currentLang];
 
   document.getElementById('lang-btn').textContent = (currentLang === 'ka' ? 'English' : 'ქართული');
+  document.getElementById('brand-badge').textContent = t.brand_badge;
+  document.getElementById('header-sub').textContent = t.header_sub;
+  document.getElementById('nav-map-btn').textContent = t.nav_map;
+  document.getElementById('nav-about-btn').textContent = t.nav_about;
+  document.getElementById('footer-copy').textContent = t.footer_copy;
+  document.getElementById('footer-districts').textContent = t.footer_districts;
+  document.getElementById('footer-verified').textContent = t.footer_verified;
+  document.getElementById('footer-about-btn').textContent = t.footer_about;
+  document.getElementById('modal-title').textContent = t.modal_title;
+  document.getElementById('modal-desc').textContent = t.modal_desc;
+  document.getElementById('modal-btn').textContent = t.modal_btn;
   document.getElementById('stat-label').textContent = t.stat_label;
   document.getElementById('search-input').placeholder = t.search_placeholder;
   document.getElementById('near-me-btn').textContent = t.near_me;
