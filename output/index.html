@@ -1,211 +1,271 @@
 <!DOCTYPE html>
 <html lang="ka">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🥛 Saburtalo Real Dairy Directory | საბურთალოს ნამდვილი რძის ობიექტების რუკა</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroRuka — თბილისის ნამდვილი რძის რუკა | Tbilisi Real Dairy Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; height: 100vh; overflow: hidden; color: #202124; }
-
-  /* Zero-seam Leaflet tile rendering */
-  .leaflet-container { background: #e8eaed !important; }
-  .leaflet-tile {
-    outline: 1px solid transparent;
-    transform-origin: 0 0;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-  }
-  .leaflet-tile-loaded { box-shadow: 0 0 1px rgba(0, 0, 0, 0.05); }
-  img.leaflet-tile {
-    width: 256px !important;
-    height: 256px !important;
-    margin: -0.5px;
-    padding: 0.5px;
-  }
-
-  /* Header */
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; height: 100vh; display: flex; flex-direction: column; background: #f8fafc; color: #0f172a; overflow: hidden; }
+  
+  /* Navbar */
   #header {
-    background: linear-gradient(135deg, #0369a1 0%, #0284c7 45%, #059669 100%);
-    color: white; padding: 12px 22px;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.25); z-index: 1000; flex-shrink: 0;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 52%, #0f766e 100%);
+    color: white; padding: 10px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 4px 16px rgba(12, 74, 110, 0.22); z-index: 1000; flex-shrink: 0;
   }
-  .header-left { flex: 1; }
-  #header-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.2px; }
-  #header-title span { font-weight: 300; opacity: 0.92; font-size: 1.05rem; }
-  #header-sub { font-size: 0.78rem; opacity: 0.9; margin-top: 3px; }
-
-  .header-right { display: flex; align-items: center; gap: 20px; }
-  .stats { display: flex; gap: 18px; }
-  .stat { text-align: center; }
-  .stat .num { font-size: 1.55rem; font-weight: 800; line-height: 1; }
-  .stat .lbl { font-size: 0.65rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; }
-
-  /* Language Switcher Pill */
-  .lang-switcher {
-    display: flex; align-items: center;
-    background: rgba(255, 255, 255, 0.22);
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    border-radius: 24px; padding: 3px; gap: 2px;
+  .brand-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; cursor: pointer; }
+  .brand-logo {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.28);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
   }
-  .lang-btn {
-    border: none; background: transparent; color: white;
-    padding: 6px 13px; font-size: 0.82rem; font-weight: 700;
-    border-radius: 20px; cursor: pointer; transition: all 0.2s ease;
+  .brand-wrap:hover .brand-logo { transform: translateY(-1px) scale(1.03); background: rgba(255,255,255,0.2); }
+  .header-left { display: flex; flex-direction: column; gap: 2px; }
+  .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #header-title { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; line-height: 1.1; }
+  .brand-badge {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    background: rgba(52, 211, 153, 0.22); color: #a7f3d0;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    padding: 2px 8px; border-radius: 999px;
   }
-  .lang-btn.active {
-    background: white; color: #0369a1;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  #header-sub { font-size: 0.75rem; opacity: 0.92; color: #e0f2fe; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-btn {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+    color: #f0f9ff; border-radius: 9px; padding: 6px 11px; font-size: 0.79rem;
+    font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .lang-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.15); }
+  .nav-btn:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.45); transform: translateY(-1px); }
+  .lang-toggle {
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45);
+    color: white; border-radius: 999px; padding: 6px 13px; font-size: 0.8rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s;
+  }
+  .lang-toggle:hover { background: rgba(255,255,255,0.34); transform: translateY(-1px); }
+  .stats {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.8rem; font-weight: 700;
+    background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255,255,255,0.18);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+  }
 
-  /* Layout */
-  #main { display: flex; flex: 1; overflow: hidden; position: relative; }
-
+  /* Main Layout */
+  #main { display: flex; flex: 1; min-height: 0; overflow: hidden; position: relative; }
+  
   /* Sidebar */
   #sidebar {
-    width: 410px; min-width: 320px; background: #f8fafc;
-    border-right: 1px solid #e2e8f0; display: flex; flex-direction: column;
-    overflow: hidden; z-index: 500;
+    width: 380px; background: white; border-right: 1px solid #e2e8f0;
+    display: flex; flex-direction: column; min-height: 0; z-index: 500; flex-shrink: 0;
   }
-  #controls { padding: 12px; background: white; border-bottom: 1px solid #e2e8f0; }
-  #search {
-    width: 100%; padding: 9px 14px; border: 1.5px solid #cbd5e1; border-radius: 20px;
-    font-size: 0.88rem; outline: none; margin-bottom: 9px; transition: border-color 0.2s;
-  }
-  #search:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.15); }
+  #controls { padding: 14px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
   
-  #subdistrict-select {
-    width: 100%; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px;
-    font-size: 0.85rem; margin-bottom: 9px; outline: none; background: white; font-weight: 500;
+  .search-box { position: relative; margin-bottom: 10px; }
+  .search-box input {
+    width: 100%; padding: 8px 12px 8px 34px; border: 1px solid #cbd5e1;
+    border-radius: 8px; font-size: 0.88rem; outline: none; transition: border 0.2s;
   }
-
-  /* Dairy Product Pills */
-  .dairy-pill-bar {
-    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px;
-    scrollbar-width: thin;
+  .search-box input:focus { border-color: #0284c7; }
+  .search-icon { position: absolute; left: 10px; top: 9px; font-size: 0.9rem; color: #64748b; }
+  
+  .district-select {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+    border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+    background: white; color: #0f172a; margin-bottom: 9px; outline: none; cursor: pointer;
   }
-  .dairy-pill-bar::-webkit-scrollbar { height: 4px; }
-  .dairy-pill-bar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-  .dairy-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    border: 1.5px solid #cbd5e1; background: #f1f5f9; border-radius: 16px;
-    padding: 5px 11px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
-    white-space: nowrap; color: #334155; transition: all 0.18s ease;
-  }
-  .dairy-pill:hover { background: #e2e8f0; border-color: #94a3b8; }
-  .dairy-pill.active { background: #0284c7; color: white; border-color: #0284c7; box-shadow: 0 2px 6px rgba(2,132,199,0.3); }
-
-  /* Category Filter Buttons */
-  .cat-filters { display: flex; flex-wrap: wrap; gap: 5px; }
-  .cat-btn {
-    border: 1.5px solid #cbd5e1; background: white; border-radius: 14px;
-    padding: 4px 9px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .cat-btn.active { background: #0f172a; color: white !important; border-color: #0f172a !important; }
+  .district-select:focus { border-color: #0284c7; }
 
   /* Near Me Button in Sidebar Controls */
   .near-me-btn {
-    width: 100%; margin-bottom: 9px;
     display: flex; align-items: center; justify-content: center; gap: 7px;
-    background: #ffffff; color: #0284c7; border: 1.5px solid #0284c7; border-radius: 8px;
-    padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    box-shadow: 0 1px 3px rgba(2,132,199,0.12); transition: all 0.2s ease;
+    width: 100%; margin-bottom: 9px; padding: 8px 14px;
+    background: white; border: 1.5px solid #0284c7; color: #0284c7;
+    border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s ease;
   }
-  .near-me-btn:hover { background: #f0f9ff; border-color: #0369a1; transform: translateY(-1px); box-shadow: 0 3px 8px rgba(2,132,199,0.2); }
-  .near-me-btn.active {
-    background: #0284c7; color: white; border-color: #0369a1;
-    box-shadow: 0 2px 6px rgba(2,132,199,0.35);
-  }
-  .near-me-btn.locating { opacity: 0.85; cursor: wait; background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .near-me-btn:hover { background: #f0f9ff; }
+  .near-me-btn.active { background: #0284c7; color: white; }
 
   /* Near Me Status Bar */
-  #near-me-status-bar {
-    background: #f0f9ff; border-left: 4px solid #0284c7; border-bottom: 1px solid #bae6fd;
-    padding: 9px 12px; font-size: 0.78rem; color: #0369a1; display: flex; flex-direction: column; gap: 6px;
+  .near-me-status-bar {
+    display: none; background: #e0f2fe; border: 1px solid #bae6fd;
+    border-radius: 8px; padding: 7px 10px; margin-bottom: 9px;
+    font-size: 0.78rem; color: #0369a1;
   }
-  .status-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .status-text { font-weight: 600; line-height: 1.35; }
-  .reset-btn {
-    background: white; color: #0284c7; border: 1px solid #bae6fd; border-radius: 6px;
-    padding: 3px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    transition: all 0.15s ease;
-  }
-  .reset-btn:hover { background: #e0f2fe; border-color: #7dd3fc; }
-  .status-controls { display: flex; align-items: center; gap: 8px; }
-  .radius-select-label { font-weight: 600; color: #0369a1; font-size: 0.74rem; }
-  .radius-dropdown {
-    padding: 3px 8px; border: 1px solid #7dd3fc; border-radius: 6px;
-    background: white; color: #0369a1; font-size: 0.76rem; font-weight: 600; outline: none;
+  .near-me-status-bar.visible { display: flex; flex-direction: column; gap: 5px; }
+  .nms-top { display: flex; align-items: center; justify-content: space-between; }
+  .nms-reset { background: none; border: none; color: #0284c7; font-weight: 700; cursor: pointer; font-size: 0.76rem; }
+  .nms-reset:hover { text-decoration: underline; }
+  .radius-selector { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; }
+  .radius-selector select {
+    padding: 2px 6px; border: 1px solid #bae6fd; border-radius: 4px;
+    background: white; font-size: 0.76rem; font-weight: 600; color: #0369a1; cursor: pointer;
   }
 
-  /* Distance Badges */
-  .fc-distance-bar, .popup-distance-bar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
-    margin-top: 8px; padding-top: 7px; border-top: 1px dashed #e2e8f0;
+  /* Categories */
+  .cat-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .cat-pills::-webkit-scrollbar { height: 4px; }
+  .cat-pills::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  .cat-pill {
+    flex: 0 0 auto; padding: 5px 10px; border-radius: 16px; font-size: 0.76rem;
+    font-weight: 600; border: 1px solid #cbd5e1; background: white; color: #475569;
+    cursor: pointer; transition: all 0.15s;
   }
-  .dist-badge {
-    display: inline-flex; align-items: center; gap: 3px;
-    padding: 3px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 600;
+  .cat-pill:hover { background: #f1f5f9; }
+  .cat-pill.active { background: #0284c7; color: white; border-color: #0284c7; }
+
+  /* Cards List */
+  #farm-list { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .farm-card {
+    background: white; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 12px; cursor: pointer; transition: all 0.2s ease;
   }
+  .farm-card:hover { border-color: #0284c7; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .farm-card.selected { border-color: #0284c7; background: #f0f9ff; }
+  
+  .fc-cat { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 700; color: white; margin-bottom: 6px; }
+  .fc-name { font-size: 0.96rem; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+  .fc-name-sec { font-size: 0.78rem; color: #64748b; margin-bottom: 5px; }
+  .fc-loc { font-size: 0.78rem; color: #475569; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+  .fc-phone { font-size: 0.8rem; margin-bottom: 6px; }
+  .fc-phone a { color: #128c7e; text-decoration: none; font-weight: 700; }
+  .fc-phone a:hover { text-decoration: underline; }
+  .fc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .tag { background: #f1f5f9; color: #334155; font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; }
+  
+  .fc-distance-bar {
+    display: flex; align-items: center; gap: 6px; margin: 6px 0;
+    font-size: 0.74rem; font-weight: 600;
+  }
+  .dist-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 6px; }
   .dist-km { background: #e0f2fe; color: #0369a1; }
   .dist-drive { background: #fef3c7; color: #92400e; }
-  .dist-walk { background: #f1f5f9; color: #475569; }
+  .dist-walk { background: #dcfce7; color: #166534; }
 
-  /* User Location Pulsing Marker */
-  .user-pulse-marker { position: relative; width: 24px; height: 24px; }
-  .user-pulse-dot {
-    width: 14px; height: 14px; background: #0284c7; border: 2.5px solid white;
-    border-radius: 50%; position: absolute; top: 5px; left: 5px;
-    box-shadow: 0 0 8px rgba(2,132,199,0.9); z-index: 2;
-  }
-  .user-pulse-ring {
-    position: absolute; width: 34px; height: 34px; top: -5px; left: -5px;
-    background: rgba(2, 132, 199, 0.45); border-radius: 50%;
-    animation: userPulse 2s infinite ease-out; z-index: 1;
-  }
-  @keyframes userPulse {
-    0% { transform: scale(0.4); opacity: 1; }
-    100% { transform: scale(2.2); opacity: 0; }
-  }
-  .user-popup { padding: 4px 2px; font-size: 0.85rem; line-height: 1.4; }
-  .user-popup-title { font-weight: 700; color: #0284c7; font-size: 0.95rem; margin-bottom: 4px; }
-  .user-popup-coords { color: #64748b; font-size: 0.78rem; margin-bottom: 4px; }
-  .user-popup-address { font-size: 0.82rem; color: #334155; font-weight: 500; }
-
-  /* List & Cards */
-  #farm-list { flex: 1; overflow-y: auto; padding: 10px; }
-  .farm-card {
-    background: white; border: 1px solid #e2e8f0; border-radius: 12px;
-    padding: 13px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .farm-card:hover { border-color: #0284c7; transform: translateY(-1.5px); box-shadow: 0 4px 12px rgba(2,132,199,0.12); }
-  .fc-cat { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; color: white; margin-bottom: 6px; }
-  .fc-name { font-size: 0.96rem; font-weight: 700; color: #0f172a; line-height: 1.3; }
-  .fc-name-sec { font-size: 0.78rem; color: #64748b; margin-bottom: 5px; }
-  .fc-loc { font-size: 0.78rem; color: #334155; margin-bottom: 6px; }
-  .fc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-  .tag { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 6px; font-size: 0.68rem; color: #166534; font-weight: 600; }
-  .tag.tag-highlight { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
-  .fc-phone { font-size: 0.78rem; margin-top: 6px; color: #0369a1; font-weight: 600; }
-  .fc-phone a { color: #0369a1; text-decoration: none; }
-  .fc-phone a:hover { text-decoration: underline; color: #0284c7; }
-  .fc-gmaps { margin-top: 7px; }
+  .fc-gmaps { margin-top: 6px; }
   .gmaps-link {
-    display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 600;
-    color: #0284c7; text-decoration: none; padding: 3px 8px; border-radius: 6px;
-    background: #e0f2fe; transition: background 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+    background: #0f172a; color: #ffffff !important; border-radius: 6px;
+    padding: 6px 10px; font-size: 0.76rem; font-weight: 700; text-decoration: none;
+    transition: background 0.15s;
   }
-  .gmaps-link:hover { background: #bae6fd; }
-  .fc-source { font-size: 0.68rem; color: #059669; margin-top: 4px; font-weight: 600; }
+  .gmaps-link:hover { background: #1e293b; color: #38bdf8 !important; }
+
+  /* Google Rating & Verified Badges */
+  .google-rating-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #fef3c7; color: #b45309; border: 1px solid #fde68a;
+    padding: 2px 7px; border-radius: 6px; font-size: 0.76rem; font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .google-verified-tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
+    padding: 2px 6px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+  }
 
   /* Map Container */
   #map { flex: 1; height: 100%; position: relative; }
+
+  /* Farms Around Style AgroRuka Map Pins */
+  .agro-pin-icon { background: transparent !important; border: none !important; }
+  .agro-pin-wrap {
+    position: relative; width: 42px; height: 52px;
+    display: flex; align-items: flex-start; justify-content: center;
+    cursor: pointer;
+  }
+  .agro-pin-shadow {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 18px; height: 5px; border-radius: 50%;
+    background: rgba(15, 23, 42, 0.28);
+    filter: blur(1.5px);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .agro-pin-pulse {
+    position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 11px; border-radius: 50%;
+    border: 2px solid #16a34a; opacity: 0; pointer-events: none;
+  }
+  .agro-pin-wrap.is-active .agro-pin-pulse {
+    animation: agroPinPulse 1.6s ease-out infinite;
+  }
+  @keyframes agroPinPulse {
+    0% { transform: translateX(-50%) scale(0.7); opacity: 0.9; }
+    100% { transform: translateX(-50%) scale(2.2); opacity: 0; }
+  }
+  .agro-pin {
+    position: relative; width: 40px; height: 50px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    transform-origin: 50% 92%;
+    filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.26));
+  }
+  .agro-pin-shape {
+    fill: #ffffff;
+    stroke: #334155;
+    stroke-width: 1.9;
+    transition: stroke 0.18s ease, stroke-width 0.18s ease, fill 0.18s ease;
+  }
+  .agro-pin-wrap:hover .agro-pin {
+    transform: translateY(-4px) scale(1.13);
+    filter: drop-shadow(0 8px 15px rgba(15, 23, 42, 0.34));
+  }
+  .agro-pin-wrap:hover .agro-pin-shape {
+    stroke: #15803d;
+    stroke-width: 2.3;
+  }
+  .agro-pin-wrap:hover .agro-pin-shadow {
+    transform: translateX(-50%) scale(0.8); opacity: 0.2;
+  }
+  .agro-pin-wrap.is-active .agro-pin {
+    transform: translateY(-5px) scale(1.18);
+    filter: drop-shadow(0 10px 18px rgba(21, 128, 61, 0.42));
+  }
+  .agro-pin-wrap.is-active .agro-pin-shape {
+    fill: #f0fdf4;
+    stroke: #15803d;
+    stroke-width: 2.5;
+  }
+  .agro-pin-art {
+    position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .agro-pin-art img {
+    width: 24px; height: 24px; display: block;
+    filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.18));
+  }
+  .leaflet-tooltip.agro-tooltip {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(6px);
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  }
+  .leaflet-tooltip.agro-tooltip::before {
+    border-top-color: rgba(255, 255, 255, 0.97);
+  }
+  .agro-tt-sub {
+    display: block; font-size: 0.68rem; font-weight: 600; color: #64748b; margin-top: 1px;
+  }
 
   /* Popups */
   .popup-card { padding: 4px; max-width: 290px; }
@@ -218,7 +278,6 @@
   .popup-phone a:hover { text-decoration: underline; }
   .popup-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
   .popup-desc { font-size: 0.78rem; color: #475569; line-height: 1.4; margin: 6px 0; }
-  .popup-notes { font-size: 0.72rem; color: #0369a1; margin-top: 4px; }
   .popup-gmaps { margin-top: 8px; }
   .gmaps-btn {
     display: inline-flex; align-items: center; justify-content: center; width: 100%; text-align: center;
@@ -267,15 +326,41 @@
     background: linear-gradient(135deg, #02537c 0%, #0369a1 100%);
   }
 
+  /* Footer */
+  #footer {
+    background: #0f172a; color: #cbd5e1;
+    border-top: 1px solid #1e293b;
+    padding: 8px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 0.76rem; flex-shrink: 0; z-index: 900;
+  }
+  .footer-left { display: flex; align-items: center; gap: 8px; color: #94a3b8; }
+  .footer-brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 6px; }
+  .footer-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .footer-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #e2e8f0; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+  }
+  .footer-link {
+    background: none; border: none; color: #38bdf8; font-size: 0.74rem; font-weight: 700;
+    cursor: pointer; padding: 2px 4px; transition: color 0.15s;
+  }
+  .footer-link:hover { color: #7dd3fc; text-decoration: underline; }
+
   /* Mobile Responsive */
   .mobile-toggle-btn { display: none; }
   #no-results { display: none; padding: 20px; text-align: center; color: #666; font-size: 0.88rem; }
 
   @media (max-width: 768px) {
-    #header { padding: 10px 14px; }
-    #header-title { font-size: 1.05rem; }
-    #header-title span { display: none; }
-    .stats { display: none; }
+    #header { padding: 9px 14px; gap: 8px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 9px; }
+    #header-title { font-size: 1.06rem; }
+    .brand-badge { display: none; }
+    #header-sub { display: none; }
+    .nav-links { display: none; }
+    .stats { padding: 4px 9px; font-size: 0.74rem; }
+    .lang-toggle { padding: 5px 10px; font-size: 0.76rem; }
     #main { position: relative; }
     #sidebar {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -285,12 +370,14 @@
     #map.mobile-hidden { display: none; }
     .mobile-toggle-btn {
       display: flex; align-items: center; justify-content: center;
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%);
       z-index: 1500; background: #0369a1; color: white;
       border: 2px solid white; border-radius: 30px;
       padding: 10px 22px; font-size: 0.92rem; font-weight: 700;
       box-shadow: 0 4px 14px rgba(0,0,0,0.38); cursor: pointer;
     }
+    #footer { padding: 7px 14px; font-size: 0.7rem; }
+    .footer-right .footer-chip-hide-mobile { display: none; }
 
     /* Compact Leaflet Popups on Mobile */
     .leaflet-popup-content-wrapper {
@@ -356,927 +443,151 @@
 </head>
 <body>
 
-<div id="header">
-  <div class="header-left">
-    <h1 id="header-title">🥛 Saburtalo Real Dairy Directory <span>| საბურთალოს ნამდვილი რძის ობიექტები</span></h1>
-    <div id="header-sub">Verified Real Shops & Delivery • Saburtalo District, Tbilisi • Raw Milk, Bio Milk, Cottage Cheese, Matsoni, Sour Cream</div>
+<header id="header">
+  <div class="brand-wrap" onclick="resetMapHome()" title="AgroRuka">
+    <div class="brand-logo" aria-label="AgroRuka Logo">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C11.373 3 6 8.373 6 15C6 23.25 18 33 18 33C18 33 30 23.25 30 15C30 8.373 24.627 3 18 3Z" fill="#34D399" fill-opacity="0.25" stroke="#A7F3D0" stroke-width="2"/>
+        <path d="M18 8.5C18 8.5 12.5 14.3 12.5 18.2C12.5 21.238 14.962 23.7 18 23.7C21.038 23.7 23.5 21.238 23.5 18.2C23.5 14.3 18 8.5 18 8.5Z" fill="#FFFFFF"/>
+        <path d="M15.2 18.6C16.2 17.1 18.4 16.4 20.6 17.2C19.8 19.3 17.8 20.6 15.5 20.1C15.2 19.6 15.1 19.1 15.2 18.6Z" fill="#059669"/>
+      </svg>
+    </div>
+    <div class="header-left">
+      <div class="brand-title-row">
+        <h1 id="header-title">AgroRuka</h1>
+        <span class="brand-badge" id="brand-badge">თბილისი • რძე & ყველი</span>
+      </div>
+      <div id="header-sub">ნამდვილი ფერმერული რძე, მაწონი, ხაჭო და ხელნაკეთი ყველი თბილისის ყველა უბანში</div>
+    </div>
   </div>
   <div class="header-right">
-    <div class="stats">
-      <div class="stat"><div class="num" id="stat-total">17</div><div class="lbl" id="stat-lbl-farms">Dairy Hubs</div></div>
-      <div class="stat"><div class="num" id="stat-subdistricts">5</div><div class="lbl" id="stat-lbl-subdistricts">Zones</div></div>
-      <div class="stat"><div class="num">4</div><div class="lbl" id="stat-lbl-categories">Categories</div></div>
-    </div>
-    <div class="lang-switcher">
-      <button id="lang-btn-ka" class="lang-btn active" onclick="switchLanguage('ka')">ქართული</button>
-      <button id="lang-btn-en" class="lang-btn" onclick="switchLanguage('en')">EN</button>
-    </div>
+    <nav class="nav-links" aria-label="Primary">
+      <button class="nav-btn" id="nav-map-btn" onclick="resetMapHome()">🗺️ რუკა</button>
+      <button class="nav-btn" id="nav-about-btn" onclick="openWelcomeModal()">ℹ️ შესახებ</button>
+    </nav>
+    <div class="stats"><span class="live-dot"></span><span id="stat-total">0</span> <span id="stat-label">ობიექტი</span></div>
+    <button class="lang-toggle" onclick="toggleLang()" id="lang-btn">English</button>
   </div>
-</div>
+</header>
 
 <div id="main">
   <div id="sidebar">
     <div id="controls">
-      <input id="search" type="text" placeholder="Search milk, cottage cheese, matsoni, sour cream, bio milk…"/>
-      <select id="subdistrict-select"></select>
-      <button id="near-me-btn" class="near-me-btn" onclick="triggerNearMe()" title="Find dairy near my location">
-        <span id="near-me-icon">📍</span> <span id="near-me-label">ჩემთან ახლოს</span>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="ძიება: რძე, მაწონი, ხაჭო, არაჟანი..." oninput="onSearchInput()">
+      </div>
+
+      <select class="district-select" id="district-select" onchange="onDistrictChange()">
+        <!-- Populated via JS -->
+      </select>
+
+      <!-- Near Me Button in Sidebar -->
+      <button id="near-me-btn" class="near-me-btn" onclick="triggerNearMe()" title="იპოვე უახლოესი ობიექტები">
+        📍 ჩემთან ახლოს
       </button>
 
-      <!-- Quick Dairy Product Pills Bar -->
-      <div class="dairy-pill-bar" id="dairy-pill-bar">
-        <button class="dairy-pill active" data-prod="all">🥛 <span class="pill-text">ყველა რძის ნაწარმი</span></button>
-        <button class="dairy-pill" data-prod="milk">🥛 <span class="pill-text">ცოცხალი & ბიო რძე</span></button>
-        <button class="dairy-pill" data-prod="cottage_cheese">🥣 <span class="pill-text">ხაჭო</span></button>
-        <button class="dairy-pill" data-prod="matsoni">🏺 <span class="pill-text">მაწონი</span></button>
-        <button class="dairy-pill" data-prod="sour_cream">🍶 <span class="pill-text">არაჟანი</span></button>
-        <button class="dairy-pill" data-prod="cheese">🧀 <span class="pill-text">ყველი / სულგუნი</span></button>
+      <!-- Near Me Status Bar -->
+      <div id="near-me-status-bar" class="near-me-status-bar">
+        <div class="nms-top">
+          <span id="nms-text">📍 ლოკაცია ნაპოვნია</span>
+          <button class="nms-reset" onclick="resetNearMe()">ყველას ჩვენება</button>
+        </div>
+        <div class="radius-selector">
+          <span id="radius-label">რადიუსი:</span>
+          <select id="radius-select" onchange="changeRadius(this.value)">
+            <option value="2">2 კმ</option>
+            <option value="5" selected>5 კმ</option>
+            <option value="10">10 კმ</option>
+            <option value="all">მთელი თბილისი</option>
+          </select>
+        </div>
       </div>
 
-      <div class="cat-filters">
-        <button id="cat-btn-all" class="cat-btn active" data-cat="all" style="border-color:#37474f;color:#37474f">🗺 All</button>
-        <button id="cat-btn-fresh_milk" class="cat-btn" data-cat="fresh_milk" style="border-color:#0284c7;color:#0284c7">🥛 Milk & Bio Milk</button>
-        <button id="cat-btn-matsoni_cream" class="cat-btn" data-cat="matsoni_cream" style="border-color:#059669;color:#059669">🥣 Matsoni & Cream</button>
-        <button id="cat-btn-cheese_artisan" class="cat-btn" data-cat="cheese_artisan" style="border-color:#d97706;color:#d97706">🧀 Artisanal Cheese</button>
-        <button id="cat-btn-delivery_coop" class="cat-btn" data-cat="delivery_coop" style="border-color:#7c3aed;color:#7c3aed">🚚 Dairy Delivery</button>
-      </div>
-    </div>
-    <div id="near-me-status-bar" style="display: none;">
-      <div class="status-main">
-        <span id="near-me-status-text" class="status-text">ნაჩვენებია რძის ობიექტები თქვენგან 5 კმ-ის რადიუსში</span>
-        <button id="reset-near-me-btn" class="reset-btn" onclick="resetNearMe()">ყველას ჩვენება</button>
-      </div>
-      <div class="status-controls">
-        <span id="radius-select-label" class="radius-select-label">რადიუსი:</span>
-        <select id="radius-select" class="radius-dropdown" onchange="changeRadius(this.value)">
-          <option value="2">2 კმ (საბურთალო)</option>
-          <option value="5" selected>5 კმ</option>
-          <option value="10">10 კმ</option>
-          <option value="all">მთელი საბურთალო</option>
-        </select>
+      <div class="cat-pills">
+        <button class="cat-pill active" onclick="setCategory('all')" data-cat="all">🗺 ყველა</button>
+        <button class="cat-pill" onclick="setCategory('fresh_milk')" data-cat="fresh_milk">🥛 ცოცხალი & ბიო რძე</button>
+        <button class="cat-pill" onclick="setCategory('matsoni_cream')" data-cat="matsoni_cream">🥣 მაწონი, არაჟანი & ხაჭო</button>
+        <button class="cat-pill" onclick="setCategory('cheese_artisan')" data-cat="cheese_artisan">🧀 ხელნაკეთი ყველი</button>
+        <button class="cat-pill" onclick="setCategory('delivery_coop')" data-cat="delivery_coop">🚚 რძის მიტანა</button>
       </div>
     </div>
     <div id="farm-list"></div>
-    <div id="no-results">No verified dairy producers match your search criteria.</div>
+    <div id="no-results">შესაბამისი რძის ობიექტი ვერ მოიძებნა.</div>
   </div>
-  <div id="map">
-  </div>
+
+  <div id="map"></div>
 </div>
 
-<button id="mobile-view-toggle" class="mobile-toggle-btn" onclick="toggleMobileView()">
-  <span id="mobile-toggle-text">📋 სიის ნახვა (17)</span>
-</button>
+<footer id="footer">
+  <div class="footer-left">
+    <span class="footer-brand">
+      <svg width="16" height="16" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C11.373 3 6 8.373 6 15C6 23.25 18 33 18 33C18 33 30 23.25 30 15C30 8.373 24.627 3 18 3Z" fill="#10B981" stroke="#6EE7B7" stroke-width="2"/>
+        <path d="M18 9C18 9 13 14.5 13 18C13 20.761 15.239 23 18 23C20.761 23 23 20.761 23 18C23 14.5 18 9 18 9Z" fill="#FFFFFF"/>
+      </svg>
+      AgroRuka
+    </span>
+    <span id="footer-copy">© 2026 • თბილისის ნამდვილი ფერმერული რძისა და ყველის რუკა</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-chip footer-chip-hide-mobile" id="footer-districts">📍 თბილისის 10+ უბანი</span>
+    <span class="footer-chip" id="footer-verified">✅ Google Maps ვერიფიცირებული</span>
+    <button class="footer-link" id="footer-about-btn" onclick="openWelcomeModal()">პროექტის შესახებ</button>
+  </div>
+</footer>
 
-<div id="welcome-modal" class="modal-overlay" onclick="closeWelcomeModal(event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div class="modal-icon">🥛 🧀</div>
-    <div id="modal-title" class="modal-title">საბურთალოს ნამდვილი რძის ობიექტები</div>
-    <div id="modal-desc" class="modal-desc">
-      იპოვეთ ნამდვილი, შემოწმებული ობიექტები საბურთალოზე, სადაც შეგიძლიათ შეიძინოთ ცოცხალი და ბიო რძე, სოფლის ხაჭო, ქოთნის მაწონი, ნაღების არაჟანი და ხელნაკეთი ყველი!
+<button class="mobile-toggle-btn" id="mobile-toggle" onclick="toggleMobileView()">📋 სიის ნახვა</button>
+
+<!-- Welcome Modal -->
+<div id="welcome-modal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-icon">
+      <svg width="52" height="52" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C11.373 3 6 8.373 6 15C6 23.25 18 33 18 33C18 33 30 23.25 30 15C30 8.373 24.627 3 18 3Z" fill="#0284C7" fill-opacity="0.16" stroke="#0284C7" stroke-width="2"/>
+        <path d="M18 8.5C18 8.5 12.5 14.3 12.5 18.2C12.5 21.238 14.962 23.7 18 23.7C21.038 23.7 23.5 21.238 23.5 18.2C23.5 14.3 18 8.5 18 8.5Z" fill="#0284C7"/>
+        <path d="M15.2 18.6C16.2 17.1 18.4 16.4 20.6 17.2C19.8 19.3 17.8 20.6 15.5 20.1C15.2 19.6 15.1 19.1 15.2 18.6Z" fill="#34D399"/>
+      </svg>
     </div>
-    <button id="modal-btn" class="modal-btn" onclick="closeWelcomeModal()">გასაგებია</button>
+    <h2 class="modal-title" id="modal-title">AgroRuka — თბილისის ნატურალური რძის რუკა</h2>
+    <p class="modal-desc" id="modal-desc">
+      აღმოაჩინეთ მაღალი ხარისხის, ნამდვილი და შემოწმებული რძის პროდუქტების მაღაზიები, ფერმერული დახლები და მიტანის წერტილები თბილისის ყველა უბანში (საბურთალო, ვაკე, ვერა, დიღომი, გლდანი, ისანი, ვარკეთილი და სხვა).
+    </p>
+    <button class="modal-btn" id="modal-btn" onclick="closeWelcomeModal()">გასაგებია, რუკის გახსნა</button>
   </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const GEOJSON = {
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.731,
-          41.7225
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-001",
-        "name_en": "Milk Laboratory (რძის ლაბორატორია)",
-        "name_ka": "რძის ლაბორატორია",
-        "sub_district": "Vazha-Pshavela",
-        "sub_district_en": "Vazha-Pshavela",
-        "sub_district_ka": "ვაჟა-ფშაველა",
-        "region": "Tbilisi",
-        "category": "fresh_milk",
-        "cat_label_en": "Milk & Bio Milk",
-        "cat_label_ka": "ცოცხალი & ბიო რძე",
-        "color": "#0284c7",
-        "emoji": "🥛",
-        "address_en": "71 Vazha-Pshavela Ave (BCB Courtyard), Saburtalo, Tbilisi",
-        "address_ka": "ვაჟა-ფშაველას გამზ. 71 (ბიზნეს ცენტრის შიდა ეზო), საბურთალო, თბილისი",
-        "phone": "+995 577 68 95 55",
-        "website": "https://wolt.com/en/geo/tbilisi/venue/milk-laboratory",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72250,44.73100",
-        "products_en": [
-          "Bio Milk",
-          "Milk",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Matsoni",
-          "Butter",
-          "Sulguni"
-        ],
-        "products_ka": [
-          "ბიო რძე",
-          "ცოცხალი რძე",
-          "ხელნაკეთი ხაჭო",
-          "სოფლის არაჟანი",
-          "ქოთნის მაწონი",
-          "კარაქი",
-          "სულგუნი"
-        ],
-        "desc_en": "Specialized artisanal creamery and dairy shop sourcing fresh raw milk from Kvareli Baga farm. Premium bio milk, curd cottage cheese, sour cream, matsoni, and craft mozzarella/sulguni.",
-        "desc_ka": "სპეციალიზებული რძის მაღაზია და წარმოება (ყვარლის ბაგას ნედლეულით): ბიო რძე, ნატურალური ხაჭო, არაჟანი, მაწონი, კეფირი, კარაქი, ნადუღი და ხელნაკეთი ყველი.",
-        "notes": "Verified real existence via Yell.ge, Wolt, Redix Agro in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Yell.ge, Wolt, Redix Agro"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.7262,
-          41.7212
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-002",
-        "name_en": "Cheese House Abasha (ყველის სახლი აბაშა)",
-        "name_ka": "ყველის სახლი აბაშა",
-        "sub_district": "Vazha-Pshavela",
-        "sub_district_en": "Vazha-Pshavela",
-        "sub_district_ka": "ვაჟა-ფშაველა",
-        "region": "Tbilisi",
-        "category": "cheese_artisan",
-        "cat_label_en": "Artisanal Cheese",
-        "cat_label_ka": "ხელნაკეთი ყველი",
-        "color": "#d97706",
-        "emoji": "🧀",
-        "address_en": "87 Vazha-Pshavela Ave, Saburtalo, Tbilisi",
-        "address_ka": "ვაჟა-ფშაველას გამზ. 87, საბურთალო, თბილისი",
-        "phone": "+995 599 49 92 16",
-        "website": "https://yell.ge/company.php?lan=geo&id=125432",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72120,44.72620",
-        "products_en": [
-          "Sulguni",
-          "Guda Cheese",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Matsoni",
-          "Butter"
-        ],
-        "products_ka": [
-          "სულგუნი",
-          "თუშური გუდა",
-          "ხელნაკეთი ხაჭო",
-          "სოფლის არაჟანი",
-          "მაწონი",
-          "კარაქი"
-        ],
-        "desc_en": "Established specialty dairy and cheese shop. Traditional Georgian artisanal cheeses (Megrelian Sulguni, Imeruli, Tushetian Guda), village sour cream, matsoni, and fresh cottage cheese.",
-        "desc_ka": "სპეციალიზებული ყველისა და რძის პროდუქტების მაღაზია ვაჟაზე: ტრადიციული მეგრული სულგუნი, ჭყინტი იმერული, თუშური გუდა, სოფლის არაჟანი, მაწონი და ახალი ხაჭო.",
-        "notes": "Verified real existence via Yell.ge Registry, Local Visit in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Yell.ge Registry, Local Visit"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.7525,
-          41.7242
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-003",
-        "name_en": "Monastery Dairy Products (მონასტრის რძის პროდუქტები)",
-        "name_ka": "მონასტრის რძის პროდუქტები",
-        "sub_district": "Kazbegi / Delisi",
-        "sub_district_en": "Kazbegi / Delisi",
-        "sub_district_ka": "ყაზბეგი / დელისი",
-        "region": "Tbilisi",
-        "category": "matsoni_cream",
-        "cat_label_en": "Matsoni, Cream & Curd",
-        "cat_label_ka": "მაწონი, არაჟანი & ხაჭო",
-        "color": "#059669",
-        "emoji": "🥣",
-        "address_en": "41 Al. Kazbegi Ave, Saburtalo, Tbilisi",
-        "address_ka": "ალექსანდრე ყაზბეგის გამზ. 41, საბურთალო, თბილისი",
-        "phone": "+995 599 23 45 10",
-        "website": "https://2gis.ge/tbilisi/firm/70000001083421948",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72420,44.75250",
-        "products_en": [
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Bio Milk",
-          "Butter"
-        ],
-        "products_ka": [
-          "ცოცხალი რძე",
-          "ქოთნის მაწონი",
-          "სოფლის ხაჭო",
-          "ნაღების არაჟანი",
-          "ბიო რძე",
-          "კარაქი"
-        ],
-        "desc_en": "Specialized dairy store offering authentic monastery-produced pure cow & goat milk, pot-fermented matsoni, rustic whole-milk cottage cheese, rich sour cream, and alpine monastery butter.",
-        "desc_ka": "სამონასტრო მეურნეობის ნატურალური რძის ნაწარმი ყაზბეგზე: ცოცხალი რძე, ქოთნის მაწონი, სოფლის ხაჭო, ცხიმიანი არაჟანი, მონასტრის ყველი და ერბო.",
-        "notes": "Verified real existence via 2GIS Tbilisi Registry, EcoFerma in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "2GIS Tbilisi Registry, EcoFerma"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.747,
-          41.726
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-004",
-        "name_en": "Dedoplistskaro Dairy Products (დედოფლისწყაროს რძის პროდუქტები)",
-        "name_ka": "დედოფლისწყაროს რძის პროდუქტების წერტილი",
-        "sub_district": "Kazbegi / Delisi",
-        "sub_district_en": "Kazbegi / Delisi",
-        "sub_district_ka": "ყაზბეგი / დელისი",
-        "region": "Tbilisi",
-        "category": "fresh_milk",
-        "cat_label_en": "Milk & Bio Milk",
-        "cat_label_ka": "ცოცხალი & ბიო რძე",
-        "color": "#0284c7",
-        "emoji": "🥛",
-        "address_en": "Intersection of Vazha-Pshavela Ave & Asatiani St, Saburtalo, Tbilisi",
-        "address_ka": "ვაჟა-ფშაველას გამზ. და მ. ასათიანის ქ. გადაკვეთა, საბურთალო, თბილისი",
-        "phone": "+995 599 72 71 06",
-        "website": "https://yell.ge/company.php?lan=geo&id=87342",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72600,44.74700",
-        "products_en": [
-          "Raw Milk",
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Cheese"
-        ],
-        "products_ka": [
-          "ნედლი რძე",
-          "ცოცხალი რძე",
-          "მაწონი",
-          "ახალი ხაჭო",
-          "არაჟანი",
-          "სოფლის ყველი"
-        ],
-        "desc_en": "Direct farm dispensary of Modebadze & Co dairy plant from Dedoplistskaro pastures. Fresh unpasteurized whole milk, natural village matsoni, fresh curd, and Kakhetian cheeses.",
-        "desc_ka": "დედოფლისწყაროს რძის ქარხნის პირდაპირი სარეალიზაციო პუნქტი: ნედლი ბუნებრივი რძე, ქოთნის მაწონი, ახალი ხაჭო, სოფლის არაჟანი და ყველი.",
-        "notes": "Verified real existence via Yell.ge Official Directory in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Yell.ge Official Directory"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.7615,
-          41.728
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-005",
-        "name_en": "Tserti Kazbegi Farm Dairy (წერტი ყაზბეგზე)",
-        "name_ka": "წერტი — ფერმერული რძის ნაწარმი",
-        "sub_district": "Kazbegi / Delisi",
-        "sub_district_en": "Kazbegi / Delisi",
-        "sub_district_ka": "ყაზბეგი / დელისი",
-        "region": "Tbilisi",
-        "category": "fresh_milk",
-        "cat_label_en": "Milk & Bio Milk",
-        "cat_label_ka": "ცოცხალი & ბიო რძე",
-        "color": "#0284c7",
-        "emoji": "🥛",
-        "address_en": "15 Al. Kazbegi Ave (m² Complex), Saburtalo, Tbilisi",
-        "address_ka": "ალექსანდრე ყაზბეგის გამზ. 15 (m²-ის კორპუსი), საბურთალო, თბილისი",
-        "phone": "+995 32 212 10 55",
-        "website": "https://tserti.ge",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72800,44.76150",
-        "products_en": [
-          "Bio Milk",
-          "Milk",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Matsoni",
-          "Butter",
-          "Cheese"
-        ],
-        "products_ka": [
-          "ბიო რძე",
-          "ცოცხალი რძე",
-          "სოფლის ხაჭო",
-          "ნატურალური არაჟანი",
-          "მაწონი",
-          "კარაქი",
-          "ხელნაკეთი ყველი"
-        ],
-        "desc_en": "Premium Georgian farm-to-table brand store. Fresh farm milk in glass bottles, organic bio milk, natural matsoni, farm cottage cheese, sour cream, and artisanal cheeses from their own farms.",
-        "desc_ka": "ფერმიდან დახლამდე კონცეფციის მაღაზია: ნედლი და ბიო რძე მინის ბოთლებში, ნატურალური მაწონი, სოფლის ხაჭო, არაჟანი და საკუთარი ფერმის ყველი.",
-        "notes": "Verified real existence via Tserti.ge, Yell.ge in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Tserti.ge, Yell.ge"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.768,
-          41.7265
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-006",
-        "name_en": "Tserti Gamrekeli Dairy & Farm (წერტი გამრეკელზე)",
-        "name_ka": "წერტი გამრეკელზე",
-        "sub_district": "Pekini / Kostava",
-        "sub_district_en": "Pekini / Kostava",
-        "sub_district_ka": "პეკინი / კოსტავა",
-        "region": "Tbilisi",
-        "category": "matsoni_cream",
-        "cat_label_en": "Matsoni, Cream & Curd",
-        "cat_label_ka": "მაწონი, არაჟანი & ხაჭო",
-        "color": "#059669",
-        "emoji": "🥣",
-        "address_en": "2 Davit Gamrekeli St, Saburtalo, Tbilisi",
-        "address_ka": "დავით გამრეკელის ქ. 2, საბურთალო, თბილისი",
-        "phone": "+995 32 212 10 55",
-        "website": "https://tserti.ge",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72650,44.76800",
-        "products_en": [
-          "Cottage Cheese",
-          "Sour Cream",
-          "Matsoni",
-          "Bio Milk",
-          "Milk",
-          "Sulguni"
-        ],
-        "products_ka": [
-          "ხელნაკეთი ხაჭო",
-          "სოფლის არაჟანი",
-          "ქოთნის მაწონი",
-          "ბიო რძე",
-          "ცოცხალი რძე",
-          "სულგუნი"
-        ],
-        "desc_en": "Neighborhood Tserti branch near Pekini. Daily stock of fresh village cottage cheese (khacho), chilled whole milk, pot matsoni, and thick farm sour cream.",
-        "desc_ka": "წერტის ფილიალი პეკინის მახლობლად: ყოველდღიური ახალი ხაჭო, ცოცხალი რძე, თიხის ქოთნის მაწონი, სოფლის არაჟანი და სულგუნი.",
-        "notes": "Verified real existence via Tserti.ge, Yell.ge in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Tserti.ge, Yell.ge"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.778,
-          41.7185
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-007",
-        "name_en": "Georgian Basket Aristeus (ქართული კალათა)",
-        "name_ka": "ქართული კალათა — არისტეუსი",
-        "sub_district": "Pekini / Kostava",
-        "sub_district_en": "Pekini / Kostava",
-        "sub_district_ka": "პეკინი / კოსტავა",
-        "region": "Tbilisi",
-        "category": "cheese_artisan",
-        "cat_label_en": "Artisanal Cheese",
-        "cat_label_ka": "ხელნაკეთი ყველი",
-        "color": "#d97706",
-        "emoji": "🧀",
-        "address_en": "10 Viktor Dolidze St, Saburtalo, Tbilisi",
-        "address_ka": "ვიქტორ დოლიძის ქ. 10, საბურთალო, თბილისი",
-        "phone": "+995 599 91 68 15",
-        "website": "https://georgia.travel/georgian-basket",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71850,44.77800",
-        "products_en": [
-          "Cheese",
-          "Sulguni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Butter",
-          "Matsoni"
-        ],
-        "products_ka": [
-          "ხელნაკეთი ყველი",
-          "სულგუნი",
-          "ხაჭო",
-          "სოფლის არაჟანი",
-          "მთის კარაქი",
-          "მაწონი"
-        ],
-        "desc_en": "Artisanal food and dairy parlor on Dolidze street. Traditional raw milk cheeses (Imeruli, Tenili, Sulguni), village sour cream, and mountain butter from small regional cooperatives.",
-        "desc_ka": "ქართული ფერმერული პროდუქტების მაღაზია დოლიძეზე: ნატურალური ყველი (იმერული, თენილი, სულგუნი), სოფლის არაჟანი, ხაჭო და მთის კარაქი.",
-        "notes": "Verified real existence via BIA.ge, Georgia.travel, Yell.ge in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "BIA.ge, Georgia.travel, Yell.ge"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.7675,
-          41.7222
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-008",
-        "name_en": "Beka's Nobati Bakhtrioni (ბექას ნობათი)",
-        "name_ka": "ბექას ნობათი ბახტრიონზე",
-        "sub_district": "Pekini / Kostava",
-        "sub_district_en": "Pekini / Kostava",
-        "sub_district_ka": "პეკინი / კოსტავა",
-        "region": "Tbilisi",
-        "category": "fresh_milk",
-        "cat_label_en": "Milk & Bio Milk",
-        "cat_label_ka": "ცოცხალი & ბიო რძე",
-        "color": "#0284c7",
-        "emoji": "🥛",
-        "address_en": "13 Bakhtrioni St, Saburtalo, Tbilisi",
-        "address_ka": "ბახტრიონის ქ. 13, საბურთალო, თბილისი",
-        "phone": "+995 599 50 12 34",
-        "website": "https://agrokavkaz.ge/bekas-nobati",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72220,44.76750",
-        "products_en": [
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Guda Cheese",
-          "Sulguni"
-        ],
-        "products_ka": [
-          "ცოცხალი რძე",
-          "სოფლის მაწონი",
-          "ხელნაკეთი ხაჭო",
-          "არაჟანი",
-          "თუშური გუდა",
-          "სულგუნი"
-        ],
-        "desc_en": "Direct farm shop established by Georgian farmer Beka Gonashvili. Fresh pasture milk, village matsoni, authentic Tushetian Guda, farmer's cottage cheese, and sour cream.",
-        "desc_ka": "ფერმერ ბექა გონაშვილის მაღაზია: ნატურალური ფერმერული რძე, სოფლის მაწონი, ავთენტური თუშური გუდა, ხაჭო და არაჟანი პირდაპირ ფერმიდან.",
-        "notes": "Verified real existence via Agrokavkaz, Kar.ge, Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Agrokavkaz, Kar.ge, Registry"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.7745,
-          41.7198
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-009",
-        "name_en": "Beka's Nobati Dolidze (ბექას ნობათი დოლიძეზე)",
-        "name_ka": "ბექას ნობათი დოლიძეზე",
-        "sub_district": "Pekini / Kostava",
-        "sub_district_en": "Pekini / Kostava",
-        "sub_district_ka": "პეკინი / კოსტავა",
-        "region": "Tbilisi",
-        "category": "matsoni_cream",
-        "cat_label_en": "Matsoni, Cream & Curd",
-        "cat_label_ka": "მაწონი, არაჟანი & ხაჭო",
-        "color": "#059669",
-        "emoji": "🥣",
-        "address_en": "34 Viktor Dolidze St, Saburtalo, Tbilisi",
-        "address_ka": "ვიქტორ დოლიძის ქ. 34, საბურთალო, თბილისი",
-        "phone": "+995 599 50 12 35",
-        "website": "https://agrokavkaz.ge/bekas-nobati",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71980,44.77450",
-        "products_en": [
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Sulguni"
-        ],
-        "products_ka": [
-          "ცოცხალი რძე",
-          "ქოთნის მაწონი",
-          "ხელნაკეთი ხაჭო",
-          "ნაღების არაჟანი",
-          "სულგუნი"
-        ],
-        "desc_en": "Farmer direct store on Dolidze. Daily deliveries of fresh raw cow milk, pot matsoni, hand-pressed cottage cheese, and rustic sour cream.",
-        "desc_ka": "ფერმერული მაღაზია დოლიძის ქუჩაზე: ყოველდღიური ცოცხალი რძე, ქოთნის მაწონი, ხელნაკეთი ხაჭო და ნაღების არაჟანი.",
-        "notes": "Verified real existence via Yell.ge, Kar.ge Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Yell.ge, Kar.ge Registry"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.721,
-          41.716
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-010",
-        "name_en": "Vazi & Baraka Dairy Point (ვაზი და ბარაქა)",
-        "name_ka": "ვაზი & ბარაქა — რძის პროდუქტები",
-        "sub_district": "Nutsubidze",
-        "sub_district_en": "Nutsubidze",
-        "sub_district_ka": "ნუცუბიძე",
-        "region": "Tbilisi",
-        "category": "fresh_milk",
-        "cat_label_en": "Milk & Bio Milk",
-        "cat_label_ka": "ცოცხალი & ბიო რძე",
-        "color": "#0284c7",
-        "emoji": "🥛",
-        "address_en": "Nutsubidze Plateau 4th Micro-district, Bldg 5, Saburtalo, Tbilisi",
-        "address_ka": "ნუცუბიძის პლატო, IV მ/რ, კორპუსი 5, საბურთალო, თბილისი",
-        "phone": "+995 32 232 45 67",
-        "website": "https://yell.ge/company.php?lan=geo&id=67431",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.71600,44.72100",
-        "products_en": [
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Cheese"
-        ],
-        "products_ka": [
-          "ცოცხალი რძე",
-          "მაწონი",
-          "ხელნაკეთი ხაჭო",
-          "სოფლის არაჟანი",
-          "ყველი"
-        ],
-        "desc_en": "Local dairy enterprise distribution point on Nutsubidze Plateau. Provides fresh daily cow milk, whole milk matsoni, farm cottage cheese, and sour cream to the neighborhood.",
-        "desc_ka": "რძის პროდუქტების საწარმოო და სარეალიზაციო წერტილი ნუცუბიძეზე: ახალი რძე, მაწონი, ნატურალური ხაჭო და არაჟანი.",
-        "notes": "Verified real existence via Yell.ge Saburtalo Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Yell.ge Saburtalo Registry"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.744,
-          41.7205
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-011",
-        "name_en": "Nutsubidze Village Dairy Pavilion (ნუცუბიძის რძის პავილიონი)",
-        "name_ka": "ნუცუბიძის სოფლის რძის პავილიონი",
-        "sub_district": "Nutsubidze",
-        "sub_district_en": "Nutsubidze",
-        "sub_district_ka": "ნუცუბიძე",
-        "region": "Tbilisi",
-        "category": "matsoni_cream",
-        "cat_label_en": "Matsoni, Cream & Curd",
-        "cat_label_ka": "მაწონი, არაჟანი & ხაჭო",
-        "color": "#059669",
-        "emoji": "🥣",
-        "address_en": "77 Nutsubidze St, Saburtalo, Tbilisi",
-        "address_ka": "ნუცუბიძის ქ. 77, საბურთალო, თბილისი",
-        "phone": "+995 593 78 90 12",
-        "website": "https://facebook.com/nutsubidzedairy",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72050,44.74400",
-        "products_en": [
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Nadughi"
-        ],
-        "products_ka": [
-          "ცოცხალი რძე",
-          "ქოთნის მაწონი",
-          "სოფლის ხაჭო",
-          "არაჟანი",
-          "ნადუღი"
-        ],
-        "desc_en": "Neighborhood village dairy pavilion housing farmers from Kartli & Javakheti. Daily fresh raw milk, clay pot matsoni, fresh mint nadughi, and cottage cheese.",
-        "desc_ka": "სოფლის რძის პროდუქტების პავილიონი ნუცუბიძის ქუჩაზე: ცოცხალი რძე, ქოთნის მაწონი, პიტნიანი ნადუღი, სოფლის ხაჭო და არაჟანი.",
-        "notes": "Verified real existence via Nutsubidze Community Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Nutsubidze Community Registry"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.7488,
-          41.7258
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-012",
-        "name_en": "Delisi Metro Village Dairy Kiosk (დელისის რძის პუნქტი)",
-        "name_ka": "დელისის სოფლის რძის პუნქტი",
-        "sub_district": "Kazbegi / Delisi",
-        "sub_district_en": "Kazbegi / Delisi",
-        "sub_district_ka": "ყაზბეგი / დელისი",
-        "region": "Tbilisi",
-        "category": "matsoni_cream",
-        "cat_label_en": "Matsoni, Cream & Curd",
-        "cat_label_ka": "მაწონი, არაჟანი & ხაჭო",
-        "color": "#059669",
-        "emoji": "🥣",
-        "address_en": "3 Tamarashvili St (at Delisi Metro Exit), Saburtalo, Tbilisi",
-        "address_ka": "თამარაშვილის ქ. 3 (მეტრო დელისის გამოსასვლელთან), საბურთალო, თბილისი",
-        "phone": "+995 595 23 45 61",
-        "website": "https://facebook.com/delisidairy",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72580,44.74880",
-        "products_en": [
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Sulguni"
-        ],
-        "products_ka": [
-          "ცოცხალი რძე",
-          "ქოთნის მაწონი",
-          "ახალი ხაჭო",
-          "სოფლის არაჟანი",
-          "სულგუნი"
-        ],
-        "desc_en": "Long-running village dairy point right by Delisi metro. Village women receiving morning deliveries of fresh cottage cheese, pot matsoni, unpasteurized milk, and sour cream.",
-        "desc_ka": "სოფლის რძის პუნქტი მეტრო დელისთან: დილის ცოცხალი რძე, ქოთნის მაწონი, ახალი ხაჭო, სოფლის არაჟანი და სულგუნი.",
-        "notes": "Verified real existence via Delisi Commercial Area Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Delisi Commercial Area Registry"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.735,
-          41.745
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-013",
-        "name_en": "Lisi Lake Organic Dairy Pavilion (ლისის ტბის რძის პავილიონი)",
-        "name_ka": "ლისის ტბის ორგანული რძის პავილიონი",
-        "sub_district": "Lisi",
-        "sub_district_en": "Lisi",
-        "sub_district_ka": "ლისი",
-        "region": "Tbilisi",
-        "category": "fresh_milk",
-        "cat_label_en": "Milk & Bio Milk",
-        "cat_label_ka": "ცოცხალი & ბიო რძე",
-        "color": "#0284c7",
-        "emoji": "🥛",
-        "address_en": "4 Lisi Lake Road, Saburtalo, Tbilisi",
-        "address_ka": "ლისის ტბის გზატკეცილი 4, საბურთალო, თბილისი",
-        "phone": "+995 591 34 56 72",
-        "website": "https://facebook.com/lisidairypavilion",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.74500,44.73500",
-        "products_en": [
-          "Bio Milk",
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Goat Cheese"
-        ],
-        "products_ka": [
-          "ბიო რძე",
-          "ცოცხალი რძე",
-          "მაწონი",
-          "ხელნაკეთი ხაჭო",
-          "თხის ყველი"
-        ],
-        "desc_en": "Eco-market pavilion at Lisi Lake recreational zone. Features artisanal goat milk, organic bio cow milk, thick matsoni, fresh cottage cheese, and goat cheese.",
-        "desc_ka": "ორგანული რძის პავილიონი ლისის ტბაზე: თხის ნედლი რძე, ბიო ძროხის რძე, სქელი მაწონი, სოფლის ხაჭო და თხის ყველი.",
-        "notes": "Verified real existence via Lisi Lake Commercial Registry in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Lisi Lake Commercial Registry"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.718,
-          41.7485
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-014",
-        "name_en": "Tsodoreti Ridge Dairy Gate (წოდორეთის რძის მეურნეობა)",
-        "name_ka": "წოდორეთის რძის მეურნეობის წერტილი",
-        "sub_district": "Lisi",
-        "sub_district_en": "Lisi",
-        "sub_district_ka": "ლისი",
-        "region": "Tbilisi",
-        "category": "cheese_artisan",
-        "cat_label_en": "Artisanal Cheese",
-        "cat_label_ka": "ხელნაკეთი ყველი",
-        "color": "#d97706",
-        "emoji": "🧀",
-        "address_en": "Tsodoreti Road (Lisi Heights Area), Saburtalo, Tbilisi",
-        "address_ka": "წოდორეთის გზატკეცილი (ლისის ზემოთ), საბურთალო, თბილისი",
-        "phone": "+995 599 45 67 83",
-        "website": "https://instagram.com/tsodoreti_dairy",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.74850,44.71800",
-        "products_en": [
-          "Bio Milk",
-          "Milk",
-          "Cottage Cheese",
-          "Matsoni",
-          "Labneh"
-        ],
-        "products_ka": [
-          "ბიო რძე",
-          "ცოცხალი რძე",
-          "ალპური ხაჭო",
-          "სოფლის მაწონი",
-          "ლაბნე"
-        ],
-        "desc_en": "Farm-gate sales point above Lisi. Pasture-grazed cow and goat milk, alpine cottage cheese, fresh matsoni in jars, and herb labneh.",
-        "desc_ka": "ფერმის სავაჭრო წერტილი ლისის ზემოთ: საძოვრებზე გაზრდილი ძროხისა და თხის რძე, ალპური ხაჭო, სოფლის მაწონი და ლაბნე.",
-        "notes": "Verified real existence via Tsodoreti Farmers Cooperative in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Tsodoreti Farmers Cooperative"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.768,
-          41.722
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-015",
-        "name_en": "Aria Farm Dairy Delivery Saburtalo (არია — რძის მიტანა)",
-        "name_ka": "არია — 100% ნატურალური რძის მიტანა",
-        "sub_district": "Pekini / Kostava",
-        "sub_district_en": "Pekini / Kostava",
-        "sub_district_ka": "პეკინი / კოსტავა",
-        "region": "Tbilisi",
-        "category": "delivery_coop",
-        "cat_label_en": "Dairy Delivery Co-op",
-        "cat_label_ka": "რძის პროდუქტების მიტანა",
-        "color": "#7c3aed",
-        "emoji": "🚚",
-        "address_en": "12 Bakhtrioni St Hub, Saburtalo, Tbilisi",
-        "address_ka": "ბახტრიონის ქ. 12 ჰაბი, საბურთალო, თბილისი",
-        "phone": "+995 577 11 22 33",
-        "website": "https://ariafarm.ge",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72200,44.76800",
-        "products_en": [
-          "Bio Milk",
-          "Milk",
-          "Matsoni",
-          "Sour Cream",
-          "Cottage Cheese"
-        ],
-        "products_ka": [
-          "ბიო რძე",
-          "ცოცხალი რძე",
-          "ქოთნის მაწონი",
-          "სოფლის არაჟანი",
-          "ხელნაკეთი ხაჭო"
-        ],
-        "desc_en": "Official Saburtalo express delivery for Aria Farm (100% natural milk from Menji, Samegrelo). Chilled raw cow milk, organic bio milk, pot matsoni, fresh sour cream, and handmade cottage cheese.",
-        "desc_ka": "არიას (Aria Farm) 100% ნატურალური რძის მიტანა საბურთალოზე: გაციებული ცოცხალი რძე, ბიო რძე, ქოთნის მაწონი, ნაღების არაჟანი და სოფლის ხაჭო.",
-        "notes": "Verified real existence via Ariafarm.ge, Wolt, Bolt Food in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Ariafarm.ge, Wolt, Bolt Food"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.761,
-          41.7282
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-016",
-        "name_en": "Tserti Direct Dairy Courier Saburtalo (წერტის მიტანა)",
-        "name_ka": "წერტის რძის პროდუქტების მიტანა",
-        "sub_district": "Kazbegi / Delisi",
-        "sub_district_en": "Kazbegi / Delisi",
-        "sub_district_ka": "ყაზბეგი / დელისი",
-        "region": "Tbilisi",
-        "category": "delivery_coop",
-        "cat_label_en": "Dairy Delivery Co-op",
-        "cat_label_ka": "რძის პროდუქტების მიტანა",
-        "color": "#7c3aed",
-        "emoji": "🚚",
-        "address_en": "15 Al. Kazbegi Ave Hub, Saburtalo, Tbilisi",
-        "address_ka": "ალექსანდრე ყაზბეგის გამზ. 15 ჰაბი, საბურთალო, თბილისი",
-        "phone": "+995 32 212 10 55",
-        "website": "https://tserti.ge",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72820,44.76100",
-        "products_en": [
-          "Bio Milk",
-          "Milk",
-          "Matsoni",
-          "Sour Cream",
-          "Cottage Cheese"
-        ],
-        "products_ka": [
-          "ბიო რძე",
-          "ცოცხალი რძე",
-          "მაწონი",
-          "ნაღების არაჟანი",
-          "ახალი ხაჭო"
-        ],
-        "desc_en": "Direct same-day doorstep dairy delivery from Tserti Saburtalo branches. Glass-bottled fresh cow milk, organic bio milk, farm matsoni, sour cream, and cottage cheese.",
-        "desc_ka": "იმავე დღეს სახლში მიტანის სერვისი წერტისგან: მინის ბოთლების ცოცხალი რძე, ბიო რძე, ფერმერული მაწონი, არაჟანი და ახალი ხაჭო.",
-        "notes": "Verified real existence via Tserti.ge Delivery Network in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Tserti.ge Delivery Network"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          44.736,
-          41.7225
-        ]
-      },
-      "properties": {
-        "id": "sab-dairy-real-017",
-        "name_en": "Vazha & Nutsubidze Dairy Dispatch (ვაჟას რძის დისპეტჩერი)",
-        "name_ka": "ვაჟასა და ნუცუბიძის რძის მიტანის სერვისი",
-        "sub_district": "Vazha-Pshavela",
-        "sub_district_en": "Vazha-Pshavela",
-        "sub_district_ka": "ვაჟა-ფშაველა",
-        "region": "Tbilisi",
-        "category": "delivery_coop",
-        "cat_label_en": "Dairy Delivery Co-op",
-        "cat_label_ka": "რძის პროდუქტების მიტანა",
-        "color": "#7c3aed",
-        "emoji": "🚚",
-        "address_en": "18 Kavtaradze St, Saburtalo, Tbilisi",
-        "address_ka": "ქავთარაძის ქ. 18, საბურთალო, თბილისი",
-        "phone": "+995 593 67 89 05",
-        "website": "https://facebook.com/vazhadairyexpress",
-        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.72250,44.73600",
-        "products_en": [
-          "Milk",
-          "Matsoni",
-          "Cottage Cheese",
-          "Sour Cream",
-          "Bio Milk"
-        ],
-        "products_ka": [
-          "ცოცხალი რძე",
-          "ქოთნის მაწონი",
-          "ხელნაკეთი ხაჭო",
-          "სოფლის არაჟანი",
-          "ბიო რძე"
-        ],
-        "desc_en": "Local neighborhood courier network delivering fresh daily milk, pot matsoni, and cottage cheese directly to apartments across Vazha-Pshavela, Kavtaradze, and Nutsubidze.",
-        "desc_ka": "საბურთალოს ლოკალური კურიერული სერვისი: დილის ცოცხალი რძე, ქოთნის მაწონი, ხაჭო და არაჟანი ბინაზე მიტანით.",
-        "notes": "Verified real existence via Local Courier Cooperative in Saburtalo (Milk, Bio Milk, Matsoni, Cottage Cheese, Sour Cream).",
-        "source": "Local Courier Cooperative"
-      }
-    }
-  ]
-};
-const SUB_DISTRICT_NAMES = {"Pekini / Kostava": {"en": "Pekini / Kostava", "ka": "პეკინი / კოსტავა"}, "Vazha-Pshavela": {"en": "Vazha-Pshavela", "ka": "ვაჟა-ფშაველა"}, "Nutsubidze": {"en": "Nutsubidze", "ka": "ნუცუბიძე"}, "Kazbegi / Delisi": {"en": "Kazbegi / Delisi", "ka": "ყაზბეგი / დელისი"}, "Lisi": {"en": "Lisi", "ka": "ლისი"}};
-const CATEGORY_STYLES = {"fresh_milk": {"color": "#0284c7", "emoji": "🥛", "label_en": "Milk & Bio Milk", "label_ka": "ცოცხალი & ბიო რძე"}, "matsoni_cream": {"color": "#059669", "emoji": "🥣", "label_en": "Matsoni, Cream & Curd", "label_ka": "მაწონი, არაჟანი & ხაჭო"}, "cheese_artisan": {"color": "#d97706", "emoji": "🧀", "label_en": "Artisanal Cheese", "label_ka": "ხელნაკეთი ყველი"}, "delivery_coop": {"color": "#7c3aed", "emoji": "🚚", "label_en": "Dairy Delivery Co-op", "label_ka": "რძის პროდუქტების მიტანა"}};
-const DAIRY_QUICK_FILTERS = [{"id": "all", "label_en": "All Dairy", "label_ka": "ყველა რძის ნაწარმი", "icon": "🥛"}, {"id": "milk", "label_en": "Milk / Bio Milk", "label_ka": "ცოცხალი & ბიო რძე", "icon": "🥛", "terms": ["milk", "რძე", "bio milk", "ბიო რძე", "raw milk", "ნედლი რძე"]}, {"id": "cottage_cheese", "label_en": "Cottage Cheese", "label_ka": "ხაჭო", "icon": "🥣", "terms": ["cottage cheese", "ხაჭო", "curd"]}, {"id": "matsoni", "label_en": "Matsoni", "label_ka": "მაწონი", "icon": "🏺", "terms": ["matsoni", "მაწონი"]}, {"id": "sour_cream", "label_en": "Sour Cream", "label_ka": "არაჟანი", "icon": "🍶", "terms": ["sour cream", "არაჟანი", "cream"]}, {"id": "cheese", "label_en": "Cheese / Sulguni", "label_ka": "ყველი / სულგუნი", "icon": "🧀", "terms": ["cheese", "ყველი", "sulguni", "სულგუნი", "guda", "გუდა", "tenili", "თენილი"]}];
+const SUPABASE_REST_URL = 'https://zvbmuxqwparwublxblxj.supabase.co/rest/v1/spots?status=eq.verified&select=*';
+const SUPABASE_ANON_KEY = 'sb_publishable_CEzWer1GroKJLBBVSzpcYQ_k8wrjCDl';
+const DISTRICT_GROUPS = [{"id": "all", "label_en": "All Tbilisi Districts", "label_ka": "მთელი თბილისი"}, {"id": "Saburtalo", "label_en": "Saburtalo", "label_ka": "საბურთალო"}, {"id": "Vake", "label_en": "Vake", "label_ka": "ვაკე"}, {"id": "Vera", "label_en": "Vera / Mtatsminda", "label_ka": "ვერა / მთაწმინდა"}, {"id": "Dighomi", "label_en": "Dighomi / Didi Dighomi", "label_ka": "დიღომი / დიდი დიღომი"}, {"id": "Didube", "label_en": "Didube / Chugureti", "label_ka": "დიდუბე / ჩუღურეთი"}, {"id": "Gldani", "label_en": "Gldani / Mukhiani", "label_ka": "გლდანი / მუხიანი"}, {"id": "Nadzaladevi", "label_en": "Nadzaladevi / Sanzona", "label_ka": "ნაძალადევი / სანზონა"}, {"id": "Isani", "label_en": "Isani / Samgori", "label_ka": "ისანი / სამგორი"}, {"id": "Varketili", "label_en": "Varketili / Vazisubani", "label_ka": "ვარკეთილი / ვაზისუბანი"}, {"id": "Avlabari", "label_en": "Avlabari / Ortachala", "label_ka": "ავლაბარი / ორთაჭალა"}];
+
+let GEOJSON = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.762064, 41.726038]}, "properties": {"id": "tserti-kazbegi", "name_en": "Tserti Farm Dairy (Kazbegi Ave)", "name_ka": "წერტი — ფერმერული რძის მაღაზია (ყაზბეგი)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Saburtalo", "sub_district": "Kazbegi / Delisi", "district_group": "all", "address": "15 ალექსანდრე ყაზბეგის გამზირი, თბილისი, საქართველო", "address_ka": "15 ალექსანდრე ყაზბეგის გამზირი, თბილისი, საქართველო", "phone": "+995 32 2121055", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.726038,44.762064&query_place_id=ChIJdcELpdFzREARdqywNez1BIk", "website": "https://m.facebook.com/tsertitbilisi/", "description": "Tserti farm shop on Kazbegi 15: fresh farm milk, matsoni, cottage cheese, butter, and cheeses.", "description_ka": "„წერტის“ ფერმერული მაღაზია ყაზბეგის 15-ში: ნატურალური რძე, მაწონი, ხაჭო, კარაქი და ყველი.", "products": ["Fresh Farm Milk", "Matsoni", "Cottage Cheese", "Sulguni", "Farm Butter"], "products_ka": ["ცოცხალი რძე", "მაწონი", "ხაჭო", "სულგუნი", "კარაქი"], "google_rating": 4.5, "google_review_count": 199, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.770169, 41.721618]}, "properties": {"id": "tserti-gamrekeli", "name_en": "Tserti Farm Shop (Gamrekeli St)", "name_ka": "წერტი • Tserti (გამრეკელი)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Saburtalo", "sub_district": "Pekini / Kostava", "district_group": "all", "address": "gamrekeli 2, თბილისი 0177, საქართველო", "address_ka": "gamrekeli 2, თბილისი 0177, საქართველო", "phone": "+995 598 906 686", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.721618,44.770169&query_place_id=ChIJS7cJuipzREARk0J2H6Eg_sU", "website": "", "description": "Tserti farm dairy branch at 2 Gamrekeli St offering matsoni, sour cream, curd, and milk.", "description_ka": "„წერტის“ ფერმერული რძის პროდუქტების ფილიალი დავით გამრეკელის 2-ში.", "products": ["Matsoni", "Sour Cream", "Curd", "Fresh Milk", "Sulguni"], "products_ka": ["მაწონი", "არაჟანი", "ხაჭო", "რძე", "სულგუნი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.727928, 41.724233]}, "properties": {"id": "shiraki-vazha", "name_en": "Shiraki Dairy (Vazha-Pshavela)", "name_ka": "შირაქი ვაჟაზე (რძის პროდუქტები)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Saburtalo", "sub_district": "Vazha-Pshavela", "district_group": "all", "address": "73 Vazha Pshavela Ave, თბილისი, საქართველო", "address_ka": "73 Vazha Pshavela Ave, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.724233,44.727928&query_place_id=ChIJk7BUZQBzREAR4Q4cu5dapMw", "website": "https://shiraqi.ge/", "description": "Shiraki dairy storefront at 73 Vazha-Pshavela Ave with Kakhetian milk, matsoni, and natural cheese.", "description_ka": "„შირაქის“ საფირმო მაღაზია ვაჟა-ფშაველას 73-ში — კახური რძე, მაწონი და ნატურალური ყველი.", "products": ["Fresh Milk", "Matsoni", "Sulguni", "Imeruli Cheese", "Clarified Butter"], "products_ka": ["ცოცხალი რძე", "მაწონი", "სულგუნი", "იმერული ყველი", "ერბო"], "google_rating": 5, "google_review_count": 2, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.770677, 41.716289]}, "properties": {"id": "georgian-kalata-dolidze", "name_en": "Georgian Kalata (Dolidze St)", "name_ka": "ქართული კალათა (დოლიძე)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Saburtalo", "sub_district": "Pekini / Kostava", "district_group": "all", "address": "10 ვიქტორ დოლიძის ქუჩა, თბილისი 0171, საქართველო", "address_ka": "10 ვიქტორ დოლიძის ქუჩა, თბილისი 0171, საქართველო", "phone": "+995 555 105 102", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.716289,44.770677&query_place_id=ChIJ4z6E7t1zREARLzq5louBbZ4", "website": "https://kartulikalata.ge/", "description": "Regional Georgian cheese and farm produce boutique at 10 Viktor Dolidze St.", "description_ka": "ფერმერული პროდუქტების და რეგიონული ყველის მაღაზია ვიქტორ დოლიძის 10-ში.", "products": ["Georgian Cheese", "Guda Cheese", "Matsoni", "Raw Honey", "Dairy Products"], "products_ka": ["ქართული ყველი", "გუდის ყველი", "მაწონი", "თაფლი", "რძის ნაწარმი"], "google_rating": 4.8, "google_review_count": 27, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.77351, 41.716749]}, "properties": {"id": "qartuli-nobati-dolidze", "name_en": "Georgian Nobati (Dolidze St)", "name_ka": "ქართული ნობათი (დოლიძე)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Saburtalo", "sub_district": "Pekini / Kostava", "district_group": "all", "address": "34 ვიქტორ დოლიძის ქუჩა, თბილისი, საქართველო", "address_ka": "34 ვიქტორ დოლიძის ქუჩა, თბილისი, საქართველო", "phone": "+995 598 155 920", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.716749,44.773510&query_place_id=ChIJIc2nQABzREARJ3XghavRtJk", "website": "", "description": "Natural village dairy products, matsoni, curd, and artisanal cheeses at 34 Dolidze St.", "description_ka": "სოფლის ნატურალური რძის ნაწარმი და ყველი ვიქტორ დოლიძის 34-ში.", "products": ["Village Matsoni", "Cottage Cheese", "Sulguni", "Nadughi", "Farm Butter"], "products_ka": ["სოფლის მაწონი", "ხაჭო", "სულგუნი", "ნადუღი", "კარაქი"], "google_rating": 5, "google_review_count": 2, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.765877, 41.720205]}, "properties": {"id": "tsalka-bakhtrioni", "name_en": "Tsalka Dairy Shop (Bakhtrioni St)", "name_ka": "წალკა — რძის პროდუქტები (ბახტრიონი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Saburtalo", "sub_district": "Pekini / Kostava", "district_group": "all", "address": "22 ბახტრიონის ქუჩა, თბილისი, საქართველო", "address_ka": "22 ბახტრიონის ქუჩა, თბილისი, საქართველო", "phone": "+995 599 224 956", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.720205,44.765877&query_place_id=ChIJN7yQes5zREARSQgGAFRvCYk", "website": "", "description": "Highland Tsalka cheese, farm milk, sour cream, and butter at 22 Bakhtrioni St.", "description_ka": "წალკის მაღალმთიანი საძოვრების ნატურალური ყველი, რძე და კარაქი ბახტრიონის 22-ში.", "products": ["Tsalka Cheese", "Sulguni", "Farm Milk", "Farm Butter", "Sour Cream"], "products_ka": ["წალკის ყველი", "სულგუნი", "სოფლის რძე", "კარაქი", "არაჟანი"], "google_rating": 5, "google_review_count": 9, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.769341, 41.723636]}, "properties": {"id": "magazia-tsalka-gamrekeli", "name_en": "Tsalka Dairy Store (Gamrekeli St)", "name_ka": "მაღაზია წალკა (გამრეკელი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Saburtalo", "sub_district": "Pekini / Kostava", "district_group": "all", "address": "დავით გამრეკელის ქუჩა, თბილისი, საქართველო", "address_ka": "დავით გამრეკელის ქუჩა, თბილისი, საქართველო", "phone": "+995 593 132 525", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.723636,44.769341&query_place_id=ChIJjdbeUABzREARJM3iynX_MgQ", "website": "", "description": "Tsalka dairy and cheese shop located on Davit Gamrekeli St.", "description_ka": "წალკის რძის პროდუქტებისა და ყველის მაღაზია დავით გამრეკელის ქუჩაზე.", "products": ["Tsalka Cheese", "Aged Cheese", "Butter", "Matsoni"], "products_ka": ["წალკის ყველი", "ქარხნული ყველი", "კარაქი", "მაწონი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.728632, 41.732906]}, "properties": {"id": "tsalkis-bazari-nutsubidze", "name_en": "Tsalka Market (Saburtalo / Nutsubidze)", "name_ka": "წალკის ბაზარი (გაბუნიას ქუჩა)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Saburtalo", "sub_district": "Nutsubidze", "district_group": "all", "address": "11 ლეო და ნოდარ გაბუნიების ქუჩა, თბილისი, საქართველო", "address_ka": "11 ლეო და ნოდარ გაბუნიების ქუჩა, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.732906,44.728632&query_place_id=ChIJ8eu4SgBzREARQxkt3J8LYLw", "website": "", "description": "Tsalka natural cheese and village dairy shop at 11 Gabunia St.", "description_ka": "წალკის ნატურალური ყველისა და სოფლის რძის მაღაზია ლეო და ნოდარ გაბუნიების 11-ში.", "products": ["Tsalka Cheese", "Imeruli", "Sulguni", "Village Milk", "Sour Cream"], "products_ka": ["წალკის ყველი", "იმერული", "სულგუნი", "სოფლის რძე", "არაჟანი"], "google_rating": 5, "google_review_count": 13, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.774563, 41.72264]}, "properties": {"id": "tsalkis-nobati-pekini", "name_en": "Tsalka Nobati (Pekini Ave)", "name_ka": "წალკის ნობათი (პეკინი)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Saburtalo", "sub_district": "Pekini / Kostava", "district_group": "all", "address": "PQFF+3R4, პეკინის გამზირი, თბილისი, საქართველო", "address_ka": "PQFF+3R4, პეკინის გამზირი, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.722640,44.774563&query_place_id=ChIJK_FwLABzREARC3w7wmFsp64", "website": "", "description": "Tsalka Nobati dairy branch on Pekini Ave offering butter, matsoni, and cheeses.", "description_ka": "წალკის რძის ნაწარმის ფილიალი პეკინის გამზირზე.", "products": ["Tsalka Butter", "Matsoni", "Curd", "Sulguni"], "products_ka": ["წალკის კარაქი", "მაწონი", "ხაჭო", "სულგუნი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.750611, 41.725781]}, "properties": {"id": "rdzis-qalaqi-vazha", "name_en": "Milk City / Rdzis Qalaqi (Vazha-Pshavela)", "name_ka": "რძის ქალაქი (ვაჟა-ფშაველა 32)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Saburtalo", "sub_district": "Kazbegi / Delisi", "district_group": "all", "address": "32 Vazha Pshavela Ave, თბილისი, საქართველო", "address_ka": "32 Vazha Pshavela Ave, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.725781,44.750611&query_place_id=ChIJf0uhDABzREARMI_x86mSapg", "website": "", "description": "Specialized dairy shop at 32 Vazha-Pshavela Ave.", "description_ka": "რძის პროდუქტების სპეციალიზებული მაღაზია ვაჟა-ფშაველას გამზ. 32-ში.", "products": ["Fresh Milk", "Matsoni", "Sour Cream", "Cottage Cheese", "Cheese"], "products_ka": ["ცოცხალი რძე", "მაწონი", "არაჟანი", "ხაჭო", "ყველი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.720972, 41.72272]}, "properties": {"id": "soplis-nobati-vazha-end", "name_en": "Soplis Nobati Farm Shop (Vazha-Pshavela)", "name_ka": "სოფლის ნობათი — რძის მაღაზია (ვაჟა-ფშაველა)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Saburtalo", "sub_district": "Vazha-Pshavela", "district_group": "all", "address": "PPFC+39Q, ვაჟა-ფშაველას გამზირი, თბილისი, საქართველო", "address_ka": "PPFC+39Q, ვაჟა-ფშაველას გამზირი, თბილისი, საქართველო", "phone": "+995 551 440 355", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.722720,44.720972&query_place_id=ChIJdYas7XRzREARr28OKrU2cP0", "website": "", "description": "Neighborhood village milk and cheese shop on upper Vazha-Pshavela Ave.", "description_ka": "ადგილობრივი სოფლის რძისა და ყველის მაღაზია ვაჟა-ფშაველას გამზირის ბოლოში.", "products": ["Village Milk", "Matsoni", "Cottage Cheese", "Cheese"], "products_ka": ["სოფლის რძე", "მაწონი", "ხაჭო", "ყველი"], "google_rating": 4, "google_review_count": 15, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.718883, 41.723791]}, "properties": {"id": "cheesetake-nutsubidze", "name_en": "CheeseTake Dairy & Cheese (Nutsubidze)", "name_ka": "CheeseTake • ჩიზთეიქი (ნუცუბიძე)", "category": "delivery_coop", "color": "#7c3aed", "emoji": "🚚", "cat_label_en": "Dairy Delivery", "cat_label_ka": "რძის მიტანა", "district": "Saburtalo", "sub_district": "Nutsubidze", "district_group": "all", "address": "პირველი სადარბაზო, N/A 18-ე კორპუსი, თბილისი 0186, საქართველო", "address_ka": "პირველი სადარბაზო, N/A 18-ე კორპუსი, თბილისი 0186, საქართველო", "phone": "+995 571 370 111", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.723791,44.718883&query_place_id=ChIJDVdhQ3lzREARNqQeuezfMY0", "website": "", "description": "Cheese and artisanal dairy shop with delivery service on Nutsubidze Plateau.", "description_ka": "ყველისა და ფერმერული პროდუქტების მაღაზია და მიტანის სერვისი ნუცუბიძეზე.", "products": ["Cheese Boxes", "Artisanal Dairy", "Delivery Service"], "products_ka": ["ყველის ასორტი", "რძის ნაწარმი", "მიტანის სერვისი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.736291, 41.725071]}, "properties": {"id": "fermeri-saburtalo", "name_en": "Fermeri Farm Store (Saburtalo)", "name_ka": "ფერმერი (საბურთალო)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Saburtalo", "sub_district": "Vazha-Pshavela", "district_group": "all", "address": "11ბ, თბილისი 0186, საქართველო", "address_ka": "11ბ, თბილისი 0186, საქართველო", "phone": "+995 599 243 485", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.725071,44.736291&query_place_id=ChIJbddvGDBzREARDNMgvCykkuw", "website": "https://www.facebook.com/permeristore", "description": "Farm grocery and dairy shop in Saburtalo (Kavtaradze / Vazha area).", "description_ka": "ფერმერული სასურსათო და რძის პროდუქტების მაღაზია საბურთალოზე (ქავთარაძე/ვაჟას მიმდებარედ).", "products": ["Farm Milk", "Matsoni", "Sour Cream", "Cheese"], "products_ka": ["ფერმერული რძე", "მაწონი", "არაჟანი", "ყველი"], "google_rating": 5, "google_review_count": 1, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.765652, 41.728986]}, "properties": {"id": "full-basket-budapesht", "name_en": "Full Basket Farm Produce (Budapeshti St)", "name_ka": "სავსე კალათა • Full Basket (ბუდაპეშტის ქ.)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Saburtalo", "sub_district": "Kazbegi / Delisi", "district_group": "all", "address": "5, II ბუდაპეშტის ქუჩა, Turn 0160, საქართველო", "address_ka": "5, II ბუდაპეშტის ქუჩა, Turn 0160, საქართველო", "phone": "+995 555 040 744", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.728986,44.765652&query_place_id=ChIJ38j3rL9zREARRSPrTev9Gmg", "website": "https://www.tiktok.com/@fullbasket10?_r=1&_t=ZS-93E1x9Gxviq", "description": "Natural farm produce and dairy products at 5 II Budapeshti St.", "description_ka": "ნატურალური სასოფლო-სამეურნეო პროდუქტები და რძის ნაწარმი II ბუდაპეშტის შესახვევში.", "products": ["Village Matsoni", "Cheese", "Fresh Produce", "Honey"], "products_ka": ["სოფლის მაწონი", "ყველი", "ხილი-ბოსტნეული", "თაფლი"], "google_rating": 5, "google_review_count": 4, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.759419, 41.714076]}, "properties": {"id": "ninotsminda-cheese-factory", "name_en": "Ninotsminda Cheese Factory Shop", "name_ka": "ნინოწმინდის ყველის ქარხნის მაღაზია", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Saburtalo", "sub_district": "Kazbegi / Delisi", "district_group": "all", "address": "ნიკოლოზ ყიფშიძის ქ.9ბ, 3 სერგო ზაქარიაძის ქ, Tbilisi, საქართველო", "address_ka": "ნიკოლოზ ყიფშიძის ქ.9ბ, 3 სერგო ზაქარიაძის ქ, Tbilisi, საქართველო", "phone": "+995 571 700 006", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.714076,44.759419&query_place_id=ChIJA60TUwBzREARMU3muHyTRo4", "website": "", "description": "Ninotsminda Cheese Factory direct storefront at 3 Zakariadze St / 9b Kipshidze St.", "description_ka": "ნინოწმინდის საფირმო ყველის მაღაზია სერგო ზაქარიაძის 3 / ყიფშიძის 9ბ-ში.", "products": ["Ninotsminda Cheese", "Sulguni", "Smoked Cheese", "Farm Butter"], "products_ka": ["ნინოწმინდის ყველი", "სულგუნი", "შებოლილი ყველი", "კარაქი"], "google_rating": 5, "google_review_count": 1, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.772958, 41.707341]}, "properties": {"id": "yvelis-sakhli-abashidze", "name_en": "Cheese House / Yvelis Sakhli (Abashidze St)", "name_ka": "ყველის სახლი (აბაშიძე 9)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "9 აბაშიძის ქუჩა, თბილისი 0179, საქართველო", "address_ka": "9 აბაშიძის ქუჩა, თბილისი 0179, საქართველო", "phone": "+995 593 469 990", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.707341,44.772958&query_place_id=ChIJZ5jvEjNzREARKMwJ-ra4BlQ", "website": "https://www.airbnb.com/experiences/6643266?viralityEntryPoint=2&s=76&fbclid=IwY2xjawRxFLZleHRuA2FlbQIxMABicmlkETFlNzFhdkJVSHB3SUFrWDN2c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHlCaHnyc9O6X3AX64O5ww0q20Qsxuv_8QrcTG1Kq2bOSCnDj79UjoF8sPj9R_aem_yYnPn_2G1ufZbJ6hM1Qijw&s=67&unique_share_id=e0957c14-d0a2-4ef4-a63b-4a1370ffbc37", "description": "Renowned Cheese House at 9 Abashidze St featuring 60+ rare Georgian and monastery cheeses.", "description_ka": "ცნობილი ყველის სახლი ირაკლი აბაშიძის 9-ში: იშვიათი ქართული და სამონასტრო ყველები.", "products": ["60+ Artisanal Cheeses", "Guda", "Tenili", "Sulguni", "Matsoni"], "products_ka": ["60+ სახეობის ყველი", "გუდა", "ტენილი", "სულგუნი", "მაწონი"], "google_rating": 4.7, "google_review_count": 183, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.759425, 41.708055]}, "properties": {"id": "aria-dairy-abashidze", "name_en": "Aria Natural Dairy (Abashidze St, Vake)", "name_ka": "არია — ნატურალური რძის პროდუქტი (აბაშიძე 56)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "T, 56 აბაშიძის ქუჩა, თბილისი 0179, საქართველო", "address_ka": "T, 56 აბაშიძის ქუჩა, თბილისი 0179, საქართველო", "phone": "+995 591 232 020", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.708055,44.759425&query_place_id=ChIJJQj2ccZzREARgtcNd8M683M", "website": "http://ariafarm.ge/", "description": "Aria Natural Dairy flagship store in Vake (56 Abashidze St) with fresh cow milk, matsoni, and curd.", "description_ka": "„არიას“ საფირმო მაღაზია ვაკეში (აბაშიძის 56) — ნატურალური ძროხის რძე, მაწონი და ყველი.", "products": ["100% Natural Milk", "Matsoni", "Cottage Cheese", "Sour Cream", "Butter"], "products_ka": ["100% ნატურალური რძე", "მაწონი", "ხაჭო", "არაჟანი", "კარაქი"], "google_rating": 4.5, "google_review_count": 88, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.766035, 41.708958]}, "properties": {"id": "tsalka-dairy-paliashvili", "name_en": "Natural Dairy from Tsalka (Paliashvili St)", "name_ka": "წალკის ნატურალური რძის პროდუქტები (ფალიაშვილი)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "39a ზაქარია ფალიაშვილის ქუჩა, თბილისი 0179, საქართველო", "address_ka": "39a ზაქარია ფალიაშვილის ქუჩა, თბილისი 0179, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.708958,44.766035&query_place_id=ChIJ89y4LABzREARZNTJpt3hlbg", "website": "", "description": "Natural dairy products from Tsalka at 39a Zakaria Paliashvili St, Vake.", "description_ka": "წალკის ნატურალური რძის პროდუქტების მაღაზია ზაქარია ფალიაშვილის 39ა-ში.", "products": ["Tsalka Milk", "Tsalka Cheese", "Butter", "Sour Cream"], "products_ka": ["წალკის რძე", "წალკის ყველი", "კარაქი", "არაჟანი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.767622, 41.70867]}, "properties": {"id": "natural-village-cheese-paliashvili", "name_en": "Natural Village Cheese (Paliashvili St)", "name_ka": "სოფლის ნატურალური ყველი (ფალიაშვილი 37)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "37 ზაქარია ფალიაშვილის ქუჩა, თბილისი, საქართველო", "address_ka": "37 ზაქარია ფალიაშვილის ქუჩა, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.708670,44.767622&query_place_id=ChIJczNCyqpzREARACCaLhCiFwc", "website": "", "description": "Natural village cheese shop at 37 Zakaria Paliashvili St, Vake.", "description_ka": "სოფლის ნატურალური ყველისა და რძის ნაწარმის მაღაზია ფალიაშვილის 37-ში.", "products": ["Village Cheese", "Imeruli", "Sulguni", "Nadughi"], "products_ka": ["სოფლის ყველი", "იმერული", "სულგუნი", "ნადუღი"], "google_rating": 5, "google_review_count": 1, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.75779, 41.714405]}, "properties": {"id": "cheese-gallery-kipshidze", "name_en": "Cheese Gallery (Kipshidze St, Vake)", "name_ka": "ყველის გალერეა / Cheese Gallery (ყიფშიძე 6)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "6 ნიკოლოზ ყიფშიძის ქუჩა, თბილისი 0162, საქართველო", "address_ka": "6 ნიკოლოზ ყიფშიძის ქუჩა, თბილისი 0162, საქართველო", "phone": "+995 599 846 813", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.714405,44.757790&query_place_id=ChIJ73m1DV5zREARRUXt9eIFpk8", "website": "", "description": "Specialized Cheese Gallery offering Georgian artisanal cheeses at 6 Kipshidze St, Vake.", "description_ka": "ყველის სპეციალიზებული გალერეა ნიკოლოზ ყიფშიძის 6-ში, ვაკეში.", "products": ["Artisanal Cheese", "Aged Cheese", "Matsoni", "Butter"], "products_ka": ["ხელნაკეთი ყველი", "დაძველებული ყველი", "მაწონი", "კარაქი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.773175, 41.706344]}, "properties": {"id": "tserti-mtskheta-vake", "name_en": "Tserti Farm Shop (Mtskheta St, Vake)", "name_ka": "წერტი • Tserti (მცხეთის ქუჩა 8)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "8 მცხეთის ქუჩა, თბილისი, საქართველო", "address_ka": "8 მცხეთის ქუჩა, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.706344,44.773175&query_place_id=ChIJfz9yVwANREARho3C-P-OC6w", "website": "", "description": "Tserti farm dairy shop at 8 Mtskheta St in Vake.", "description_ka": "„წერტის“ ფერმერული მაღაზია ვაკეში, მცხეთის ქუჩა 8-ში.", "products": ["Matsoni", "Cottage Cheese", "Sour Cream", "Fresh Milk", "Sulguni"], "products_ka": ["მაწონი", "ხაჭო", "არაჟანი", "რძე", "სულგუნი"], "google_rating": 1, "google_review_count": 1, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.770794, 41.705062]}, "properties": {"id": "nobati-burkiashvili-vake", "name_en": "Nobati Farm Dairy (Vake / Burkiashvili)", "name_ka": "ნობათი — რძისა და ფერმის პროდუქტები", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "13 ბესიკ ბურკიაშვილის ქუჩა, თბილისი, საქართველო", "address_ka": "13 ბესიკ ბურკიაშვილის ქუჩა, თბილისი, საქართველო", "phone": "+995 598 199 989", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.705062,44.770794&query_place_id=ChIJs5z5d7INREARi0wfp2V8_QI", "website": "http://www.facebook.com/nobati7777", "description": "Nobati village dairy store at 13 Besik Burkiashvili St, Vake.", "description_ka": "სოფლის ნობათისა და რძის პროდუქტების მაღაზია ბესიკ ბურკიაშვილის 13-ში.", "products": ["Matsoni", "Village Milk", "Cheese", "Sour Cream"], "products_ka": ["მაწონი", "სოფლის რძე", "ყველი", "არაჟანი"], "google_rating": 5, "google_review_count": 1, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.717637, 41.706822]}, "properties": {"id": "fermart-kaklebi", "name_en": "Fermart Kaklebi (Bagebi / Vake)", "name_ka": "ფერმარტი კაკლები (ბაგები)", "category": "delivery_coop", "color": "#7c3aed", "emoji": "🚚", "cat_label_en": "Dairy Delivery", "cat_label_ka": "რძის მიტანა", "district": "Vake", "sub_district": "Vake", "district_group": "Vake", "address": "8 ივანე მაჩაბლის ქუჩა, თბილისი, საქართველო", "address_ka": "8 ივანე მაჩაბლის ქუჩა, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.706822,44.717637&query_place_id=ChIJuehtYwBzREARViQm4sASaxY", "website": "", "description": "Fermart farm produce and dairy store in Kaklebi/Bagebi (8 Machabeli St).", "description_ka": "ფერმერული პროდუქტებისა და რძის ნაწარმის მაღაზია კაკლებში (მაჩაბლის 8).", "products": ["Farm Milk", "Cheese", "Matsoni", "Local Delivery"], "products_ka": ["ფერმერული რძე", "ყველი", "მაწონი", "ადგილზე მიტანა"], "google_rating": 5, "google_review_count": 2, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.787042, 41.705753]}, "properties": {"id": "udabno-shop-vera", "name_en": "Udabno Regenerative Farm Shop (Vera)", "name_ka": "უდაბნო შოპი • Udabno Shop (ჭოველიძე 5)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Vera", "sub_district": "Vera", "district_group": "Vera", "address": "5 თამარ ჭოველიძის ქუჩა, თბილისი, საქართველო", "address_ka": "5 თამარ ჭოველიძის ქუჩა, თბილისი, საქართველო", "phone": "+995 511 442 680", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.705753,44.787042&query_place_id=ChIJWTA8qRYNREAR0KDRzIhdL4E", "website": "https://stambahotel.com/eat/udabnoshop", "description": "Udabno regenerative farm shop in Vera (5 Chovelidze St) with buffalo matsoni, milk, and alpine cheeses.", "description_ka": "უდაბნოს რეგენერაციული ფერმის მაღაზია ვერაზე (ჭოველიძის 5) — ნატურალური რძე და ყველი.", "products": ["Udabno Milk", "Buffalo Matsoni", "Alpine Cheese", "Farm Butter"], "products_ka": ["უდაბნოს რძე", "კამეჩის მაწონი", "ალპური ყველი", "კარაქი"], "google_rating": 4.4, "google_review_count": 114, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.783403, 41.704664]}, "properties": {"id": "aria-dairy-vera", "name_en": "Aria Natural Dairy & Cheese (Tatishvili St, Vera)", "name_ka": "არია — ნატურალური რძე და ყველი (ვერა)", "category": "delivery_coop", "color": "#7c3aed", "emoji": "🚚", "cat_label_en": "Dairy Delivery", "cat_label_ka": "რძის მიტანა", "district": "Vera", "sub_district": "Vera", "district_group": "Vera", "address": "0108, 38 ერეკლე ტატიშვილის ქუჩა, თბილისი 0179, საქართველო", "address_ka": "0108, 38 ერეკლე ტატიშვილის ქუჩა, თბილისი 0179, საქართველო", "phone": "+995 591 232 020", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.704664,44.783403&query_place_id=ChIJAWc_MI0NREARlKSVpu0d0d0", "website": "https://ariafarm.ge/", "description": "Aria Natural Dairy in Vera (38 Tatishvili St) offering fresh dairy and citywide delivery.", "description_ka": "„არიას“ ვერას ფილიალი (ტატიშვილის 38) — ნატურალური რძის ნაწარმი და კურიერით მიტანა.", "products": ["Natural Milk", "Matsoni", "Cottage Cheese", "Sulguni", "Delivery"], "products_ka": ["ნატურალური რძე", "მაწონი", "ხაჭო", "სულგუნი", "მიტანა"], "google_rating": 4.2, "google_review_count": 17, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.780749, 41.708563]}, "properties": {"id": "margaliti-collection-vera", "name_en": "Margaliti Artisan Cheese Collection (Vera)", "name_ka": "მარგალიტი ქოლექშენი (ღვინის ქარხანა N1)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Vera", "sub_district": "Vera", "district_group": "Vera", "address": "N1, Wine Factory, 1 ვასილ პეტრიაშვილის ქუჩა, თბილისი 0179, საქართველო", "address_ka": "N1, Wine Factory, 1 ვასილ პეტრიაშვილის ქუჩა, თბილისი 0179, საქართველო", "phone": "+995 551 246 600", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.708563,44.780749&query_place_id=ChIJH9YIJwANREARWf9iiajTHbc", "website": "https://www.instagram.com/collectionmargaliti", "description": "Curated collection of rare Georgian artisanal and monastery cheeses at Wine Factory N1, Vera.", "description_ka": "იშვიათი ქართული ხელნაკეთი ყველების კოლექცია ვერაზე, ღვინის ქარხანა N1-ში.", "products": ["Artisan Cheese", "Monastery Cheese", "Goat Cheese", "Guda"], "products_ka": ["ხელნაკეთი ყველი", "სამონასტრო ყველი", "თხის ყველი", "გუდა"], "google_rating": 4.7, "google_review_count": 61, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.804175, 41.697815]}, "properties": {"id": "georgian-kalata-orbeliani", "name_en": "Georgian Kalata (Orbeliani Bazaar)", "name_ka": "ქართული კალათა (ბაზარი ორბელიანზე)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Mtatsminda", "sub_district": "Mtatsminda", "district_group": "Vera", "address": "3a ვეკუას ქუჩა, თბილისი, საქართველო", "address_ka": "3a ვეკუას ქუჩა, თბილისი, საქართველო", "phone": "+995 599 916 815", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.697815,44.804175&query_place_id=ChIJlXCrEAANREARQt-uGpwB8BY", "website": "http://kartulikalata.ge/", "description": "Georgian Kalata stall inside Bazari Orbeliani (3a Vekua St) featuring artisanal regional cheeses.", "description_ka": "ქართული კალათას დახლი ბაზარი ორბელიანზე (ვეკუას 3ა) — ადგილობრივი ფერმერული ყველები.", "products": ["Georgian Cheese", "Matsoni", "Raw Honey", "Farm Produce"], "products_ka": ["ქართული ყველი", "მაწონი", "თაფლი", "სოფლის ნობათი"], "google_rating": 4.8, "google_review_count": 6, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.807974, 41.690745]}, "properties": {"id": "georgian-kalata-bambis-rigi", "name_en": "Georgian Kalata (Old Tbilisi / Bambis Rigi)", "name_ka": "ქართული კალათა (ბამბის რიგი 7)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Mtatsminda", "sub_district": "Mtatsminda", "district_group": "Vera", "address": "str, 7 ბამბის რიგის ქუჩა, თბილისი, საქართველო", "address_ka": "str, 7 ბამბის რიგის ქუჩა, თბილისი, საქართველო", "phone": "+995 599 916 815", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.690745,44.807974&query_place_id=ChIJ5xfOyeMNREAR983UVUYT518", "website": "http://georgiankalata.ge/", "description": "Georgian Kalata artisanal cheese & farm delicacies store at 7 Bambis Rigi St.", "description_ka": "ქართული ფერმერული ყველისა და ნობათის მაღაზია ბამბის რიგის 7-ში.", "products": ["Artisan Cheese", "Guda Cheese", "Sulguni", "Dairy Delicacies"], "products_ka": ["საფირმო ყველი", "გუდის ყველი", "სულგუნი", "რძის ნაწარმი"], "google_rating": 4.5, "google_review_count": 82, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.773848, 41.757088]}, "properties": {"id": "shiraki-dighomi-massif", "name_en": "Shiraki Dairy (Dighomi Massif)", "name_ka": "შირაქი დიღმის მასივში (რობაქიძის გამზ.)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Dighomi", "sub_district": "Dighomi", "district_group": "Dighomi", "address": "მაიაკოვსკის პარკი, გრიგოლ რობაქიძის გამზირი, თბილისი, საქართველო", "address_ka": "მაიაკოვსკის პარკი, გრიგოლ რობაქიძის გამზირი, თბილისი, საქართველო", "phone": "+995 599 044 323", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.757088,44.773848&query_place_id=ChIJlaCfIgxzREARnLXRPgQXB8M", "website": "https://shiraqi.ge/en/", "description": "Shiraki Dairy official store in Dighomi Massif (Robakidze Ave near Mayakovsky Park).", "description_ka": "„შირაქის“ საფირმო მაღაზია დიღმის მასივში (მაიაკოვსკის პარკთან, რობაქიძის გამზ.).", "products": ["Fresh Milk", "Matsoni", "Sulguni", "Imeruli Cheese", "Butter"], "products_ka": ["ცოცხალი რძე", "მაწონი", "სულგუნი", "იმერული ყველი", "კარაქი"], "google_rating": 5, "google_review_count": 2, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.771455, 41.764692]}, "properties": {"id": "cheese-room-dighomi", "name_en": "Cheese Room (Dighomi Massif)", "name_ka": "ყველის ოთახი • Cheese Room (დიღმის მასივი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Dighomi", "sub_district": "Dighomi", "district_group": "Dighomi", "address": "QQ7C+VHG, თბილისი, საქართველო", "address_ka": "QQ7C+VHG, თბილისი, საქართველო", "phone": "+995 593 599 654", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.764692,44.771455&query_place_id=ChIJoeTHAgBtREARZCCcYKseEfM", "website": "", "description": "Specialized neighborhood cheese shop in Dighomi Massif.", "description_ka": "სპეციალიზებული ყველის მაღაზია დიღმის მასივში.", "products": ["Imeruli Cheese", "Sulguni", "Smoked Cheese", "Nadughi"], "products_ka": ["იმერული ყველი", "სულგუნი", "შებოლილი ყველი", "ნადუღი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.758356, 41.788303]}, "properties": {"id": "tsalka-didi-dighomi", "name_en": "Tsalka Dairy (Didi Dighomi, Brtskinvale St)", "name_ka": "წალკა / Tsalka (დიდი დიღომი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Dighomi", "sub_district": "Dighomi", "district_group": "Dighomi", "address": "32 გიორგი ბრწყინვალეს ქუჩა, თბილისი, საქართველო", "address_ka": "32 გიორგი ბრწყინვალეს ქუჩა, თბილისი, საქართველო", "phone": "+995 595 905 447", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.788303,44.758356&query_place_id=ChIJyzKjcqRvREARZhxgGlKqT7U", "website": "", "description": "Top-rated Tsalka dairy & cheese store in Didi Dighomi (32 Giorgi Brtskinvale St).", "description_ka": "წალკის რძის პროდუქტების პოპულარული მაღაზია დიდ დიღომში (გიორგი ბრწყინვალეს 32).", "products": ["Tsalka Cheese", "Sulguni", "Fresh Milk", "Farm Butter", "Curd"], "products_ka": ["წალკის ყველი", "სულგუნი", "რძე", "კარაქი", "ხაჭო"], "google_rating": 4.8, "google_review_count": 24, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.754966, 41.789382]}, "properties": {"id": "fermart-didi-dighomi", "name_en": "Fermart Farm Store (Didi Dighomi)", "name_ka": "ფერმარტი • Fermart (პეტრე იბერის 4)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Dighomi", "sub_district": "Dighomi", "district_group": "Dighomi", "address": "4 პეტრე იბერის ქუჩა, თბილისი, საქართველო", "address_ka": "4 პეტრე იბერის ქუჩა, თბილისი, საქართველო", "phone": "+995 593 117 779", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.789382,44.754966&query_place_id=ChIJ_zmlziNvREARHyi7H-PFe34", "website": "", "description": "Fermart fresh dairy and farm products shop at 4 Petre Iberi St, Didi Dighomi.", "description_ka": "ფერმერული რძის პროდუქტების მაღაზია დიდ დიღომში, პეტრე იბერის 4-ში.", "products": ["Farm Milk", "Matsoni", "Sour Cream", "Cheese"], "products_ka": ["ფერმერული რძე", "მაწონი", "არაჟანი", "ყველი"], "google_rating": 4.8, "google_review_count": 4, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.765412, 41.785591]}, "properties": {"id": "ecoferma-didi-dighomi", "name_en": "Ecoferma Market (Didi Dighomi)", "name_ka": "მარკეტი ეკოფერმა • Ecoferma (დიდი დიღომი)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Dighomi", "sub_district": "Dighomi", "district_group": "Dighomi", "address": "9 4 ათასი მესხის ქუჩა, თბილისი, საქართველო", "address_ka": "9 4 ათასი მესხის ქუჩა, თბილისი, საქართველო", "phone": "+995 595 900 114", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.785591,44.765412&query_place_id=ChIJBZfkawBtREARRPBUj8tjPrI", "website": "", "description": "Ecoferma farm market at 9 Four Thousand Meskhi St, Didi Dighomi.", "description_ka": "მარკეტი „ეკოფერმა“ დიდ დიღომში (4000 მესხის ქ. 9) — სოფლის ნატურალური ნაწარმი.", "products": ["Eco Milk", "Matsoni", "Cottage Cheese", "Cheese"], "products_ka": ["ეკო რძე", "მაწონი", "ხაჭო", "ყველი"], "google_rating": 5, "google_review_count": 2, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.750672, 41.766377]}, "properties": {"id": "tsalkis-nobati-didi-dighomi", "name_en": "Tsalka Nobati (Didi Dighomi, Meskhi St)", "name_ka": "წალკის ნობათი (4000 მესხის ქ. 12)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Dighomi", "sub_district": "Dighomi", "district_group": "Dighomi", "address": "Four thousand, 12 Mikheil Meskhi St, თბილისი, საქართველო", "address_ka": "Four thousand, 12 Mikheil Meskhi St, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.766377,44.750672&query_place_id=ChIJEYvNKABtREARFGW64RvWYJY", "website": "", "description": "Tsalka Nobati farm dairy branch at 12 Four Thousand Meskhi St, Didi Dighomi.", "description_ka": "წალკის ნობათის ფერმერული მაღაზია დიდ დიღომში, 4000 მესხის 12-ში.", "products": ["Tsalka Matsoni", "Cheese", "Butter", "Sour Cream"], "products_ka": ["წალკის მაწონი", "ყველი", "კარაქი", "არაჟანი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.75949, 41.792744]}, "properties": {"id": "natural-cheese-petritsi", "name_en": "Natural Cheese Store (Didi Dighomi)", "name_ka": "ნატურალური ყველი (იოანე პეტრიწის ქ.)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Dighomi", "sub_district": "Dighomi", "district_group": "Dighomi", "address": "QQV5+3QX, იოანე პეტრიწის ქუჩა, თბილისი 0159, საქართველო", "address_ka": "QQV5+3QX, იოანე პეტრიწის ქუჩა, თბილისი 0159, საქართველო", "phone": "+995 593 392 602", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.792744,44.759490&query_place_id=ChIJo5MCHiFvREARWkTmSsyzIfs", "website": "", "description": "Natural cheese shop on Ioane Petritsi St in Didi Dighomi.", "description_ka": "ნატურალური ყველის მაღაზია იოანე პეტრიწის ქუჩაზე, დიდ დიღომში.", "products": ["Village Cheese", "Imeruli", "Sulguni", "Nadughi"], "products_ka": ["სოფლის ყველი", "იმერული", "სულგუნი", "ნადუღი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.776729, 41.744592]}, "properties": {"id": "tserti-tskaltubo-didube", "name_en": "Tserti Flagship Farm Store (Didube / Tskaltubo)", "name_ka": "წერტი — წყალტუბოს ქუჩა 10 (დიდუბე)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Didube", "sub_district": "Didube", "district_group": "Didube", "address": "10 წყალტუბოს ქუჩა, თბილისი, საქართველო", "address_ka": "10 წყალტუბოს ქუჩა, თბილისი, საქართველო", "phone": "+995 32 2121055", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.744592,44.776729&query_place_id=ChIJZ4XuIoFzREARKO2n239PKuE", "website": "", "description": "Tserti flagship farm dairy shop in Didube (10 Tskaltubo St) with 240+ Google reviews.", "description_ka": "„წერტის“ ფლაგმანური ფერმერული მაღაზია დიდუბეში (წყალტუბოს 10) — 240+ შეფასებით.", "products": ["Fresh Farm Milk", "Matsoni", "Cottage Cheese", "Sulguni", "Butter"], "products_ka": ["ცოცხალი რძე", "მაწონი", "ხაჭო", "სულგუნი", "კარაქი"], "google_rating": 4.6, "google_review_count": 244, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.79415, 41.721349]}, "properties": {"id": "dezerter-bazaar-dairy", "name_en": "Deserter Bazaar Dairy Hall (Didube)", "name_ka": "დეზერტირების ბაზარი (ყველისა და რძის სექცია)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Didube", "sub_district": "Didube", "district_group": "Didube", "address": "5 აბასთუმნის ქუჩა, თბილისი, საქართველო", "address_ka": "5 აბასთუმნის ქუჩა, თბილისი, საქართველო", "phone": "+995 579 128 797", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.721349,44.794150&query_place_id=ChIJTf2bWc1yREARimDiX5Hewkg", "website": "", "description": "Tbilisi's central agricultural market dairy & cheese hall at 5 Abastumani St.", "description_ka": "თბილისის მთავარი აგრარული ბაზრის რძისა და ყველის სექცია აბასთუმნის 5-ში.", "products": ["Imeruli Cheese", "Sulguni", "Guda Cheese", "Village Matsoni", "Ghee"], "products_ka": ["იმერული ყველი", "სულგუნი", "გუდის ყველი", "სოფლის მაწონი", "ერბო"], "google_rating": 4.1, "google_review_count": 11542, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.782284, 41.734373]}, "properties": {"id": "shiraki-tsereteli", "name_en": "Shiraki Dairy (Tsereteli / Didube)", "name_ka": "შირაქი წერეთელზე (დიდუბე)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Didube", "sub_district": "Didube", "district_group": "Didube", "address": "ს. კოროშინაძის ქუჩა, თბილისი, საქართველო", "address_ka": "ს. კოროშინაძის ქუჩა, თბილისი, საქართველო", "phone": "+995 599 044 323", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.734373,44.782284&query_place_id=ChIJh8bAJYlzREARvV7VF8Dwo1c", "website": "https://shiraqi.ge/en/", "description": "Shiraki farm dairy storefront off Tsereteli Ave in Didube.", "description_ka": "„შირაქის“ საფირმო რძის პროდუქტების მაღაზია წერეთლის გამზირთან (ს. კოროშინაძის ქ.).", "products": ["Fresh Milk", "Matsoni", "Cheese", "Sour Cream"], "products_ka": ["ცოცხალი რძე", "მაწონი", "ყველი", "არაჟანი"], "google_rating": 5, "google_review_count": 2, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.78816, 41.73019]}, "properties": {"id": "dmanuri-shop-didube", "name_en": "Dmanuri Farm Dairy (Didube, Sokhumi St)", "name_ka": "დმანური • Dmanuri Shop (სოხუმის ქ. 7)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Didube", "sub_district": "Didube", "district_group": "Didube", "address": "7 Sokhumi St, თბილისი 0154, საქართველო", "address_ka": "7 Sokhumi St, თბილისი 0154, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.730190,44.788160&query_place_id=ChIJl-H7RABzREAReGfC1LYscJY", "website": "", "description": "Dmanuri dairy farm store at 7 Sokhumi St in Didube.", "description_ka": "დმანისის ფერმერული რძის პროდუქტების მაღაზია დიდუბეში, სოხუმის 7-ში.", "products": ["Dmanisi Milk", "Matsoni", "Curd", "Sulguni"], "products_ka": ["დმანური რძე", "მაწონი", "ხაჭო", "სულგუნი"], "google_rating": 4, "google_review_count": 2, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.794375, 41.721049]}, "properties": {"id": "georgian-cheeses-dinamo", "name_en": "Georgian Cheeses Dinamo (Tamar Mefe Ave)", "name_ka": "ქართული ყველები დინამოსთან (თამარ მეფის 18)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Didube", "sub_district": "Didube", "district_group": "Didube", "address": "18 თამარ მეფის გამზირი, თბილისი, საქართველო", "address_ka": "18 თამარ მეფის გამზირი, თბილისი, საქართველო", "phone": "+995 579 035 463", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.721049,44.794375&query_place_id=ChIJMdV-GcVzREARClgE_tTZ2BA", "website": "", "description": "Georgian artisanal cheese shop at 18 Tamar Mefe Ave near Dinamo.", "description_ka": "ქართული ყველის სპეციალიზებული მაღაზია თამარ მეფის გამზ. 18-ში.", "products": ["Sulguni", "Imeruli", "Guda Cheese", "Tushetian Cheese"], "products_ka": ["სულგუნი", "იმერული", "გუდის ყველი", "თუშური ყველი"], "google_rating": 5, "google_review_count": 3, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.7975, 41.714307]}, "properties": {"id": "soplis-nobati-chugureti", "name_en": "Village Dairy Shop (Chugureti, Tsinamdzghvrishvili)", "name_ka": "სოფლის ნობათი (წინამძღვრიშვილის 107)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Chugureti", "sub_district": "Chugureti", "district_group": "Didube", "address": "107 მიხეილი წინამძღვრიშვილის ქუჩა, თბილისი, საქართველო", "address_ka": "107 მიხეილი წინამძღვრიშვილის ქუჩა, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.714307,44.797500&query_place_id=ChIJEW2xLgANREAR-2rnnCGNE38", "website": "", "description": "Neighborhood village dairy store at 107 Tsinamdzghvrishvili St, Chugureti.", "description_ka": "ადგილობრივი სოფლის ნობათისა და რძის პროდუქტების მაღაზია ჩუღურეთში.", "products": ["Village Matsoni", "Cottage Cheese", "Sour Cream", "Cheese"], "products_ka": ["სოფლის მაწონი", "ხაჭო", "არაჟანი", "ყველი"], "google_rating": 5, "google_review_count": 3, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.8383, 41.729068]}, "properties": {"id": "yvelis-sakhli-jorjadze", "name_en": "Cheese House (Chugureti / Jorjadze St)", "name_ka": "ყველის სახლი (ჯორჯაძის 38, კუკია)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Chugureti", "sub_district": "Chugureti", "district_group": "Didube", "address": "38 ზაქარია ჯორჯაძის ქუჩა, თბილისი, საქართველო", "address_ka": "38 ზაქარია ჯორჯაძის ქუჩა, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.729068,44.838300&query_place_id=ChIJ_Xz-6JYNREARjtyZA98NQ7Q", "website": "", "description": "Cheese House shop at 38 Zakaria Jorjadze St serving fresh Georgian cheeses.", "description_ka": "ყველის სახლი ზაქარია ჯორჯაძის 38-ში — ახალი და დაძველებული ქართული ყველები.", "products": ["Imeruli Cheese", "Sulguni", "Fresh White Cheese", "Nadughi"], "products_ka": ["იმერული ყველი", "სულგუნი", "ჭყინტი ყველი", "ნადუღი"], "google_rating": 5, "google_review_count": 4, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.818563, 41.792714]}, "properties": {"id": "gldani-bazaar-dairy", "name_en": "Gldani Bazaar Dairy Section", "name_ka": "გლდანის ბაზარი (რძისა და ყველის სექცია)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Gldani", "sub_district": "Gldani", "district_group": "Gldani", "address": "1 ანგია ბოჭორიშვილის ქუჩა, თბილისი, საქართველო", "address_ka": "1 ანგია ბოჭორიშვილის ქუჩა, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.792714,44.818563&query_place_id=ChIJjbAFxkhsREARn7aCMBtnvKk", "website": "", "description": "Gldani central bazaar dairy & cheese stalls at 1 Bochorishvili St near Akhmeteli Metro.", "description_ka": "გლდანის ცენტრალური ბაზრის რძისა და ყველის დახლები ახმეტელის მეტროსთან.", "products": ["Village Cheese", "Guda Cheese", "Matsoni", "Butter", "Nadughi"], "products_ka": ["სოფლის ყველი", "გუდის ყველი", "მაწონი", "კარაქი", "ნადუღი"], "google_rating": 4.1, "google_review_count": 1013, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.833181, 41.805424]}, "properties": {"id": "makas-soplis-nobati-gldani", "name_en": "Maka's Village Dairy (Gldani VII Micro)", "name_ka": "მაკას „სოფლის ნობათი“ (გლდანი VII მ/რ)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Gldani", "sub_district": "Gldani", "district_group": "Gldani", "address": "გლდანი 7 მ/რ კ 1 ხიზანიშვილის ქ, თბილისი, საქართველო", "address_ka": "გლდანი 7 მ/რ კ 1 ხიზანიშვილის ქ, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.805424,44.833181&query_place_id=ChIJx-klvcJtREAR7cvWSO2hAeg", "website": "", "description": "Popular neighborhood village dairy shop in Gldani 7th Microdistrict (Khizanishvili St).", "description_ka": "ფერმერული რძის ნაწარმის პოპულარული მაღაზია გლდანის მე-7 მკ/რ-ში (ხიზანიშვილის ქ.).", "products": ["Village Milk", "Matsoni", "Cottage Cheese", "Cheese", "Ghee"], "products_ka": ["სოფლის რძე", "მაწონი", "ხაჭო", "ყველი", "ერბო"], "google_rating": 5, "google_review_count": 10, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.81952, 41.793728]}, "properties": {"id": "natural-village-gldani-1", "name_en": "Natural Farm Products (Gldani I Micro)", "name_ka": "ნატურალური პროდუქტი სოფლიდან (გლდანი I მ/რ)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Gldani", "sub_district": "Gldani", "district_group": "Gldani", "address": "გლდანის 1მკ/რ, მე-9 კორპუსის მიმდებარედ, თბილისი 0167, საქართველო", "address_ka": "გლდანის 1მკ/რ, მე-9 კორპუსის მიმდებარედ, თბილისი 0167, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.793728,44.819520&query_place_id=ChIJq1ve3nJtREAR1Lcu6qbFQbM", "website": "", "description": "Natural village produce and dairy shop in Gldani 1st Microdistrict near Bldg 9.", "description_ka": "ნატურალური სოფლის პროდუქტებისა და რძის ნაწარმის მაღაზია გლდანის I მკ/რ მე-9 კორპუსთან.", "products": ["Natural Milk", "Matsoni", "Cheese", "Sour Cream"], "products_ka": ["ნატურალური რძე", "მაწონი", "ყველი", "არაჟანი"], "google_rating": 5, "google_review_count": 1, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.837642, 41.803773]}, "properties": {"id": "tsalka-natural-mukhiani-gldani", "name_en": "Tsalka Natural Dairy (Mukhiani / Gldani)", "name_ka": "წალკის ნატურალური პროდუქტები (მუხიანი / გლდანი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Gldani", "sub_district": "Mukhiani", "district_group": "Gldani", "address": "RR3Q+G32, თბილისი, საქართველო", "address_ka": "RR3Q+G32, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.803773,44.837642&query_place_id=ChIJLVlfdABtREARNPs1nCvWoRE", "website": "", "description": "Tsalka natural dairy and cheese store serving Mukhiani and Gldani.", "description_ka": "წალკის ნატურალური რძის პროდუქტებისა და ყველის მაღაზია გლდანი-მუხიანის კვეთაზე.", "products": ["Tsalka Cheese", "Farm Butter", "Village Milk", "Sour Cream"], "products_ka": ["წალკის ყველი", "კარაქი", "სოფლის რძე", "არაჟანი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.788527, 41.753463]}, "properties": {"id": "naturmilk-sanzona", "name_en": "NaturMilk Dairy Shop (Guramishvili Ave, Sanzona)", "name_ka": "NaturMilk • ნატურმილკი (გურამიშვილის 8, სანზონა)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Nadzaladevi", "sub_district": "Sanzona", "district_group": "Nadzaladevi", "address": "8 დავით გურამიშვილის გამზირი, თბილისი, საქართველო", "address_ka": "8 დავით გურამიშვილის გამზირი, თბილისი, საქართველო", "phone": "+995 599 225 068", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.753463,44.788527&query_place_id=ChIJNc1BdABzREARA78ez6J8H8A", "website": "http://www.naturmilk.shop/", "description": "Dedicated NaturMilk fresh dairy store at 8 Davit Guramishvili Ave, Sanzona.", "description_ka": "სპეციალიზებული რძის მაღაზია NaturMilk სანზონაში, გურამიშვილის გამზ. 8-ში.", "products": ["Fresh Milk", "Matsoni", "Cottage Cheese", "Sour Cream", "Kefir"], "products_ka": ["ცოცხალი რძე", "მაწონი", "ხაჭო", "არაჟანი", "კეფირი"], "google_rating": 5, "google_review_count": 7, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.797436, 41.73178]}, "properties": {"id": "jani-dairy-dadiani-34", "name_en": "Jani Natural Dairy (34 Dadiani St, Nadzaladevi)", "name_ka": "ჯანი — ნატურალური რძის პროდუქტები (დადიანი 34)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Nadzaladevi", "sub_district": "Nadzaladevi", "district_group": "Nadzaladevi", "address": "34 ცოტნე დადიანის ქუჩა, თბილისი, საქართველო", "address_ka": "34 ცოტნე დადიანის ქუჩა, თბილისი, საქართველო", "phone": "+995 32 2953588", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.731780,44.797436&query_place_id=ChIJeWT9npJzREARI0kqR_oGUL8", "website": "https://janimilk.ge/,%20https://www.facebook.com/profile.php?id=61553883942075&mibextid=ZbWKwL,", "description": "Jani Natural Dairy branded shop at 34 Tsotne Dadiani St, Nadzaladevi.", "description_ka": "„ჯანის“ ნატურალური რძის პროდუქტების საფირმო მაღაზია ცოტნე დადიანის 34-ში.", "products": ["Natural Milk", "Matsoni", "Cottage Cheese", "Sour Cream", "Cheese"], "products_ka": ["ნატურალური რძე", "მაწონი", "ხაჭო", "არაჟანი", "ყველი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.800261, 41.724877]}, "properties": {"id": "jani-dairy-dadiani-2", "name_en": "Jani Dairy Hub (2 Dadiani St, Nadzaladevi)", "name_ka": "ჯანი — რძის პროდუქტები (დადიანი 2)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Nadzaladevi", "sub_district": "Nadzaladevi", "district_group": "Nadzaladevi", "address": "PRF2+X42, ცოტნე დადიანის ქუჩა, თბილისი, საქართველო", "address_ka": "PRF2+X42, ცოტნე დადიანის ქუჩა, თბილისი, საქართველო", "phone": "+995 32 2953588", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.724877,44.800261&query_place_id=ChIJ6TUMEQBzREARM-WTPg8KD3o", "website": "", "description": "Jani Natural Dairy branch at 2 Tsotne Dadiani St, Nadzaladevi.", "description_ka": "„ჯანის“ ნატურალური რძის პროდუქტების ფილიალი ცოტნე დადიანის 2-ში.", "products": ["Fresh Milk", "Matsoni", "Curd", "Sulguni"], "products_ka": ["რძე", "მაწონი", "ხაჭო", "სულგუნი"], "google_rating": 3.7, "google_review_count": 3, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.853244, 41.684224]}, "properties": {"id": "navtlughi-bazaar-isani", "name_en": "Navtlughi Bazaar Dairy Hall (Isani)", "name_ka": "ნავთლუღის ბაზარი (რძისა და ყველის დარბაზი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Isani", "sub_district": "Isani", "district_group": "Isani", "address": "91 ქეთევან დედოფალის გამზირი, თბილისი, საქართველო", "address_ka": "91 ქეთევან დედოფალის გამზირი, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.684224,44.853244&query_place_id=ChIJe8ys67UNREARGJ2k2Vx9k34", "website": "", "description": "Navtlughi central market dairy & cheese stalls at 91 Ketevan Dedopali Ave, Isani.", "description_ka": "ნავთლუღის ცენტრალური ბაზრის რძისა და ყველის რიგები ქეთევან დედოფლის 91-ში.", "products": ["Kakhetian Cheese", "Guda Cheese", "Imeruli", "Matsoni", "Ghee"], "products_ka": ["კახური ყველი", "გუდის ყველი", "იმერული", "მაწონი", "ერბო"], "google_rating": 4.1, "google_review_count": 1664, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.853315, 41.68281]}, "properties": {"id": "cheese-shop-mevele-isani", "name_en": "Mevele Cheese Shop (7 Mevele St, Isani)", "name_ka": "ყველის დახლი • Сырная лавка (მეველეს ქ. 7, ისანი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Isani", "sub_district": "Isani", "district_group": "Isani", "address": "Meveles7, თბილისი, საქართველო", "address_ka": "Meveles7, თბილისი, საქართველო", "phone": "+995 571 090 605", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.682810,44.853315&query_place_id=ChIJtc2FR7ANREARzDpCO6mEsn0", "website": "", "description": "Neighborhood cheese and dairy shop at 7 Mevele St near Navtlughi, Isani.", "description_ka": "ყველისა და რძის პროდუქტების მაღაზია ნავთლუღში, მეველეს 7-ში.", "products": ["Sulguni", "Imeruli Cheese", "Butter", "Matsoni"], "products_ka": ["სულგუნი", "იმერული ყველი", "კარაქი", "მაწონი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.872513, 41.670849]}, "properties": {"id": "soplis-nobati-salosi", "name_en": "Beso's Village Dairy (Beri Gabriel Salosi Ave)", "name_ka": "სოფლის ნობათი ბესოსთან (გაბრიელ სალოსის 158)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Isani", "sub_district": "Isani", "district_group": "Isani", "address": "158 ბერი გაბრიელ სალოსის გამზირი, თბილისი 0113, საქართველო", "address_ka": "158 ბერი გაბრიელ სალოსის გამზირი, თბილისი 0113, საქართველო", "phone": "+995 511 211 621", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.670849,44.872513&query_place_id=ChIJeWRIfIAOREARLvM7t3oWdQY", "website": "", "description": "Village dairy and farm produce shop at 158 Beri Gabriel Salosi Ave, Isani.", "description_ka": "ფერმერული და სოფლის ნობათის მაღაზია ბერი გაბრიელ სალოსის 158-ში.", "products": ["Village Milk", "Matsoni", "Cottage Cheese", "Cheese"], "products_ka": ["სოფლის რძე", "მაწონი", "ხაჭო", "ყველი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.890499, 41.6687]}, "properties": {"id": "village-cheese-babutsidze-samgori", "name_en": "Village Cheese & Dairy (Samgori, Babutsidze St)", "name_ka": "სოფლის ყველი და რძის პროდუქცია (ბაბუციძის 1)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Isani", "sub_district": "Samgori", "district_group": "Isani", "address": "1 ილია ბაბუციძის ქუჩა, თბილისი 0134, საქართველო", "address_ka": "1 ილია ბაბუციძის ქუჩა, თბილისი 0134, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.668700,44.890499&query_place_id=ChIJQ0fCEgAPREARcBD-aL-cjn4", "website": "", "description": "Village cheese and dairy products store at 1 Ilia Babutsidze St, Samgori.", "description_ka": "სოფლის ყველისა და რძის პროდუქტების მაღაზია სამგორში, ილია ბაბუციძის 1-ში.", "products": ["Village Cheese", "Matsoni", "Sour Cream", "Milk"], "products_ka": ["სოფლის ყველი", "მაწონი", "არაჟანი", "რძე"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.918695, 41.648237]}, "properties": {"id": "rdzisame-marneuli-ponichala", "name_en": "Rdzisame Dairy (43 Marneuli St)", "name_ka": "რძისამე (მარნეულის ქ. 43)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Isani", "sub_district": "Samgori", "district_group": "Isani", "address": "43 მარნეულის ქუჩა, თბილისი 0165, საქართველო", "address_ka": "43 მარნეულის ქუჩა, თბილისი 0165, საქართველო", "phone": "+995 32 2404094", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.648237,44.918695&query_place_id=ChIJAQCsqwAPREARJ6KM-6bOFQA", "website": "http://rdzisame.ge/", "description": "Rdzisame dairy store at 43 Marneuli St.", "description_ka": "„რძისამეს“ რძის პროდუქტების ობიექტი მარნეულის ქუჩა 43-ში.", "products": ["Fresh Milk", "Matsoni", "Cottage Cheese", "Sour Cream"], "products_ka": ["რძე", "მაწონი", "ხაჭო", "არაჟანი"], "google_rating": 3, "google_review_count": 5, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.897766, 41.644706]}, "properties": {"id": "yvelis-kutkhe-ponichala", "name_en": "Cheese Corner (Zemo Ponichala)", "name_ka": "ყველის კუთხე (ზემო ფონიჭალა კ.15)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Isani", "sub_district": "Samgori", "district_group": "Isani", "address": "Zemo Fonichala building 15, Zemo Ponichala Tbilisi 41.644581, 44.897752, თბილისი, საქართველო", "address_ka": "Zemo Fonichala building 15, Zemo Ponichala Tbilisi 41.644581, 44.897752, თბილისი, საქართველო", "phone": "+995 598 108 436", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.644706,44.897766&query_place_id=ChIJxzFQCNUNREARsB4aoK8R-gA", "website": "", "description": "Neighborhood Cheese Corner shop at Building 15, Zemo Ponichala.", "description_ka": "ყველის სპეციალიზებული მაღაზია ზემო ფონიჭალაში, მე-15 კორპუსთან.", "products": ["Imeruli Cheese", "Sulguni", "Guda Cheese", "Matsoni"], "products_ka": ["იმერული ყველი", "სულგუნი", "გუდის ყველი", "მაწონი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.87291, 41.687902]}, "properties": {"id": "green-bazari-varketili", "name_en": "Green Bazari Farm Market (Varketili)", "name_ka": "მწვანე ბაზარი • Green Bazari (ვარკეთილი)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Varketili", "sub_district": "Varketili", "district_group": "Varketili", "address": "ქ, ვარკეთილი, N 10 შუამთას ქუჩა, თბილისი 0163, საქართველო", "address_ka": "ქ, ვარკეთილი, N 10 შუამთას ქუჩა, თბილისი 0163, საქართველო", "phone": "+995 500 701 777", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.687902,44.872910&query_place_id=ChIJOX9e5EZtREARGhGeUBu2uM0", "website": "https://www.facebook.com/profile.php?id=61587405895998", "description": "Green Bazari fresh farm produce & dairy market at 10 Shuamta St, Varketili.", "description_ka": "ფერმერული მარკეტი „მწვანე ბაზარი“ ვარკეთილში, შუამთას 10-ში.", "products": ["Farm Milk", "Matsoni", "Cheese", "Fresh Produce"], "products_ka": ["ფერმერული რძე", "მაწონი", "ყველი", "ბოსტნეული"], "google_rating": 4.7, "google_review_count": 9, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.882, 41.69319]}, "properties": {"id": "ermani-soplis-nobati-varketili", "name_en": "Ermani Village Dairy (Varketili)", "name_ka": "ერმანი — სოფლის ნობათი (ვარკეთილი)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Varketili", "sub_district": "Varketili", "district_group": "Varketili", "address": "MVVJ+8R2 Parking lot, თბილისი, საქართველო", "address_ka": "MVVJ+8R2 Parking lot, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.693190,44.882000&query_place_id=ChIJHRM9OQANREARPmxAUaKYHYA", "website": "", "description": "Ermani Soplis Nobati neighborhood dairy shop in Varketili.", "description_ka": "„ერმანი — სოფლის ნობათის“ რძის პროდუქტების მაღაზია ვარკეთილში.", "products": ["Village Matsoni", "Cottage Cheese", "Sour Cream", "Cheese"], "products_ka": ["სოფლის მაწონი", "ხაჭო", "არაჟანი", "ყველი"], "google_rating": 5, "google_review_count": 1, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.881912, 41.700785]}, "properties": {"id": "tsalka-varketili", "name_en": "Tsalka Dairy Store (Varketili)", "name_ka": "წალკა — რძის პროდუქტები (ვარკეთილი)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Varketili", "sub_district": "Varketili", "district_group": "Varketili", "address": "1a, თბილისი, საქართველო", "address_ka": "1a, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.700785,44.881912&query_place_id=ChIJtV3xKWANREARs745zXsg5sE", "website": "", "description": "Tsalka dairy & cheese storefront in Varketili.", "description_ka": "წალკის რძის პროდუქტებისა და ყველის მაღაზია ვარკეთილში (1ა).", "products": ["Tsalka Cheese", "Butter", "Sulguni", "Matsoni"], "products_ka": ["წალკის ყველი", "კარაქი", "სულგუნი", "მაწონი"], "google_rating": 4, "google_review_count": 5, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.898121, 41.663649]}, "properties": {"id": "kardenakhi-nobati-samgori", "name_en": "Kardenakhi Village Dairy (Varketili / Samgori)", "name_ka": "სოფლის ნობათი კარდენახიდან (ნაკადულის ქ.)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Varketili", "sub_district": "Varketili", "district_group": "Varketili", "address": "MV7X+F65, ნაკადულის II შესახვევი, თბილისი, საქართველო", "address_ka": "MV7X+F65, ნაკადულის II შესახვევი, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.663649,44.898121&query_place_id=ChIJ3-x7EAAPREARrO63g9KSguw", "website": "", "description": "Fresh Kakhetian dairy from Kardenakhi at Nakaduli II Lane.", "description_ka": "კარდენახიდან ჩამოტანილი სოფლის ნატურალური რძე და ყველი ნაკადულის II შესახვევში.", "products": ["Kakhetian Milk", "Matsoni", "Kakhetian Cheese", "Ghee"], "products_ka": ["კახური რძე", "მაწონი", "კახური ყველი", "ერბო"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.916197, 41.670844]}, "properties": {"id": "soplis-nobati-chichinadze", "name_en": "Village Dairy Store (Chichinadze St)", "name_ka": "სოფლის ნობათი (ჭიჭინაძის ქ. 8)", "category": "matsoni_cream", "color": "#059669", "emoji": "🥣", "cat_label_en": "Matsoni, Cream & Curd", "cat_label_ka": "მაწონი, არაჟანი & ხაჭო", "district": "Varketili", "sub_district": "Varketili", "district_group": "Varketili", "address": "n, 8 ბესარიონ ჭიჭინაძის V ჩიხი, თბილისი, საქართველო", "address_ka": "n, 8 ბესარიონ ჭიჭინაძის V ჩიხი, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.670844,44.916197&query_place_id=ChIJ5-AkHgAPREARE2cHoPpQ0dY", "website": "", "description": "Village dairy shop at 8 Besarion Chichinadze V Alley.", "description_ka": "სოფლის რძის პროდუქტების მაღაზია ბესარიონ ჭიჭინაძის V ჩიხი N8-ში.", "products": ["Village Matsoni", "Curd", "Cheese", "Sour Cream"], "products_ka": ["სოფლის მაწონი", "ხაჭო", "ყველი", "არაჟანი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.823312, 41.704676]}, "properties": {"id": "cheese-corner-elia-vazisubani", "name_en": "Cheese Corner (Mujirishvili St / Vazisubani-Elia)", "name_ka": "ყველის კუთხე • Cheese Corner (მუჯირიშვილის 12)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Varketili", "sub_district": "Vazisubani", "district_group": "Varketili", "address": "PR3F+V8, 12 Tamaz Mujirishvilis, თბილისი, საქართველო", "address_ka": "PR3F+V8, 12 Tamaz Mujirishvilis, თბილისი, საქართველო", "phone": "+995 599 032 330", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.704676,44.823312&query_place_id=ChIJBaHL8xoNREARsO2QI9cAQ4o", "website": "", "description": "Cheese Corner shop at 12 Tamaz Mujirishvili St.", "description_ka": "„ყველის კუთხე“ თამაზ მუჯირიშვილის 12-ში (ელია / ვაზისუბნის მიმდებარედ).", "products": ["Imeruli Cheese", "Sulguni", "Guda Cheese", "Matsoni"], "products_ka": ["იმერული ყველი", "სულგუნი", "გუდის ყველი", "მაწონი"], "google_rating": null, "google_review_count": null, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.815308, 41.693683]}, "properties": {"id": "avlabari-bazaar-dairy", "name_en": "Avlabari Bazaar Dairy Section", "name_ka": "ავლაბრის ბაზარი (რძისა და ყველის სექცია)", "category": "cheese_artisan", "color": "#d97706", "emoji": "🧀", "cat_label_en": "Artisanal Cheese", "cat_label_ka": "ხელნაკეთი ყველი", "district": "Avlabari", "sub_district": "Avlabari", "district_group": "Avlabari", "address": "MRV8+F4F, თბილისი, საქართველო", "address_ka": "MRV8+F4F, თბილისი, საქართველო", "phone": "", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.693683,44.815308&query_place_id=ChIJL13BwFENREARohfRnu2fjVQ", "website": "", "description": "Avlabari neighborhood market stalls featuring local village cheese and matsoni.", "description_ka": "ავლაბრის ბაზრის ტრადიციული რძისა და ყველის სავაჭრო რიგები.", "products": ["Village Cheese", "Matsoni", "Cottage Cheese", "Fresh Greens"], "products_ka": ["სოფლის ყველი", "მაწონი", "ხაჭო", "მწვანილი"], "google_rating": 4, "google_review_count": 7, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.817681, 41.68622]}, "properties": {"id": "nagdi-naturali-ortachala", "name_en": "Nagdi Naturali Fresh Dairy (Ortachala)", "name_ka": "ნაღდი ნატურალი • Nagdi Naturali (გრიშაშვილის 49)", "category": "fresh_milk", "color": "#0284c7", "emoji": "🥛", "cat_label_en": "Fresh & Bio Milk", "cat_label_ka": "ცოცხალი & ბიო რძე", "district": "Ortachala", "sub_district": "Ortachala", "district_group": "Avlabari", "address": "49 იოსებ გრიშაშვილის ქუჩა, თბილისი 0105, საქართველო", "address_ka": "49 იოსებ გრიშაშვილის ქუჩა, თბილისი 0105, საქართველო", "phone": "+995 593 132 525", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.686220,44.817681&query_place_id=ChIJVZhnt3B1REARoRmEkcEd8JU", "website": "", "description": "Nagdi Naturali fresh produce & dairy shop at 49 Ioseb Grishashvili St, Ortachala.", "description_ka": "„ნაღდი ნატურალი“ ორთაჭალაში (გრიშაშვილის 49) — ნატურალური რძის პროდუქტები და ფერმის ნაწარმი.", "products": ["Fresh Milk", "Matsoni", "Cheese", "Farm Eggs", "Raw Honey"], "products_ka": ["ცოცხალი რძე", "მაწონი", "ყველი", "სოფლის კვერცხი", "თაფლი"], "google_rating": 5, "google_review_count": 4, "source": "Google Places API Verified"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [44.836075, 41.684639]}, "properties": {"id": "patardzeuli-dairy-delivery", "name_en": "Dairy Products Delivery Hub (Patardzeuli St)", "name_ka": "რძის პროდუქტების მიტანა (პატარძეულის 31, ისანი/ავლაბარი)", "category": "delivery_coop", "color": "#7c3aed", "emoji": "🚚", "cat_label_en": "Dairy Delivery", "cat_label_ka": "რძის მიტანა", "district": "Avlabari", "sub_district": "Avlabari", "district_group": "Avlabari", "address": "31 Patardzeuli St, თბილისი 0144, საქართველო", "address_ka": "31 Patardzeuli St, თბილისი 0144, საქართველო", "phone": "+995 577 183 151", "google_maps_url": "https://www.google.com/maps/search/?api=1&query=41.684639,44.836075&query_place_id=ChIJpXluS94NREARy2IxMUw0CO0", "website": "", "description": "Registered dairy food delivery hub operating from 31 Patardzeuli St.", "description_ka": "რძის პროდუქტების მიტანის სერვისი პატარძეულის 31-დან თბილისის მასშტაბით.", "products": ["Dairy Delivery", "Village Milk", "Matsoni", "Cheese"], "products_ka": ["რძის მიტანა", "სოფლის რძე", "მაწონი", "ყველი"], "google_rating": 5, "google_review_count": 1, "source": "Google Places API Verified"}}]};
+let currentLang = 'ka';
+let currentCategory = 'all';
+let currentDistrict = 'all';
+let currentSearch = '';
+let currentRadius = 5; // default 5 km
+let userCoords = null; // { lat, lon, address }
+let userMarker = null;
+let userRadiusCircle = null;
+let isNearMeActive = false;
 
 const I18N = {
   en: {
-    title: "🥛 Saburtalo Real Dairy Directory",
-    title_sub: "| Real Verified Shops & Spots",
-    subtitle: "Verified Real Shops & Delivery • Saburtalo District, Tbilisi • Raw Milk, Bio Milk, Cottage Cheese, Matsoni, Sour Cream",
-    hubs: "Dairy Hubs",
-    subdistricts: "Zones",
-    categories: "Categories",
-    search_placeholder: "Search milk, cottage cheese, matsoni, sour cream, bio milk…",
-    all_subdistricts: "All Saburtalo",
+    header_title: "AgroRuka",
+    brand_badge: "Tbilisi • Dairy & Cheese",
+    header_sub: "Real farm milk, matsoni, curd & artisanal cheese across all Tbilisi districts",
+    nav_map: "🗺️ Map",
+    nav_about: "ℹ️ About",
+    footer_copy: "© 2026 • Real Farm Dairy & Cheese Map of Tbilisi",
+    footer_districts: "📍 10+ Tbilisi Districts",
+    footer_verified: "✅ Google Maps Verified",
+    footer_about: "About AgroRuka",
+    stat_label: "spots",
+    search_placeholder: "Search: milk, matsoni, cottage cheese, sour cream...",
+    all_districts: "All Tbilisi Districts",
     all_cats: "🗺 All",
     fresh_milk: "🥛 Milk & Bio Milk",
     matsoni_cream: "🥣 Matsoni & Cream",
@@ -1285,7 +596,6 @@ const I18N = {
     no_results: "No verified dairy producers match your search criteria.",
     call: "Call / WhatsApp",
     website: "Website / Page",
-    verified_badge: "Verified Real Existence",
     gmaps_btn: "📍 View on Google Maps",
     google_roadmap: "Google Roadmap",
     google_satellite: "Google Satellite",
@@ -1297,27 +607,27 @@ const I18N = {
     radius_2: "2 km",
     radius_5: "5 km",
     radius_10: "10 km",
-    radius_all: "All Saburtalo",
-    showing_within_radius: "Showing dairy points within {radius} km of your location",
-    fallback_closest: "No dairy points within {radius} km — showing {count} closest locations",
-    showing_all_sorted: "Showing all dairy points sorted by distance from your location",
-    reset_all: "Reset / Show All",
-    your_location: "📍 Your Current Location",
-    gps_loc: "Current GPS Location",
-    modal_title: "🥛 Saburtalo Real Dairy Directory",
-    modal_desc: "Discover real verified dairy shops and spots in Saburtalo: raw milk, bio milk, artisan cottage cheese, pot-fermented matsoni, fresh sour cream, and local delivery!",
-    modal_btn: "Explore Dairy",
-    geo_fallback_msg: "Geolocation unavailable. Using Pekini/Kostava center as demo."
+    radius_all: "All Tbilisi",
+    reset_filter: "Show All",
+    loc_found: "📍 Location detected",
+    your_location: "📍 Your Location",
+    modal_title: "AgroRuka — Tbilisi Real Dairy Map",
+    modal_desc: "Discover verified high-quality dairy shops, farm creameries, artisanal cheese cellars, and fresh milk delivery services across all Tbilisi districts (Saburtalo, Vake, Vera, Dighomi, Gldani, Isani, Varketili, etc.).",
+    modal_btn: "Explore the Map"
   },
   ka: {
-    title: "🥛 საბურთალოს ნამდვილი რძის ობიექტები",
-    title_sub: "| გადამოწმებული რეალური მაღაზიები",
-    subtitle: "გადამოწმებული რეალური მაღაზიები • საბურთალოს რაიონი • ცოცხალი რძე, ბიო რძე, ხაჭო, მაწონი, არაჟანი",
-    hubs: "რძის წერტილი",
-    subdistricts: "უბანი",
-    categories: "კატეგორია",
-    search_placeholder: "მოძებნეთ რძე, ხაჭო, მაწონი, არაჟანი, ბიო რძე, ყველი...",
-    all_subdistricts: "მთელი საბურთალო",
+    header_title: "AgroRuka",
+    brand_badge: "თბილისი • რძე & ყველი",
+    header_sub: "ნამდვილი ფერმერული რძე, მაწონი, ხაჭო და ხელნაკეთი ყველი თბილისის ყველა უბანში",
+    nav_map: "🗺️ რუკა",
+    nav_about: "ℹ️ შესახებ",
+    footer_copy: "© 2026 • თბილისის ნამდვილი ფერმერული რძისა და ყველის რუკა",
+    footer_districts: "📍 თბილისის 10+ უბანი",
+    footer_verified: "✅ Google Maps ვერიფიცირებული",
+    footer_about: "პროექტის შესახებ",
+    stat_label: "ობიექტი",
+    search_placeholder: "ძიება: რძე, მაწონი, ხაჭო, არაჟანი, ყველი...",
+    all_districts: "მთელი თბილისი",
     all_cats: "🗺 ყველა",
     fresh_milk: "🥛 ცოცხალი & ბიო რძე",
     matsoni_cream: "🥣 მაწონი, არაჟანი & ხაჭო",
@@ -1326,7 +636,6 @@ const I18N = {
     no_results: "მითითებული ფილტრებით რძის ობიექტი ვერ მოიძებნა.",
     call: "დარეკვა / WhatsApp",
     website: "ვებ-გვერდი / ბმული",
-    verified_badge: "ნამდვილი შემოწმებული ობიექტი",
     gmaps_btn: "📍 ნახე Google Maps-ზე",
     google_roadmap: "Google რუკა",
     google_satellite: "Google თანამგზავრი",
@@ -1338,65 +647,49 @@ const I18N = {
     radius_2: "2 კმ",
     radius_5: "5 კმ",
     radius_10: "10 კმ",
-    radius_all: "მთელი საბურთალო",
-    showing_within_radius: "ნაჩვენებია რძის ობიექტები თქვენგან {radius} კმ-ის რადიუსში",
-    fallback_closest: "{radius} კმ-ში ობიექტი ვერ მოიძებნა — ნაჩვენებია {count} უახლოესი",
-    showing_all_sorted: "ნაჩვენებია ყველა ობიექტი თქვენი მდებარეობიდან მანძილის მიხედვით",
-    reset_all: "ყველას ჩვენება",
-    your_location: "📍 თქვენი მდებარეობა",
-    gps_loc: "მიმდინარე GPS ლოკაცია",
-    modal_title: "საბურთალოს ნამდვილი რძის ობიექტები",
-    modal_desc: "იპოვეთ ნამდვილი, შემოწმებული ობიექტები საბურთალოზე, სადაც შეგიძლიათ შეიძინოთ ცოცხალი და ბიო რძე, სოფლის ხაჭო, ქოთნის მაწონი, ნაღების არაჟანი და ხელნაკეთი ყველი!",
-    modal_btn: "გასაგებია",
-    geo_fallback_msg: "გეოლოკაცია მიუწვდომელია. დემო მდებარეობად არჩეულია პეკინის ცენტრი."
+    radius_all: "მთელი თბილისი",
+    reset_filter: "ყველას ჩვენება",
+    loc_found: "📍 ლოკაცია ნაპოვნია",
+    your_location: "📍 თქვენი ლოკაცია",
+    modal_title: "AgroRuka — თბილისის ნატურალური რძის რუკა",
+    modal_desc: "აღმოაჩინეთ მაღალი ხარისხის, ნამდვილი და შემოწმებული რძის პროდუქტების მაღაზიები, ფერმერული დახლები და მიტანის წერტილები თბილისის ყველა უბანში (საბურთალო, ვაკე, ვერა, დიღომი, გლდანი, ისანი, ვარკეთილი და სხვა).",
+    modal_btn: "გასაგებია, რუკის გახსნა"
   }
 };
 
-let currentLang = 'ka';
-let userCoords = null;
-let isNearMeActive = false;
-let activeRadiusKm = 5;
-let userMarker = null;
-let userRadiusCircle = null;
-let activeDairyPill = 'all';
-
-function getDistanceKm(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-            Math.sin(dLon/2) * Math.sin(dLon/2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-  return R * c;
+function closeWelcomeModal() {
+  const modal = document.getElementById('welcome-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+  }
 }
 
-function calculateTravelTimes(distKm) {
-  const driveMinutes = Math.max(1, Math.round((distKm / 35) * 60));
-  const walkMinutes = Math.max(1, Math.round((distKm / 4.5) * 60));
-  return { driveMinutes, walkMinutes };
+function openWelcomeModal() {
+  const modal = document.getElementById('welcome-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+  }
 }
 
-function formatMinutes(mins, lang) {
-  const isKa = (lang === 'ka');
-  if (mins < 60) return isKa ? `${mins} წთ` : `${mins} min`;
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  return isKa ? `${h} სთ ${m} წთ` : `${h} h ${m} m`;
+function resetMapHome() {
+  currentCategory = 'all';
+  currentDistrict = 'all';
+  currentSearch = '';
+  document.getElementById('search-input').value = '';
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === 'all');
+  });
+  populateDistrictSelect(currentLang);
+  render();
+  setActivePin(null);
+  map.closePopup();
+  map.flyTo([41.7200, 44.7800], 12, { animate: true, duration: 0.7 });
 }
 
-function getWhatsAppUrl(phone) {
-  if (!phone) return '';
-  let digits = phone.replace(/\D/g, '');
-  if (!digits) return '';
-  if (digits.length === 9) digits = '995' + digits;
-  else if (digits.length === 8 && digits.startsWith('32')) digits = '995' + digits;
-  return `https://wa.me/${digits}`;
-}
-
+// ── Map Init (Centered on Tbilisi) ──────────────────────────────────
 const map = L.map('map', {
-  center: [41.7255, 44.7485],
-  zoom: 14,
+  center: [41.7200, 44.7800],
+  zoom: 12,
   zoomControl: true
 });
 
@@ -1404,48 +697,140 @@ function getGoogleTileUrl(layerType, lang) {
   return `https://mt{s}.google.com/vt/lyrs=${layerType}&hl=${lang}&x={x}&y={y}&z={z}`;
 }
 
-const googleRoad = L.tileLayer(getGoogleTileUrl('m', currentLang), {
-  attribution: 'Map data © Google', subdomains: '0123', maxZoom: 20
+let roadLayer = L.tileLayer(getGoogleTileUrl('m', currentLang), {
+  maxZoom: 20,
+  subdomains: ['0', '1', '2', '3'],
+  attribution: '&copy; Google Maps'
 }).addTo(map);
 
-const googleSat = L.tileLayer(getGoogleTileUrl('y', currentLang), {
-  attribution: 'Imagery © Google', subdomains: '0123', maxZoom: 20
+let satLayer = L.tileLayer(getGoogleTileUrl('y', currentLang), {
+  maxZoom: 20,
+  subdomains: ['0', '1', '2', '3'],
+  attribution: '&copy; Google Maps'
 });
 
-let layerControl = L.control.layers(
-  { [I18N[currentLang].google_roadmap]: googleRoad, [I18N[currentLang].google_satellite]: googleSat },
-  {},
-  { position: 'topright', collapsed: false }
-).addTo(map);
+const baseLayers = {
+  [I18N[currentLang].google_roadmap]: roadLayer,
+  [I18N[currentLang].google_satellite]: satLayer
+};
+let layerControl = L.control.layers(baseLayers, null, { position: 'topright' }).addTo(map);
 
-function updateLayerControlLabels(lang) {
-  map.removeControl(layerControl);
-  layerControl = L.control.layers(
-    { [I18N[lang].google_roadmap]: googleRoad, [I18N[lang].google_satellite]: googleSat },
-    {},
-    { position: 'topright', collapsed: false }
-  ).addTo(map);
+function updateLayerLabels() {
+  layerControl.remove();
+  roadLayer.setUrl(getGoogleTileUrl('m', currentLang));
+  satLayer.setUrl(getGoogleTileUrl('y', currentLang));
+  const newBase = {
+    [I18N[currentLang].google_roadmap]: roadLayer,
+    [I18N[currentLang].google_satellite]: satLayer
+  };
+  layerControl = L.control.layers(newBase, null, { position: 'topright' }).addTo(map);
 }
 
-function makeIcon(color, emoji) {
+const PIN_TWEMOJI_URLS = {
+  fresh_milk: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f95b.svg',
+  matsoni_cream: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f963.svg',
+  cheese_artisan: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f9c0.svg',
+  delivery_coop: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f69a.svg'
+};
+
+function makeIcon(p) {
+  const iconUrl = PIN_TWEMOJI_URLS[p.category] || PIN_TWEMOJI_URLS.fresh_milk;
+  const fallbackEmoji = p.emoji || '🥛';
   return L.divIcon({
-    className: '',
-    html: `<div style="
-      background:${color};width:34px;height:34px;border-radius:50% 50% 50% 0;
-      transform:rotate(-45deg);border:3px solid white;
-      box-shadow:0 3px 8px rgba(0,0,0,0.35);
-      display:flex;align-items:center;justify-content:center;">
-      <span style="transform:rotate(45deg);font-size:15px">${emoji}</span>
-    </div>`,
-    iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -36]
+    className: 'agro-pin-icon',
+    html: `
+      <div class="agro-pin-wrap" data-pin-id="${p.id}">
+        <div class="agro-pin-shadow"></div>
+        <div class="agro-pin-pulse"></div>
+        <div class="agro-pin">
+          <svg width="40" height="50" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="agro-pin-shape" d="M18 2C9.163 2 2 9.163 2 18C2 28.8 14.4 39.2 17.15 41.45C17.64 41.85 18.36 41.85 18.85 41.45C21.6 39.2 34 28.8 34 18C34 9.163 26.837 2 18 2Z"/>
+          </svg>
+          <div class="agro-pin-art">
+            <img src="${iconUrl}" alt="${fallbackEmoji}" loading="lazy" />
+          </div>
+        </div>
+      </div>`,
+    iconSize: [42, 52],
+    iconAnchor: [21, 50],
+    popupAnchor: [0, -46],
+    tooltipAnchor: [0, -44]
   });
 }
 
-function createUserMarker(lat, lon, addressText) {
+function buildTooltipHtml(p, lang) {
+  const isKa = (lang === 'ka');
+  const name = isKa ? p.name_ka : p.name_en;
+  const sub = p.sub_district || p.district || '';
+  const ratingStr = p.google_rating ? ` • ⭐ ${p.google_rating}` : '';
+  return `${name}<span class="agro-tt-sub">📍 ${sub}${ratingStr}</span>`;
+}
+
+function setActivePin(slug) {
+  document.querySelectorAll('.agro-pin-wrap.is-active').forEach(el => el.classList.remove('is-active'));
+  markers.forEach(mk => mk.setZIndexOffset(mk.featureProps && mk.featureProps.id === slug ? 1000 : 0));
+  if (!slug) return;
+  const target = document.querySelector(`.agro-pin-wrap[data-pin-id="${slug}"]`);
+  if (target) target.classList.add('is-active');
+}
+
+function getWhatsAppUrl(phone) {
+  if (!phone) return '#';
+  const cleanDigits = phone.replace(/[^0-9]/g, '');
+  let intlDigits = cleanDigits;
+  if (!intlDigits.startsWith('995') && intlDigits.length === 9) {
+    intlDigits = '995' + intlDigits;
+  }
+  return `https://wa.me/${intlDigits}`;
+}
+
+function getDistanceKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function calculateTravelTimes(distanceKm) {
+  const driveMinutes = Math.round((distanceKm / 30) * 60);
+  const walkMinutes = Math.round((distanceKm / 4.5) * 60);
+  return {
+    driveMinutes: Math.max(1, driveMinutes),
+    walkMinutes: Math.max(1, walkMinutes)
+  };
+}
+
+function formatMinutes(minutes, lang) {
+  if (lang === 'ka') {
+    if (minutes < 60) return `${minutes} წთ`;
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return m > 0 ? `${h} სთ ${m} წთ` : `${h} სთ`;
+  } else {
+    if (minutes < 60) return `${minutes} min`;
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return m > 0 ? `${h} hr ${m} min` : `${h} hr`;
+  }
+}
+
+function createUserPulseMarker(lat, lon, addressText) {
   const pulseIcon = L.divIcon({
-    className: 'user-location-marker-container',
-    html: `<div class="user-pulse-marker"><div class="user-pulse-ring"></div><div class="user-pulse-dot"></div></div>`,
-    iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -14]
+    className: 'user-location-pulse-wrapper',
+    html: `
+      <div class="user-pulse-center">
+        <div class="user-pulse-ring"></div>
+        <div class="user-pulse-dot"></div>
+      </div>
+    `,
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -18]
   });
 
   const marker = L.marker([lat, lon], { icon: pulseIcon, zIndexOffset: 2000 });
@@ -1468,14 +853,102 @@ function updateUserRadiusCircle(lat, lon, radius) {
   }
   if (radius === 'all') return;
   userRadiusCircle = L.circle([lat, lon], {
-    radius: Number(radius) * 1000,
+    radius: radius * 1000,
     color: '#0284c7',
-    weight: 2,
-    opacity: 0.75,
     fillColor: '#38bdf8',
     fillOpacity: 0.12,
-    dashArray: '6, 6'
+    weight: 1.5,
+    dashArray: '4, 4'
   }).addTo(map);
+}
+
+function triggerNearMe() {
+  const btn = document.getElementById('near-me-btn');
+  btn.textContent = I18N[currentLang].near_me_locating;
+  btn.disabled = true;
+
+  if (!navigator.geolocation) {
+    alert(currentLang === 'ka' ? 'გეოლოკაცია არ არის მხარდაჭერილი თქვენს ბრაუზერში.' : 'Geolocation is not supported by your browser.');
+    btn.textContent = I18N[currentLang].near_me;
+    btn.disabled = false;
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      userCoords = { lat, lon, address: '' };
+      isNearMeActive = true;
+
+      if (userMarker && map.hasLayer(userMarker)) {
+        map.removeLayer(userMarker);
+      }
+
+      userMarker = createUserPulseMarker(lat, lon, '');
+      userMarker.addTo(map);
+
+      updateUserRadiusCircle(lat, lon, currentRadius);
+
+      document.getElementById('near-me-status-bar').classList.add('visible');
+      btn.classList.add('active');
+      btn.textContent = I18N[currentLang].near_me;
+      btn.disabled = false;
+
+      map.flyTo([lat, lon], 13, { animate: true, duration: 1.0 });
+
+      render();
+      updateAllMarkersPopups();
+    },
+    err => {
+      console.warn("Geolocation error:", err);
+      // Fallback: Tbilisi Center (Rustaveli / Liberty Square)
+      const fallbackLat = 41.6965;
+      const fallbackLon = 44.7990;
+      userCoords = { lat: fallbackLat, lon: fallbackLon, address: (currentLang === 'ka' ? 'თბილისის ცენტრი (ნაგულისხმევი)' : 'Tbilisi Center (Default)') };
+      isNearMeActive = true;
+
+      if (userMarker && map.hasLayer(userMarker)) map.removeLayer(userMarker);
+      userMarker = createUserPulseMarker(fallbackLat, fallbackLon, userCoords.address);
+      userMarker.addTo(map);
+      updateUserRadiusCircle(fallbackLat, fallbackLon, currentRadius);
+
+      document.getElementById('near-me-status-bar').classList.add('visible');
+      btn.classList.add('active');
+      btn.textContent = I18N[currentLang].near_me;
+      btn.disabled = false;
+
+      map.flyTo([fallbackLat, fallbackLon], 13, { animate: true, duration: 1.0 });
+
+      render();
+      updateAllMarkersPopups();
+    },
+    { timeout: 7000, maximumAge: 60000 }
+  );
+}
+
+function resetNearMe() {
+  isNearMeActive = false;
+  userCoords = null;
+  if (userMarker && map.hasLayer(userMarker)) map.removeLayer(userMarker);
+  if (userRadiusCircle && map.hasLayer(userRadiusCircle)) map.removeLayer(userRadiusCircle);
+  userMarker = null;
+  userRadiusCircle = null;
+
+  document.getElementById('near-me-status-bar').classList.remove('visible');
+  document.getElementById('near-me-btn').classList.remove('active');
+
+  render();
+  updateAllMarkersPopups();
+  map.flyTo([41.7200, 44.7800], 12);
+}
+
+function changeRadius(val) {
+  currentRadius = (val === 'all' ? 'all' : parseFloat(val));
+  if (userCoords && isNearMeActive) {
+    updateUserRadiusCircle(userCoords.lat, userCoords.lon, currentRadius);
+  }
+  render();
 }
 
 function buildPopupHtml(p, lang, lat, lon) {
@@ -1483,10 +956,17 @@ function buildPopupHtml(p, lang, lat, lon) {
   const nameMain = isKa ? p.name_ka : p.name_en;
   const nameSec = isKa ? p.name_en : p.name_ka;
   const catLabel = isKa ? p.cat_label_ka : p.cat_label_en;
-  const subName = isKa ? p.sub_district_ka : p.sub_district_en;
-  const addr = isKa ? p.address_ka : p.address_en;
-  const desc = isKa ? p.desc_ka : p.desc_en;
-  const prods = (isKa ? p.products_ka : p.products_en || []).map(t => `<span class="tag tag-highlight">${t}</span>`).join('');
+  const subName = isKa ? (p.sub_district || p.district) : (p.sub_district || p.district);
+  const addr = isKa ? (p.address_ka || p.address) : p.address;
+  const desc = isKa ? (p.description_ka || p.description) : p.description;
+  const prodsList = isKa ? (p.products_ka || p.products) : p.products;
+  const prods = (prodsList || []).map(t => `<span class="tag">${t}</span>`).join('');
+
+  let ratingHtml = '';
+  if (p.google_rating) {
+    const countStr = p.google_review_count ? `(${p.google_review_count})` : '';
+    ratingHtml = `<div class="google-rating-badge">⭐ ${p.google_rating} ${countStr} <span class="google-verified-tag">Google Verified</span></div>`;
+  }
 
   let phoneHtml = '';
   if (p.phone) {
@@ -1520,34 +1000,143 @@ function buildPopupHtml(p, lang, lat, lon) {
       <div class="popup-cat" style="background:${p.color}">${p.emoji} ${catLabel}</div>
       <h3>${nameMain}</h3>
       <div class="popup-sec">${nameSec}</div>
+      ${ratingHtml}
       <p class="popup-addr">📍 <strong>${subName}</strong>: ${addr}</p>
       ${phoneHtml}
       ${distHtml}
       <div class="popup-tags">${prods}</div>
       <p class="popup-desc">${desc}</p>
       ${gmapsHtml}
-      <p class="popup-notes"><em>✅ ${I18N[lang].verified_badge} [${p.source}]</em></p>
     </div>
   `;
 }
 
+function mapDistrictGroup(districtName) {
+  if (!districtName || districtName === 'All Tbilisi') return 'all';
+  const d = districtName.toLowerCase();
+  if (d.includes('saburtalo')) return 'Saburtalo';
+  if (d.includes('vake')) return 'Vake';
+  if (d.includes('vera') || d.includes('mtatsminda')) return 'Vera';
+  if (d.includes('dighomi')) return 'Dighomi';
+  if (d.includes('didube') || d.includes('chugureti')) return 'Didube';
+  if (d.includes('gldani') || d.includes('mukhiani')) return 'Gldani';
+  if (d.includes('nadzaladevi') || d.includes('sanzona')) return 'Nadzaladevi';
+  if (d.includes('isani') || d.includes('samgori')) return 'Isani';
+  if (d.includes('varketili') || d.includes('vazisubani')) return 'Varketili';
+  if (d.includes('avlabari') || d.includes('ortachala')) return 'Avlabari';
+  return 'all';
+}
+
 const getPopupMaxWidth = () => (window.innerWidth <= 768 ? 260 : 300);
 let markers = [];
-GEOJSON.features.forEach(f => {
-  const p = f.properties;
-  const [lon, lat] = f.geometry.coordinates;
-  const marker = L.marker([lat, lon], { icon: makeIcon(p.color, p.emoji) })
-    .bindPopup(buildPopupHtml(p, currentLang, lat, lon), { maxWidth: getPopupMaxWidth() });
-  marker.featureProps = p;
-  marker.coords = [lat, lon];
-  marker.addTo(map);
-  markers.push(marker);
-});
+
+function initMarkersFromGeojson() {
+  markers.forEach(m => map.removeLayer(m));
+  markers = [];
+  GEOJSON.features.forEach(f => {
+    const p = f.properties;
+    const [lon, lat] = f.geometry.coordinates;
+    const marker = L.marker([lat, lon], { icon: makeIcon(p), riseOnHover: true })
+      .bindPopup(buildPopupHtml(p, currentLang, lat, lon), { maxWidth: getPopupMaxWidth() })
+      .bindTooltip(buildTooltipHtml(p, currentLang), { direction: 'top', className: 'agro-tooltip', opacity: 1 });
+    marker.featureProps = p;
+    marker.coords = [lat, lon];
+    marker.on('popupopen', () => {
+      setActivePin(p.id);
+      document.querySelectorAll('.farm-card').forEach(c => {
+        const match = (c.dataset.slug === p.id);
+        c.classList.toggle('selected', match);
+        if (match) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    marker.on('popupclose', () => {
+      setActivePin(null);
+    });
+    marker.addTo(map);
+    markers.push(marker);
+  });
+}
+
+initMarkersFromGeojson();
+
+// ── Live Supabase Real-time Sync ──────────────────────────────────────────
+async function syncFromSupabase() {
+  try {
+    const cachedBySlug = {};
+    GEOJSON.features.forEach(f => {
+      if (f.properties && f.properties.id) cachedBySlug[f.properties.id] = f.properties;
+    });
+
+    const resp = await fetch(SUPABASE_REST_URL, {
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+      }
+    });
+    if (!resp.ok) return;
+    const rawSpots = await resp.json();
+    const dbSpots = (rawSpots || []).filter(s => (s.flags_count || 0) < 2);
+    if (dbSpots.length > 0) {
+      const CAT_COLORS = {
+        fresh_milk: { color: '#0284c7', emoji: '🥛', label_en: 'Fresh & Bio Milk', label_ka: 'ცოცხალი & ბიო რძე' },
+        matsoni_cream: { color: '#059669', emoji: '🥣', label_en: 'Matsoni, Cream & Curd', label_ka: 'მაწონი, არაჟანი & ხაჭო' },
+        cheese_artisan: { color: '#d97706', emoji: '🧀', label_en: 'Artisanal Cheese', label_ka: 'ხელნაკეთი ყველი' },
+        delivery_coop: { color: '#7c3aed', emoji: '🚚', label_en: 'Dairy Delivery', label_ka: 'რძის მიტანა' }
+      };
+
+      GEOJSON = {
+        type: 'FeatureCollection',
+        features: dbSpots.map(s => {
+          const meta = CAT_COLORS[s.category] || CAT_COLORS.fresh_milk;
+          const cached = cachedBySlug[s.slug] || {};
+          return {
+            type: 'Feature',
+            geometry: {
+              type: 'Point',
+              coordinates: [parseFloat(s.lon), parseFloat(s.lat)]
+            },
+            properties: {
+              id: s.slug,
+              name_en: s.name_en,
+              name_ka: s.name_ka,
+              category: s.category,
+              color: meta.color,
+              emoji: meta.emoji,
+              cat_label_en: meta.label_en,
+              cat_label_ka: meta.label_ka,
+              district: s.district,
+              sub_district: s.sub_district || s.district,
+              district_group: mapDistrictGroup(s.sub_district || s.district),
+              address: s.address_en || s.address_ka,
+              address_ka: s.address_ka,
+              phone: s.phone,
+              google_maps_url: s.google_maps_url || `https://www.google.com/maps/search/?api=1&query=${parseFloat(s.lat).toFixed(5)},${parseFloat(s.lon).toFixed(5)}`,
+              website: s.website_or_social,
+              description: s.description_en || s.description_ka,
+              description_ka: s.description_ka,
+              products: s.products_en || [],
+              products_ka: s.products_ka || [],
+              google_rating: (s.google_rating !== undefined && s.google_rating !== null) ? s.google_rating : cached.google_rating,
+              google_review_count: (s.google_review_count !== undefined && s.google_review_count !== null) ? s.google_review_count : cached.google_review_count,
+              source: s.verification_source || 'Supabase Database'
+            }
+          };
+        })
+      };
+      initMarkersFromGeojson();
+      render();
+      console.log(`✅ Live Database Synced: ${dbSpots.length} spots loaded from Supabase.`);
+    }
+  } catch (e) {
+    console.warn("Could not sync live from Supabase, using bundled cache:", e);
+  }
+}
 
 function updateAllMarkersPopups() {
   markers.forEach(m => {
     const wasOpen = m.isPopupOpen();
     m.bindPopup(buildPopupHtml(m.featureProps, currentLang, m.coords[0], m.coords[1]), { maxWidth: getPopupMaxWidth() });
+    m.setTooltipContent(buildTooltipHtml(m.featureProps, currentLang));
     if (wasOpen) m.openPopup();
   });
 }
@@ -1571,9 +1160,10 @@ function buildSidebar(features, lang) {
     const nameMain = isKa ? p.name_ka : p.name_en;
     const nameSec = isKa ? p.name_en : p.name_ka;
     const catLabel = isKa ? p.cat_label_ka : p.cat_label_en;
-    const subName = isKa ? p.sub_district_ka : p.sub_district_en;
-    const addr = isKa ? p.address_ka : p.address_en;
-    const tags = (isKa ? p.products_ka : p.products_en || []).map(t => `<span class="tag tag-highlight">${t}</span>`).join('');
+    const subName = isKa ? (p.sub_district || p.district) : (p.sub_district || p.district);
+    const addr = isKa ? (p.address_ka || p.address) : p.address;
+    const prodsList = isKa ? (p.products_ka || p.products) : p.products;
+    const tags = (prodsList || []).slice(0, 4).map(t => `<span class="tag">${t}</span>`).join('');
 
     let distCardHtml = '';
     if (userCoords) {
@@ -1583,7 +1173,7 @@ function buildSidebar(features, lang) {
       const walkStr = formatMinutes(times.walkMinutes, lang);
       const dUnit = (lang === 'ka' ? 'კმ' : 'km');
       distCardHtml = `
-        <div class="fc-distance-bar" onclick="event.stopPropagation();">
+        <div class="fc-distance-bar">
           <span class="dist-badge dist-km">📏 ${d.toFixed(1)} ${dUnit}</span>
           <span class="dist-badge dist-drive">🚗 ${driveStr}</span>
           <span class="dist-badge dist-walk">🚶 ${walkStr}</span>
@@ -1602,333 +1192,186 @@ function buildSidebar(features, lang) {
       gmapsCardHtml = `<div class="fc-gmaps"><a href="${p.google_maps_url}" target="_blank" rel="noopener" class="gmaps-link" onclick="event.stopPropagation();">${I18N[lang].gmaps_btn}</a></div>`;
     }
 
+    let ratingCardHtml = '';
+    if (p.google_rating) {
+      const countStr = p.google_review_count ? `(${p.google_review_count})` : '';
+      ratingCardHtml = `<div class="google-rating-badge">⭐ ${p.google_rating} ${countStr} <span class="google-verified-tag">Google Verified</span></div>`;
+    }
+
     const card = document.createElement('div');
     card.className = 'farm-card';
+    card.dataset.slug = p.id;
     card.innerHTML = `
       <span class="fc-cat" style="background:${p.color}">${p.emoji} ${catLabel}</span>
       <div class="fc-name">${nameMain}</div>
       <div class="fc-name-sec">${nameSec}</div>
+      ${ratingCardHtml}
       <div class="fc-loc">📍 <strong>${subName}</strong> • ${addr.split(',')[0]}</div>
       <div class="fc-tags">${tags}</div>
-      <div class="fc-source">✓ Source: ${p.source}</div>
-      ${waCardHtml}
       ${distCardHtml}
+      ${waCardHtml}
       ${gmapsCardHtml}
     `;
+
     card.addEventListener('click', () => {
-      if (window.innerWidth <= 768) setMobileView('map');
-      map.flyTo([lat, lon], 16, { duration: 1.0 });
-      markers.forEach(m => {
-        if (m.featureProps.id === p.id) setTimeout(() => m.openPopup(), 500);
-      });
+      document.querySelectorAll('.farm-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      map.flyTo([lat, lon], 16, { animate: true, duration: 0.8 });
+      const m = markers.find(mk => mk.featureProps && mk.featureProps.id === p.id);
+      if (m) m.openPopup();
+      if (window.innerWidth <= 768) {
+        toggleMobileView();
+      }
     });
+
     list.appendChild(card);
   });
 }
 
-function closeWelcomeModal(e) {
-  if (e && e.target && e.target.id !== 'welcome-modal' && e.target.id !== 'modal-btn') return;
-  const modal = document.getElementById('welcome-modal');
-  if (modal) {
-    modal.classList.add('hidden');
-    setTimeout(() => { modal.style.display = 'none'; }, 250);
-  }
-}
-
-const subDistrictsList = Object.keys(SUB_DISTRICT_NAMES);
-
-function populateSubDistrictSelect(lang) {
-  const sel = document.getElementById('subdistrict-select');
-  const prevVal = sel.value;
-  sel.innerHTML = `<option value="">${I18N[lang].all_subdistricts} (${subDistrictsList.length})</option>`;
-  subDistrictsList.forEach(k => {
-    const name = SUB_DISTRICT_NAMES[k][lang];
+function populateDistrictSelect(lang) {
+  const isKa = (lang === 'ka');
+  const sel = document.getElementById('district-select');
+  sel.innerHTML = '';
+  DISTRICT_GROUPS.forEach(dg => {
     const opt = document.createElement('option');
-    opt.value = k;
-    opt.textContent = name;
-    if (k === prevVal) opt.selected = true;
+    opt.value = dg.id;
+    opt.textContent = isKa ? dg.label_ka : dg.label_en;
+    if (dg.id === currentDistrict) opt.selected = true;
     sel.appendChild(opt);
   });
 }
 
-let currentMobileView = 'map';
-function updateMobileToggleBtn() {
-  const btnText = document.getElementById('mobile-toggle-text');
-  if (!btnText) return;
-  const count = document.getElementById('stat-total').textContent || '17';
-  btnText.textContent = (currentMobileView === 'list')
-    ? I18N[currentLang].toggle_map
-    : `${I18N[currentLang].toggle_list} (${count})`;
-}
+function render() {
+  const query = currentSearch.toLowerCase().trim();
 
-function setMobileView(view) {
-  if (window.innerWidth > 768) return;
-  currentMobileView = view;
-  const sidebar = document.getElementById('sidebar');
-  const mapElem = document.getElementById('map');
-  if (view === 'list') {
-    sidebar.classList.add('mobile-active');
-    mapElem.classList.add('mobile-hidden');
-  } else {
-    sidebar.classList.remove('mobile-active');
-    mapElem.classList.remove('mobile-hidden');
-    setTimeout(() => map.invalidateSize(), 150);
-  }
-  updateMobileToggleBtn();
-}
-
-function toggleMobileView() {
-  setMobileView(currentMobileView === 'map' ? 'list' : 'map');
-}
-
-function triggerNearMe() {
-  const btn = document.getElementById('near-me-btn');
-  const lbl = document.getElementById('near-me-label');
-  btn.classList.add('locating');
-  lbl.textContent = I18N[currentLang].near_me_locating;
-
-  function onLocationFound(lat, lon) {
-    btn.classList.remove('locating');
-    btn.classList.add('active');
-    lbl.textContent = I18N[currentLang].near_me;
-    userCoords = { lat, lon, address: '' };
-    isNearMeActive = true;
-
-    if (userMarker && map.hasLayer(userMarker)) map.removeLayer(userMarker);
-    userMarker = createUserMarker(lat, lon, '').addTo(map);
-    userMarker.openPopup();
-
-    updateUserRadiusCircle(lat, lon, activeRadiusKm);
-    updateAllMarkersPopups();
-    applyFilters();
-  }
-
-  function onLocationError(err) {
-    btn.classList.remove('locating');
-    console.warn('Geolocation fallback to Saburtalo center:', err);
-    alert(I18N[currentLang].geo_fallback_msg);
-    onLocationFound(41.7225, 44.7310);
-  }
-
-  if ('geolocation' in navigator) {
-    navigator.geolocation.getCurrentPosition(
-      pos => onLocationFound(pos.coords.latitude, pos.coords.longitude),
-      err => onLocationError(err),
-      { timeout: 8000, enableHighAccuracy: true }
-    );
-  } else {
-    onLocationError(new Error('Geolocation not supported'));
-  }
-}
-
-function changeRadius(val) {
-  activeRadiusKm = (val === 'all') ? 'all' : Number(val);
-  if (userCoords) updateUserRadiusCircle(userCoords.lat, userCoords.lon, activeRadiusKm);
-  applyFilters();
-}
-
-function resetNearMe() {
-  isNearMeActive = false;
-  activeRadiusKm = 5;
-  userCoords = null;
-  const btn = document.getElementById('near-me-btn');
-  if (btn) btn.classList.remove('active');
-  if (userRadiusCircle && map.hasLayer(userRadiusCircle)) {
-    map.removeLayer(userRadiusCircle);
-    userRadiusCircle = null;
-  }
-  if (userMarker && map.hasLayer(userMarker)) {
-    map.removeLayer(userMarker);
-    userMarker = null;
-  }
-  document.getElementById('near-me-status-bar').style.display = 'none';
-  document.getElementById('radius-select').value = '5';
-  updateAllMarkersPopups();
-  applyFilters();
-  map.setView([41.7255, 44.7485], 14);
-}
-
-let activeCat = 'all';
-let activeSubDistrict = '';
-let searchText = '';
-
-function matchDairyPill(p, pillKey) {
-  if (pillKey === 'all') return true;
-  const filterDef = DAIRY_QUICK_FILTERS.find(f => f.id === pillKey);
-  if (!filterDef || !filterDef.terms) return true;
-  const targetStr = ((p.products_en || []).concat(p.products_ka || []).concat([p.desc_en, p.desc_ka, p.name_en, p.name_ka])).join(' ').toLowerCase();
-  return filterDef.terms.some(term => targetStr.includes(term.toLowerCase()));
-}
-
-function applyFilters() {
-  const q = searchText.toLowerCase().trim();
-  let candidateFeatures = GEOJSON.features.slice();
-
-  if (isNearMeActive && userCoords) {
-    document.getElementById('near-me-status-bar').style.display = 'flex';
-    const withDist = candidateFeatures.map(f => {
-      const [lon, lat] = f.geometry.coordinates;
-      return { f, dist: getDistanceKm(userCoords.lat, userCoords.lon, lat, lon) };
-    });
-    withDist.sort((a, b) => a.dist - b.dist);
-
-    if (activeRadiusKm === 'all') {
-      candidateFeatures = withDist.map(item => item.f);
-      document.getElementById('near-me-status-text').textContent = I18N[currentLang].showing_all_sorted;
-    } else {
-      const inRadius = withDist.filter(item => item.dist <= activeRadiusKm);
-      if (inRadius.length < 2) {
-        candidateFeatures = withDist.slice(0, 5).map(item => item.f);
-        document.getElementById('near-me-status-text').textContent =
-          I18N[currentLang].fallback_closest.replace('{radius}', activeRadiusKm).replace('{count}', candidateFeatures.length);
-      } else {
-        candidateFeatures = inRadius.map(item => item.f);
-        document.getElementById('near-me-status-text').textContent =
-          I18N[currentLang].showing_within_radius.replace('{radius}', activeRadiusKm);
-      }
-    }
-  } else {
-    document.getElementById('near-me-status-bar').style.display = 'none';
-  }
-
-  const filtered = candidateFeatures.filter(f => {
+  let filtered = GEOJSON.features.filter(f => {
     const p = f.properties;
-    const matchCat = activeCat === 'all' || p.category === activeCat;
-    const matchSub = !activeSubDistrict || p.sub_district === activeSubDistrict;
-    const matchPill = matchDairyPill(p, activeDairyPill);
+    const [lon, lat] = f.geometry.coordinates;
 
-    const prodsAll = (p.products_en || []).concat(p.products_ka || []).join(' ').toLowerCase();
-    const matchSearch = !q ||
-      p.name_en.toLowerCase().includes(q) ||
-      p.name_ka.toLowerCase().includes(q) ||
-      p.sub_district_en.toLowerCase().includes(q) ||
-      p.sub_district_ka.toLowerCase().includes(q) ||
-      p.address_en.toLowerCase().includes(q) ||
-      p.address_ka.toLowerCase().includes(q) ||
-      p.desc_en.toLowerCase().includes(q) ||
-      p.desc_ka.toLowerCase().includes(q) ||
-      prodsAll.includes(q);
+    // Category filter
+    if (currentCategory !== 'all' && p.category !== currentCategory) return false;
 
-    return matchCat && matchSub && matchPill && matchSearch;
+    // District filter
+    if (currentDistrict !== 'all') {
+      const dGroup = p.district_group || 'all';
+      if (dGroup !== currentDistrict) return false;
+    }
+
+    // Text search filter
+    if (query) {
+      const haystack = [
+        p.name_en, p.name_ka,
+        p.sub_district, p.district,
+        p.address, p.address_ka,
+        p.description, p.description_ka,
+        (p.products || []).join(' '),
+        (p.products_ka || []).join(' ')
+      ].join(' ').toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
+
+    // Radius filter (if Near Me active)
+    if (isNearMeActive && userCoords && currentRadius !== 'all') {
+      const d = getDistanceKm(userCoords.lat, userCoords.lon, lat, lon);
+      if (d > currentRadius) return false;
+    }
+
+    return true;
   });
 
-  buildSidebar(filtered, currentLang);
-  updateMobileToggleBtn();
+  // Sort by distance if Near Me active
+  if (isNearMeActive && userCoords) {
+    filtered.sort((a, b) => {
+      const dA = getDistanceKm(userCoords.lat, userCoords.lon, a.geometry.coordinates[1], a.geometry.coordinates[0]);
+      const dB = getDistanceKm(userCoords.lat, userCoords.lon, b.geometry.coordinates[1], b.geometry.coordinates[0]);
+      return dA - dB;
+    });
+  }
 
-  const visibleIds = new Set(filtered.map(f => f.properties.id));
+  // Update map markers visibility
+  const visibleCoords = new Set(filtered.map(f => `${f.geometry.coordinates[1]},${f.geometry.coordinates[0]}`));
   markers.forEach(m => {
-    if (visibleIds.has(m.featureProps.id)) {
+    const key = `${m.coords[0]},${m.coords[1]}`;
+    if (visibleCoords.has(key)) {
       if (!map.hasLayer(m)) m.addTo(map);
     } else {
       if (map.hasLayer(m)) map.removeLayer(m);
     }
   });
 
-  if (isNearMeActive && userCoords) {
-    const boundsGroup = [];
-    if (userMarker) boundsGroup.push(userMarker);
-    if (userRadiusCircle && map.hasLayer(userRadiusCircle)) boundsGroup.push(userRadiusCircle);
-    markers.filter(m => visibleIds.has(m.featureProps.id)).forEach(m => boundsGroup.push(m));
-    if (boundsGroup.length > 0) map.fitBounds(L.featureGroup(boundsGroup).getBounds().pad(0.1));
-  } else if (filtered.length > 0) {
-    map.fitBounds(L.featureGroup(markers.filter(m => visibleIds.has(m.featureProps.id))).getBounds().pad(0.1));
-  }
+  buildSidebar(filtered, currentLang);
 }
 
-function switchLanguage(lang) {
-  currentLang = lang;
-  const isKa = (lang === 'ka');
-  document.getElementById('lang-btn-ka').classList.toggle('active', isKa);
-  document.getElementById('lang-btn-en').classList.toggle('active', !isKa);
+function onSearchInput() {
+  currentSearch = document.getElementById('search-input').value;
+  render();
+}
 
-  document.getElementById('header-title').innerHTML = `${I18N[lang].title} <span>${I18N[lang].title_sub}</span>`;
-  document.getElementById('header-sub').textContent = I18N[lang].subtitle;
-  document.getElementById('stat-lbl-farms').textContent = I18N[lang].hubs;
-  document.getElementById('stat-lbl-subdistricts').textContent = I18N[lang].subdistricts;
-  document.getElementById('stat-lbl-categories').textContent = I18N[lang].categories;
+function onDistrictChange() {
+  currentDistrict = document.getElementById('district-select').value;
+  render();
+}
 
-  document.getElementById('search').placeholder = I18N[lang].search_placeholder;
-  document.getElementById('no-results').textContent = I18N[lang].no_results;
+function setCategory(cat) {
+  currentCategory = cat;
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+  render();
+}
 
-  // Update Dairy Quick Pills
-  document.querySelectorAll('.dairy-pill').forEach(btn => {
-    const prodKey = btn.dataset.prod;
-    const filterDef = DAIRY_QUICK_FILTERS.find(f => f.id === prodKey);
-    if (filterDef) {
-      const textSpan = btn.querySelector('.pill-text');
-      if (textSpan) textSpan.textContent = isKa ? filterDef.label_ka : filterDef.label_en;
-    }
+function toggleLang() {
+  currentLang = (currentLang === 'ka' ? 'en' : 'ka');
+  const t = I18N[currentLang];
+
+  document.getElementById('lang-btn').textContent = (currentLang === 'ka' ? 'English' : 'ქართული');
+  document.getElementById('brand-badge').textContent = t.brand_badge;
+  document.getElementById('header-sub').textContent = t.header_sub;
+  document.getElementById('nav-map-btn').textContent = t.nav_map;
+  document.getElementById('nav-about-btn').textContent = t.nav_about;
+  document.getElementById('footer-copy').textContent = t.footer_copy;
+  document.getElementById('footer-districts').textContent = t.footer_districts;
+  document.getElementById('footer-verified').textContent = t.footer_verified;
+  document.getElementById('footer-about-btn').textContent = t.footer_about;
+  document.getElementById('modal-title').textContent = t.modal_title;
+  document.getElementById('modal-desc').textContent = t.modal_desc;
+  document.getElementById('modal-btn').textContent = t.modal_btn;
+  document.getElementById('stat-label').textContent = t.stat_label;
+  document.getElementById('search-input').placeholder = t.search_placeholder;
+  document.getElementById('near-me-btn').textContent = t.near_me;
+  document.getElementById('nms-text').textContent = t.loc_found;
+  document.getElementById('radius-label').textContent = t.radius_label;
+  document.querySelector('.nms-reset').textContent = t.reset_filter;
+  document.getElementById('no-results').textContent = t.no_results;
+
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    const cat = btn.dataset.cat;
+    if (cat === 'all') btn.textContent = t.all_cats;
+    else if (t[cat]) btn.textContent = t[cat];
   });
 
-  document.getElementById('cat-btn-all').textContent = I18N[lang].all_cats;
-  document.getElementById('cat-btn-fresh_milk').textContent = I18N[lang].fresh_milk;
-  document.getElementById('cat-btn-matsoni_cream').textContent = I18N[lang].matsoni_cream;
-  document.getElementById('cat-btn-cheese_artisan').textContent = I18N[lang].cheese_artisan;
-  document.getElementById('cat-btn-delivery_coop').textContent = I18N[lang].delivery_coop;
+  const mobBtn = document.getElementById('mobile-toggle');
+  if (mobBtn) mobBtn.textContent = mobileSidebarActive ? t.toggle_map : t.toggle_list;
 
-  const nearMeLbl = document.getElementById('near-me-label');
-  if (nearMeLbl) nearMeLbl.textContent = I18N[lang].near_me;
-  const resetBtn = document.getElementById('reset-near-me-btn');
-  if (resetBtn) resetBtn.textContent = I18N[lang].reset_all;
-  const radLbl = document.getElementById('radius-select-label');
-  if (radLbl) radLbl.textContent = I18N[lang].radius_label;
-  const radSelect = document.getElementById('radius-select');
-  if (radSelect) {
-    radSelect.options[0].textContent = I18N[lang].radius_2;
-    radSelect.options[1].textContent = I18N[lang].radius_5;
-    radSelect.options[2].textContent = I18N[lang].radius_10;
-    radSelect.options[3].textContent = I18N[lang].radius_all;
-  }
-
-  const modalTitle = document.getElementById('modal-title');
-  if (modalTitle) modalTitle.textContent = I18N[lang].modal_title;
-  const modalDesc = document.getElementById('modal-desc');
-  if (modalDesc) modalDesc.textContent = I18N[lang].modal_desc;
-  const modalBtn = document.getElementById('modal-btn');
-  if (modalBtn) modalBtn.textContent = I18N[lang].modal_btn;
-
-  populateSubDistrictSelect(lang);
-  googleRoad.setUrl(getGoogleTileUrl('m', lang));
-  googleSat.setUrl(getGoogleTileUrl('y', lang));
-  updateLayerControlLabels(lang);
+  populateDistrictSelect(currentLang);
+  updateLayerLabels();
   updateAllMarkersPopups();
-  applyFilters();
-  updateMobileToggleBtn();
+  render();
 }
 
-// Category Button Clicks
-document.querySelectorAll('.cat-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeCat = btn.dataset.cat;
-    applyFilters();
-  });
-});
+let mobileSidebarActive = false;
+function toggleMobileView() {
+  mobileSidebarActive = !mobileSidebarActive;
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('mobile-toggle');
+  sb.classList.toggle('mobile-active', mobileSidebarActive);
+  btn.textContent = mobileSidebarActive ? I18N[currentLang].toggle_map : I18N[currentLang].toggle_list;
+}
 
-// Dairy Quick Pill Clicks
-document.querySelectorAll('.dairy-pill').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.dairy-pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeDairyPill = btn.dataset.prod;
-    applyFilters();
-  });
-});
-
-document.getElementById('subdistrict-select').addEventListener('change', e => {
-  activeSubDistrict = e.target.value;
-  applyFilters();
-});
-
-document.getElementById('search').addEventListener('input', e => {
-  searchText = e.target.value;
-  applyFilters();
-});
-
-populateSubDistrictSelect(currentLang);
-switchLanguage('ka');
-map.setView([41.7255, 44.7485], 14);
+// Initialize
+populateDistrictSelect(currentLang);
+render();
+syncFromSupabase();
 </script>
 </body>
 </html>
